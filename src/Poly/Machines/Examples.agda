@@ -29,9 +29,9 @@ open import Relation.Nullary
 2s-complement .map-base (zero , i) = i
 2s-complement .map-base (suc zero , false) = true
 2s-complement .map-base (suc zero , true) = false
-2s-complement .map-fiber (zero , false) tt = zero
-2s-complement .map-fiber (zero , true) tt = suc zero
-2s-complement .map-fiber (suc zero , i) tt = suc zero
+2s-complement .map-fiber (zero , false) _ = zero
+2s-complement .map-fiber (zero , true) _ = suc zero
+2s-complement .map-fiber (suc zero , i) _ = suc zero
 
 -- | The 2s complement of 001 is 111.
 --
