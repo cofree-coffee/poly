@@ -47,12 +47,6 @@ map-fiber (apₚ f) γ-base q-fib =
 eval : ∀ {P Q : Poly} → P ⊗ [ P , Q ] ⇒ Q
 eval = ⊗-swap ⨟ₚ (apₚ idₚ)
 
-hom-to-𝕐
-  : ∀ {A B : Set}
-  → [ monomial A ⊤ , monomial B ⊤ ] ⇒ [ monomial A B , 𝕐 ]
-map-base hom-to-𝕐 Ay⇒By = record { map-base = λ a → tt ; map-fiber = λ a y-fib → Ay⇒By .map-base a }
-map-fiber hom-to-𝕐 Ay⇒By (a , y-fib) = a , tt
-
 duoidality : ∀{P1 P2 Q1 Q2 : Poly} → (P1 ◁ P2) ⊗ (Q1 ◁ Q2) ⇒ (P1 ⊗ Q1) ◁ (P2 ⊗ Q2)
 duoidality .map-base ((p1 , p2) , q1 , q2) = (p1 , q1) , λ { (fst , snd) → p2 fst , q2 snd }
 duoidality .map-fiber ((p1 , p2) , q1 , q2) ((i1 , j1) , i2 , j2) = (i1 , i2) , j1 , j2

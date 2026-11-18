@@ -1,60 +1,89 @@
+-- | Pairing a Moore machine with a Mealy machine into a closed system.
 module Poly.Machines.Pairing where
 
 --------------------------------------------------------------------------------
 
-open import Data.Unit
-import Data.List
-open import Data.Nat
-open import Data.Product using (_×_; _,_; proj₁; proj₂)
-open import Function using (_∘_; id; const)
+open import Data.List using (_∷_; []; replicate)
+open import Data.Nat using (ℕ; suc; _*_)
+open import Data.Product using (_×_; _,_)
+open import Data.Unit using (⊤; tt)
+open import Function using (id)
 open import Poly
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore
 open import Poly.Monoidal
-open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Tensor
+open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 
 drop-⊤-fiber
-  : ∀ {S A : Set}
-  → monomial (S × A) (S × ⊤) ⇒ monomial (S × A) S
+  : ∀ {S T : Set}
+  → monomial S (T × ⊤) ⇒ monomial S T
 map-base drop-⊤-fiber = id
-map-fiber drop-⊤-fiber _ s = s , tt
+map-fiber drop-⊤-fiber _ t = t , tt
 
+-- | A Mealy machine is a Moore machine on the interface [By , Ay].
+curry-mealy
+  : ∀ {T A B : Set}
+  → Mealy T B A -- monomial (T × B) T ⇒ monomial A ⊤
+  → monomial T T ⇒ [ monomial B ⊤ , monomial A ⊤ ]
+curry-mealy mealy = ⊗-to-hom (compute-tensor ⨟ₚ drop-⊤-fiber ⨟ₚ mealy)
+
+-- | Run the two machines side by side. The Moore machine gives @B@
+-- | and takes @A@. The Mealy machine takes @B@ and gives @A@.
 pair-machines
   : ∀ {S T A B : Set}
   → Moore S A B -- monomial S S ⇒ monomial B A
   → Mealy T B A -- monomial (T × B) T ⇒ monomial A ⊤
   → monomial S S ⊗ monomial T T ⇒ monomial B A ⊗ [ monomial B ⊤ , monomial A ⊤ ]
-pair-machines {S} {T} {A} {B} moore mealy =
-  moore ⊗⇒ ⊗-to-hom (compute-tensor ⨟ₚ drop-⊤-fiber ⨟ₚ mealy)
+pair-machines moore mealy = moore ⊗⇒ curry-mealy mealy
 
-annihilate
-  : ∀ {S T A B : Set}
-  → Moore S A B
-  → Mealy T B A
-  → monomial S S ⊗ monomial T T ⇒ 𝕐
-annihilate moore mealy = pair-machines moore mealy ⨟ₚ ⊗-second hom-to-𝕐 ⨟ₚ eval
-
-trace-hom
+-- | Turn a map @Ay ⇒ By@ into a map out of @Ayᴮ@ that answers each
+-- | output with the reply of that map and observes both through @f@.
+reply-with
   : ∀ { A B C : Set}
   → (A × B → C)
   → [ monomial A ⊤ , monomial B ⊤ ] ⇒ [ monomial A B , monomial C ⊤ ]
-map-base (trace-hom f) Ay⇒By = record { map-base = λ a → f (a , (Ay⇒By .map-base a)) ; map-fiber = λ a _ → Ay⇒By .map-base a }
-map-fiber (trace-hom _) Ay⇒By (a , tt) = a , tt
+map-base (reply-with f) Ay⇒By = record { map-base = λ a → f (a , (Ay⇒By .map-base a)) ; map-fiber = λ a _ → Ay⇒By .map-base a }
+map-fiber (reply-with _) Ay⇒By (a , tt) = a , tt
 
+-- | Close the loop between the two machines and observe each tick
+-- | through @f@. The Mealy machine reads the Moore output of the same
+-- | tick. The Moore machine reads the Mealy reply of the same tick.
 witness
   : ∀ {S T A B C : Set}
   → (B × A → C)
   → Moore S A B
   → Mealy T B A
   → monomial S S ⊗ monomial T T ⇒ monomial C ⊤
-witness f moore mealy = pair-machines moore mealy ⨟ₚ ⊗-second (trace-hom f) ⨟ₚ eval
+witness f moore mealy = pair-machines moore mealy ⨟ₚ ⊗-second (reply-with f) ⨟ₚ eval
 
-counter : Moore ℕ ⊤ ℕ -- monomial ℕ ℕ ⇒ monomial B ⊤
+-- | Close the loop and observe nothing.
+annihilate
+  : ∀ {S T A B : Set}
+  → Moore S A B
+  → Mealy T B A
+  → monomial S S ⊗ monomial T T ⇒ 𝕐
+annihilate = witness (λ _ → tt)
+
+-- | One tick of the closed loop.
+annihilate-step
+  : ∀ {S T A B : Set}
+  → (moore : Moore S A B)
+  → (mealy : Mealy T B A)
+  → (s : S)
+  → (t : T)
+  → annihilate moore mealy .map-fiber (s , t) tt
+  ≡ (moore .map-fiber s (mealy .map-base (t , moore .map-base s)) , mealy .map-fiber (t , moore .map-base s) tt)
+annihilate-step moore mealy s t = refl
+
+--------------------------------------------------------------------------------
+-- Example
+
+counter : Moore ℕ ⊤ ℕ -- monomial ℕ ℕ ⇒ monomial ℕ ⊤
 counter .map-base = id
-counter .map-fiber n tt = ℕ.suc n
+counter .map-fiber n tt = suc n
 
 factorial : Mealy ℕ ℕ ⊤
 map-base factorial (x , y) = tt
@@ -63,35 +92,8 @@ map-fiber factorial (x , y) tt = x * y
 witnessed : ℕ y^ ℕ ⊗ ℕ y^ ℕ ⇒ (ℕ × ⊤) y^ ⊤
 witnessed = witness id counter factorial
 
-PairedMachine : Set → Set → Set → Set → Set
-PairedMachine S T A B = monomial S S ⊗ monomial T T ⇒ monomial (B × A) ⊤
-
-step-paired
-  : ∀ { S T A B : Set}
-  → (initialState : S × T)
-  → PairedMachine S T A B
-  → (S × T) × (B × A)
-step-paired {S} {T} {A} {B} state machine =
-  let
-      observe : S × T → B × A
-      observe = machine .map-base
-
-      transition : (S × T) → ⊤ → S × T
-      transition = machine .map-fiber
-  in transition state tt , observe state
-
-open Data.List
-process-paired
-  : ∀ { S T A B : Set}
-  → ℕ
-  → (S × T)
-  → PairedMachine S T A B
-  → List (S × T)
-  → List (S × T)
-process-paired zero _ _ acc = acc
-process-paired (suc n) state machine acc =
-  let
-    (new-state , observation) = step-paired state machine
-  in process-paired n new-state machine (new-state ∷ acc)
-
-ex = process-paired 10 (1 , 1) witnessed []
+-- | Three ticks from @(1 , 1)@. The second part of the state is the
+-- | factorial of the count.
+_ : process-moore' (1 , 1) (replicate 3 tt) (uncompute-tensor ⨟ₚ witnessed)
+  ≡ ((1 , tt) ∷ (2 , tt) ∷ (3 , tt) ∷ [] , (4 , 6))
+_ = refl
