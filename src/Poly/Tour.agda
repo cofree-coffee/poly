@@ -9,7 +9,7 @@ import Poly.Functor.Properties
 import Poly.Algebra.Comonoid
 import Poly.Algebra.Monoid
 import Poly.Map.Iso
-import Poly.Examples
+import Poly.Example.Polynomial
 import Poly.Closed
 import Poly.Closed.Hom
 import Poly.Closed.Exponential
@@ -43,4 +43,6 @@ import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
 import Poly.Monoidal.Interchange
 import Poly.Functor.Set
-import Poly.WiringDiagrams
+import Poly.Wiring.Diagram
+import Poly.Example.Wiring.Basic
+import Poly.Example.Wiring.Fibonacci

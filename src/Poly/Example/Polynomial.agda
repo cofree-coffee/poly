@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Examples where
+module Poly.Example.Polynomial where
 
 --------------------------------------------------------------------------------
 
