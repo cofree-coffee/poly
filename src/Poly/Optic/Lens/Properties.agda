@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 module Poly.Optic.Lens.Properties where
 
 --------------------------------------------------------------------------------

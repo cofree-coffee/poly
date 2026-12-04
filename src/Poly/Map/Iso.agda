@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 -- | Isomorphisms in Poly
 module Poly.Map.Iso where
 

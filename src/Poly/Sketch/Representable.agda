@@ -1,4 +1,4 @@
-{-# OPTIONS --type-in-type --allow-unsolved-metas #-}
+{-# OPTIONS --allow-unsolved-metas #-}
 -- | The Co-Product of Representables Encoding of Poly
 module Poly.Sketch.Representable where
 
@@ -12,7 +12,7 @@ open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 --------------------------------------------------------------------------------
 
 infix 0 _≃_
-record _≃_ (F G : (Set → Set)) : Set where
+record _≃_ (F G : (Set → Set)) : Set₁ where
   field
     to   : ∀ {X : Set} → F X → G X
     from : ∀ {X : Set} → G X → F X
@@ -22,7 +22,7 @@ open _≃_
 
 --------------------------------------------------------------------------------
 
-record IsRepresentable (F : Set → Set) : Set where
+record IsRepresentable (F : Set → Set) : Set₁ where
   constructor proveIsRepr
   field
     Index : Set
@@ -40,7 +40,7 @@ trivial : ∀ I → IsRepresentable (λ X → (I → X))
 
 --------------------------------------------------------------------------------
 
-record Poly-Rep : Set where
+record Poly-Rep : Set₁ where
   no-eta-equality
   constructor poly
   field

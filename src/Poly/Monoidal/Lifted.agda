@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 -- | Other Monoidal Structures on Poly
 module Poly.Monoidal.Lifted where
 

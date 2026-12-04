@@ -7,37 +7,36 @@ open import Data.Sum.Base using (_⊎_)
 open import Effect.Functor using (RawFunctor)
 open import Function.Base using (id ; _∘_)
 open import Level using (Level; suc; _⊔_)
-open import Relation.Binary using (_Preserves_⟶_; Reflexive; Symmetric; Transitive)
+open import Relation.Binary using (_Preserves_⟶_)
 
 --------------------------------------------------------------------------------
 
 -- * Natural transformations and isomorphisms
 
-module _ {a b : Level} where
-  infix 4 _↝_ _≃_
-
-  -- | Natural transformation between functors on Set.
-  _↝_ : (Set a → Set b) → (Set a → Set b) → Set (suc a ⊔ b)
-  F ↝ G = ∀ {A} → F A → G A
-
-  -- | Natural isomorphism.
-  record _≃_ (F G : Set a → Set b) : Set (suc a ⊔ b) where
-    constructor _,_
-    field
-      to : F ↝ G
-      from : G ↝ F
-
-  ≃-refl : Reflexive _≃_
-  ≃-refl = id , id
-
-  ≃-sym : Symmetric _≃_
-  ≃-sym (to , from) = from , to
-
-  ≃-trans : Transitive _≃_
-  ≃-trans (to₁ , from₁) (to₂ , from₂) = (to₂ ∘ to₁) , (from₁ ∘ from₂)
-
 private variable
-  a b c : Level
+  a b c d : Level
+
+infix 4 _↝_ _≃_
+
+-- | Natural transformation between functors on Set.
+_↝_ : (Set a → Set b) → (Set a → Set c) → Set (suc a ⊔ b ⊔ c)
+F ↝ G = ∀ {A} → F A → G A
+
+-- | Natural isomorphism.
+record _≃_ (F : Set a → Set b) (G : Set a → Set c) : Set (suc a ⊔ b ⊔ c) where
+  constructor _,_
+  field
+    to : F ↝ G
+    from : G ↝ F
+
+≃-refl : {F : Set a → Set b} → F ≃ F
+≃-refl = id , id
+
+≃-sym : {F : Set a → Set b} {G : Set a → Set c} → F ≃ G → G ≃ F
+≃-sym (to , from) = from , to
+
+≃-trans : {F : Set a → Set b} {G : Set a → Set c} {H : Set a → Set d} → F ≃ G → G ≃ H → F ≃ H
+≃-trans (to₁ , from₁) (to₂ , from₂) = (to₂ ∘ to₁) , (from₁ ∘ from₂)
 
 ≃-∘₁ : {F : Set b → Set c} → ⦃ RawFunctor F ⦄ → (F ∘_) Preserves (_≃_ {a = a}) ⟶ _≃_
 ≃-∘₁ ⦃ RawF ⦄ (to , from) = (to <$>_) , (from <$>_)
@@ -72,9 +71,9 @@ syntax Sum₁ I (λ i → F) = Σ₁[ i ∈ I ] F
 syntax Product₁ I (λ i → F) = Π₁[ i ∈ I ] F
 
 -- | Day convolution.
-day : (F G : Set a → Set (suc a ⊔ b)) → Set a → Set (suc a ⊔ b)
+day : (F : Set a → Set b) (G : Set a → Set c) → Set a → Set (suc a ⊔ b ⊔ c)
 day F G A = ∃[ B ] ∃[ C ] (B → C → A) × F B × G C
 
 -- | Closure of Day convolution.
-exp : (F G : Set a → Set (suc a ⊔ b)) → Set a → Set (suc a ⊔ b)
+exp : (F : Set a → Set b) (G : Set a → Set c) → Set a → Set (suc a ⊔ b ⊔ c)
 exp F G A = ∀ {B C} → (A → B → C) → F B → G C

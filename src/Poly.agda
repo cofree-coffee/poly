@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 module Poly where
 
 open import Poly.Core public

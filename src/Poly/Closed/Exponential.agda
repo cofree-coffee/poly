@@ -31,7 +31,7 @@ P ~> Q = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) + �
 [ P ~> Q ] = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) ×ₚ 𝕐)
 
 -- | Does the converse hold?
-⟦⟧-~> : ∀{P Q : Poly} → ∀{a b} → exp {a = a} {b = b} ⟦ P ⟧ ⟦ Q ⟧ ↝ ⟦ P ~> Q ⟧ 
+⟦⟧-~> : ∀{P Q : Poly} → exp ⟦ P ⟧ ⟦ Q ⟧ ↝ ⟦ P ~> Q ⟧
 ⟦⟧-~> f =
   (λ p-base → proj₁ (f (λ x _ → x) (p-base , λ _ → lift tt)) , λ q-fib → inj₂ tt) ,
   λ (p-base , q-fib , tt) → proj₂ (f (λ x _ → x) (p-base , λ x → lift tt)) q-fib

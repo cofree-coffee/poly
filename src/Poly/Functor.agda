@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 module Poly.Functor where
 
 --------------------------------------------------------------------------------
@@ -15,7 +14,7 @@ open _≃_
 --------------------------------------------------------------------------------
 
 -- | Interpretation of a Poly as a functor @Set → Set@
-⟦_⟧ : ∀ {a b} → Poly → (Set a → Set b)
+⟦_⟧ : Poly → (Set → Set)
 ⟦ P ⟧ X = Σ[ base ∈ P .Base ] (P .Fiber base → X)
 
 mapₚ : ∀{P : Poly} → ∀{A B : Set} → (A → B) → ⟦ P ⟧ A → ⟦ P ⟧ B

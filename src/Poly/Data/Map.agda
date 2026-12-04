@@ -1,4 +1,4 @@
-{-# OPTIONS --type-in-type --allow-unsolved-metas #-}
+{-# OPTIONS --allow-unsolved-metas #-}
 module Poly.Data.Map where
 
 --------------------------------------------------------------------------------

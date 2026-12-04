@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 module Poly.Core where
 
 --------------------------------------------------------------------------------
@@ -26,7 +25,7 @@ open import Data.Unit using (⊤)
 -- p x ≔ Σ[ i ∈ I ] x^aᵢ
 --
 -- I is thus @P .Base@ and @aᵢ@ is @P .Fiber i@.
-record Poly : Set where
+record Poly : Set₁ where
   no-eta-equality
   field
     Base : Set

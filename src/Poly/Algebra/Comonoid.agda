@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 -- | Comonoids on Poly
 module Poly.Algebra.Comonoid where
 
@@ -8,7 +7,7 @@ open import Poly
 
 --------------------------------------------------------------------------------
 
-record ProposedComonoid (_⊙_ : Poly → Poly → Poly) (I : Poly) : Set where
+record ProposedComonoid (_⊙_ : Poly → Poly → Poly) (I : Poly) : Set₁ where
   constructor proposedComonoid
   field
     P : Poly

@@ -1,4 +1,3 @@
-{-# OPTIONS --type-in-type #-}
 -- | A Moore machine from two Mealy machines that share a state.
 --
 -- The construction is the comultiplication of the store comonoid,
