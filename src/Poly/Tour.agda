@@ -70,12 +70,6 @@ open import Poly.Machine
 import Poly.Machine.Moore
 import Poly.Machine.Moore.Properties
 import Poly.Machine.Mealy
-import Poly.Machine.FromMealys
-import Poly.Machine.FromMealys.Properties
-import Poly.Machine.Pairing
-import Poly.Machine.Pairing.Properties
-import Poly.Machine.Close
-import Poly.Machine.Close.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Wiring
@@ -91,6 +85,13 @@ import Poly.Example.Machine.Automaton
 import Poly.Example.Machine.Turing
 import Poly.Example.Machine.Counter
 import Poly.Example.Machine.Gate
-import Poly.Example.Machine.Factorial
 import Poly.Example.Wiring.Basic
 import Poly.Example.Wiring.Fibonacci
+
+
+--------------------------------------------------------------------------------
+-- Poly.Notebook
+
+import Poly.Notebook.FromMealys
+import Poly.Notebook.Pairing
+import Poly.Notebook.Close
