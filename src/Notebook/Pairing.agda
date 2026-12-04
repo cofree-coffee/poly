@@ -1,5 +1,5 @@
 -- | Pairing a Moore machine with a Mealy machine into a closed system.
-module Poly.Notebook.Pairing where
+module Notebook.Pairing where
 
 --------------------------------------------------------------------------------
 

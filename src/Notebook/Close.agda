@@ -1,9 +1,9 @@
--- | The pairing of 'Poly.Notebook.Pairing' for any two interfaces.
+-- | The pairing of 'Notebook.Pairing' for any two interfaces.
 --
 -- A machine on @P ⊗ [ Q , 𝕐 ]@ gives @P@ and takes @Q@. A machine on
 -- @[ P , Q ]@ takes @P@ and gives @Q@. The two close into a system on
 -- @𝕐@.
-module Poly.Notebook.Close where
+module Notebook.Close where
 
 --------------------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ open import Poly
 open import Poly.Map.Iso
 open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
-open import Poly.Notebook.Pairing
+open import Notebook.Pairing
 open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)

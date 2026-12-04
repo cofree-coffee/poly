@@ -3,7 +3,7 @@
 --
 -- The construction is the comultiplication of the store comonoid,
 -- then '_◁⇒_' of the two machines.
-module Poly.Notebook.FromMealys where
+module Notebook.FromMealys where
 
 --------------------------------------------------------------------------------
 
