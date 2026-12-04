@@ -28,6 +28,5 @@ import Poly.Monoidal.Tensor
 import Poly.Monoidal.Compose
 import Poly.Monoidal.Or
 import Poly.Monoidal.Other
-import Poly.Rep
 import Poly.SetFunctor
 import Poly.WiringDiagrams

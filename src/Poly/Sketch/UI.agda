@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.UI where
+module Poly.Sketch.UI where
 
 --------------------------------------------------------------------------------
 

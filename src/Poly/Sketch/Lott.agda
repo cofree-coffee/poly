@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.Lott where
+module Poly.Sketch.Lott where
 
 
 --------------------------------------------------------------------------------
