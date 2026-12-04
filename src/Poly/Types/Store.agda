@@ -7,6 +7,7 @@ open import Poly.Monoidal.Compose
 open import Data.Product using (_,_; proj₁; proj₂)
 open import Poly.Comonoid
 open import Poly
+open import Poly.Functor
 
 open ProposedComonoid
 

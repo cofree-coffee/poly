@@ -1,6 +1,6 @@
 {-# OPTIONS --type-in-type #-}
 -- | Isomorphisms in Poly
-module Poly.Isomorphism where
+module Poly.Map.Iso where
 
 --------------------------------------------------------------------------------
 

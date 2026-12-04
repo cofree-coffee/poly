@@ -10,10 +10,11 @@ open import Data.Product using (_×_; _,_; Σ-syntax; proj₁; proj₂)
 open import Data.Sum
 open import Function using (_∘_; id)
 open import Poly
+open import Poly.Functor
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
-open import Poly.Isomorphism
-open import Poly.SetFunctor
+open import Poly.Map.Iso
+open import Poly.Functor.Set
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 open _≃_

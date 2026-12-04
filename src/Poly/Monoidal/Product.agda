@@ -8,8 +8,9 @@ open import Data.Product using (_×_; _,_; ∃-syntax; Σ-syntax; proj₁; proj�
 open import Data.Sum using (_⊎_; [_,_]; inj₁; inj₂)
 open import Function using (_∘_)
 open import Poly
+open import Poly.Functor
 open import Poly.Comonoid
-open import Poly.SetFunctor
+open import Poly.Functor.Set
 
 open _≃_
 

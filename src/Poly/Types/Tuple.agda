@@ -9,6 +9,7 @@ open import Data.Product using (_×_; _,_; Σ-syntax; proj₁; proj₂)
 open import Data.Unit using (tt)
 open import Data.Fin using (Fin; zero; suc)
 open import Poly
+open import Poly.Functor
 open import Poly.Monoidal
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 

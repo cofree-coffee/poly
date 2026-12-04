@@ -7,7 +7,7 @@ open import Data.Unit
 open import Data.Product using (_×_; _,_; Σ-syntax; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Poly
-open import Poly.Isomorphism
+open import Poly.Map.Iso
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Product

@@ -16,7 +16,7 @@ open import Poly.Lens
 open import Poly.Machines.Examples
 open import Poly.Machines.Moore
 open import Poly.Monoidal.Tensor
-open import Poly.SetFunctor
+open import Poly.Functor.Set
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; refl)
 
 --------------------------------------------------------------------------------

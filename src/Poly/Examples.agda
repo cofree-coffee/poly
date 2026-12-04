@@ -6,6 +6,7 @@ module Poly.Examples where
 open import Data.Fin hiding (_+_)
 open import Data.Product using (Σ-syntax)
 open import Poly
+open import Poly.Functor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------

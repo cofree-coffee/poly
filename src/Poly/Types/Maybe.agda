@@ -9,6 +9,7 @@ import Data.Maybe as Agda
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Unit using (tt)
 open import Poly
+open import Poly.Functor
 open import Poly.Monoid
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Coproduct

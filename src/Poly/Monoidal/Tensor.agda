@@ -7,10 +7,11 @@ open import Data.Unit
 open import Data.Product using (_×_; _,_)
 open import Function using (const; id)
 open import Poly
-open import Poly.Isomorphism
+open import Poly.Functor
+open import Poly.Map.Iso
 open import Poly.Comonoid
 open import Poly.Monoid
-open import Poly.SetFunctor
+open import Poly.Functor.Set
 
 open _≃_
 

@@ -2,9 +2,13 @@
 module Poly.Tour where
 
 import Poly
+import Poly.Core
+import Poly.Map
+import Poly.Functor
+import Poly.Functor.Properties
 import Poly.Comonoid
 import Poly.Monoid
-import Poly.Isomorphism
+import Poly.Map.Iso
 import Poly.Examples
 import Poly.Exponentials
 import Poly.Lens
@@ -28,5 +32,5 @@ import Poly.Monoidal.Tensor
 import Poly.Monoidal.Compose
 import Poly.Monoidal.Or
 import Poly.Monoidal.Other
-import Poly.SetFunctor
+import Poly.Functor.Set
 import Poly.WiringDiagrams

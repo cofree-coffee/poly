@@ -6,6 +6,7 @@ module Poly.Types.Identity where
 open import Data.Product using (_,_; proj₂)
 open import Data.Unit using (tt)
 open import Poly
+open import Poly.Functor
 open import Poly.Monoidal
 
 --------------------------------------------------------------------------------

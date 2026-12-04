@@ -1,4 +1,4 @@
-module Poly.SetFunctor where
+module Poly.Functor.Set where
 
 --------------------------------------------------------------------------------
 

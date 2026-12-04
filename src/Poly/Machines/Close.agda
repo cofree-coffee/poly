@@ -10,7 +10,7 @@ module Poly.Machines.Close where
 open import Data.Product using (_,_)
 open import Data.Unit using (⊤; tt)
 open import Poly
-open import Poly.Isomorphism
+open import Poly.Map.Iso
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore
 open import Poly.Machines.Pairing

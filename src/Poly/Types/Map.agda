@@ -8,6 +8,7 @@ open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (_,_; Σ-syntax)
 open import Data.Unit using (tt)
 open import Poly
+open import Poly.Functor
 open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 --------------------------------------------------------------------------------
