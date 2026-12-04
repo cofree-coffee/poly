@@ -1,6 +1,6 @@
 {-# OPTIONS --type-in-type #-}
 -- | Monoids on Poly
-module Poly.Monoid where
+module Poly.Algebra.Monoid where
 
 --------------------------------------------------------------------------------
 

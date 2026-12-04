@@ -8,8 +8,8 @@ open import Data.Unit
 open import Data.Product using (_×_; _,_; Σ-syntax; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Poly
-open import Poly.Comonoid
-open import Poly.Monoid
+open import Poly.Algebra.Comonoid
+open import Poly.Algebra.Monoid
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Product

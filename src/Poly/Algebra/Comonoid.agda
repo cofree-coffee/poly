@@ -1,6 +1,6 @@
 {-# OPTIONS --type-in-type #-}
 -- | Comonoids on Poly
-module Poly.Comonoid where
+module Poly.Algebra.Comonoid where
 
 --------------------------------------------------------------------------------
 

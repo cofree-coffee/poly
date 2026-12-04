@@ -10,7 +10,7 @@ module Poly.Machines.FromMealys where
 open import Data.Product using (_×_; _,_)
 open import Data.Unit using (⊤; tt)
 open import Poly
-open import Poly.Comonoid
+open import Poly.Algebra.Comonoid
 open import Poly.Map.Iso
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore

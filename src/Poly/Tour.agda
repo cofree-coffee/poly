@@ -6,8 +6,8 @@ import Poly.Core
 import Poly.Map
 import Poly.Functor
 import Poly.Functor.Properties
-import Poly.Comonoid
-import Poly.Monoid
+import Poly.Algebra.Comonoid
+import Poly.Algebra.Monoid
 import Poly.Map.Iso
 import Poly.Examples
 import Poly.Exponentials

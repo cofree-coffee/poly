@@ -5,7 +5,7 @@ module Poly.Types.Store where
 open import Data.Unit
 open import Poly.Monoidal.Compose
 open import Data.Product using (_,_; proj₁; proj₂)
-open import Poly.Comonoid
+open import Poly.Algebra.Comonoid
 open import Poly
 open import Poly.Functor
 

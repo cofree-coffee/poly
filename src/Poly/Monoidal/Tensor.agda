@@ -9,8 +9,8 @@ open import Function using (const; id)
 open import Poly
 open import Poly.Functor
 open import Poly.Map.Iso
-open import Poly.Comonoid
-open import Poly.Monoid
+open import Poly.Algebra.Comonoid
+open import Poly.Algebra.Monoid
 open import Poly.Functor.Set
 
 open _≃_
