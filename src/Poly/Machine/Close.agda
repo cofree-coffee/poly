@@ -1,9 +1,9 @@
--- | The pairing of 'Poly.Machines.Pairing' for any two interfaces.
+-- | The pairing of 'Poly.Machine.Pairing' for any two interfaces.
 --
 -- A machine on @P ⊗ [ Q , 𝕐 ]@ gives @P@ and takes @Q@. A machine on
 -- @[ P , Q ]@ takes @P@ and gives @Q@. The two close into a system on
 -- @𝕐@.
-module Poly.Machines.Close where
+module Poly.Machine.Close where
 
 --------------------------------------------------------------------------------
 
@@ -11,9 +11,9 @@ open import Data.Product using (_,_)
 open import Data.Unit using (⊤; tt)
 open import Poly
 open import Poly.Map.Iso
-open import Poly.Machines.Mealy
-open import Poly.Machines.Moore
-open import Poly.Machines.Pairing
+open import Poly.Machine.Mealy
+open import Poly.Machine.Moore
+open import Poly.Machine.Pairing
 open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)

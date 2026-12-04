@@ -3,7 +3,7 @@
 --
 -- The construction is the comultiplication of the store comonoid,
 -- then '_◁⇒_' of the two machines.
-module Poly.Machines.FromMealys where
+module Poly.Machine.FromMealys where
 
 --------------------------------------------------------------------------------
 
@@ -12,8 +12,8 @@ open import Data.Unit using (⊤; tt)
 open import Poly
 open import Poly.Algebra.Comonoid
 open import Poly.Map.Iso
-open import Poly.Machines.Mealy
-open import Poly.Machines.Moore
+open import Poly.Machine.Mealy
+open import Poly.Machine.Moore
 open import Poly.Monoidal.Compose
 open import Poly.Data.Store
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)

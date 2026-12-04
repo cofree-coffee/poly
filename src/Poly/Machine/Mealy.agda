@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Machines.Mealy where
+module Poly.Machine.Mealy where
 
 --------------------------------------------------------------------------------
 

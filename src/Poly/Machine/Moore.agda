@@ -1,9 +1,12 @@
-module Poly.Machines.Moore where
+module Poly.Machine.Moore where
 
 --------------------------------------------------------------------------------
 
+open import Data.Fin using (Fin; zero)
 open import Data.List using (List; _∷_; [])
 open import Data.Product using (_×_; _,_)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
+open import Function using (id)
 open import Poly
 open import Poly.Optic.Lens
 open import Poly.Monoidal.Tensor
@@ -56,3 +59,22 @@ process-moore s i bot =
 
 moore-× : ∀{S₁ S₂ I₁ I₂ O₁ O₂ : Set} → Moore S₁ I₁ O₁ → Moore S₂ I₂ O₂ → Moore (S₁ × S₂) (I₁ × I₂) (O₁ × O₂)
 moore-× m n = uncompute-tensor ⨟ₚ m ⊗⇒ n ⨟ₚ compute-tensor
+
+--------------------------------------------------------------------------------
+
+-- | A "memoryless dynamical system"
+--
+-- Byᴬ ⇒ Byᴬ
+--
+-- monomial B B ⇒ monomial B A
+mds : ∀{A B : Set} → (A → B) → Moore B A B
+mds f .map-base = id
+mds f .map-fiber = λ _ a → f a
+
+-- | An MDS given a partial function.
+--
+-- monomial (B ⊎ Fin 1) (B ⊎ Fin 1) ⇒ (monomial B A + monomial (Fin 1) (Fin 1))
+mds-partial : ∀{A B : Set} → (A → B ⊎ Fin 1) → Moore (B ⊎ Fin 1) A (B ⊎ Fin 1)
+mds-partial f .map-base = id
+mds-partial f .map-fiber (inj₁ b) a = f a
+mds-partial f .map-fiber (inj₂ zero) a = inj₂ zero

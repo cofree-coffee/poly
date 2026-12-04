@@ -13,8 +13,7 @@ open import Data.Nat using (_⊔_; ℕ; zero)
 import Data.Nat as ℕ
 open import Poly
 open import Poly.Optic.Lens
-open import Poly.Machines.Examples
-open import Poly.Machines.Moore
+open import Poly.Machine.Moore
 open import Poly.Monoidal.Tensor
 open import Poly.Functor.Set
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; refl)
