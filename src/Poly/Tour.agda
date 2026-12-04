@@ -1,39 +1,35 @@
 -- | Import everything to easily compile it.
 module Poly.Tour where
 
-import Poly
+--------------------------------------------------------------------------------
+-- Poly
+
+open import Poly
 import Poly.Core
+
+--------------------------------------------------------------------------------
+-- Poly.Map
+
 import Poly.Map
-import Poly.Functor
-import Poly.Functor.Properties
-import Poly.Algebra.Comonoid
-import Poly.Algebra.Monoid
 import Poly.Map.Iso
-import Poly.Example.Polynomial
-import Poly.Closed
-import Poly.Closed.Hom
-import Poly.Closed.Exponential
-import Poly.Optic.Lens
-import Poly.Machine.Moore
-import Poly.Machine.Mealy
-import Poly.Machine.Pairing
-import Poly.Machine.Close
-import Poly.Machine.FromMealys
-import Poly.Machine
-import Poly.Example.Machine.TwosComplement
-import Poly.Example.Machine.Automaton
-import Poly.Example.Machine.Turing
-import Poly.Example.Machine.Counter
-import Poly.Example.Machine.Gate
-import Poly.Example.Machine.Factorial
-import Poly.Data.Identity
-import Poly.Data.List
-import Poly.Data.Vector
-import Poly.Data.Map
-import Poly.Data.Maybe
-import Poly.Data.Store
-import Poly.Data.Tuple
-import Poly.Monoidal
+
+--------------------------------------------------------------------------------
+-- Poly.Functor
+
+import Poly.Functor
+import Poly.Functor.Set
+import Poly.Functor.Properties
+
+--------------------------------------------------------------------------------
+-- Poly.Algebra
+
+import Poly.Algebra.Monoid
+import Poly.Algebra.Comonoid
+
+--------------------------------------------------------------------------------
+-- Poly.Monoidal
+
+open import Poly.Monoidal
 import Poly.Monoidal.Coproduct
 import Poly.Monoidal.Product
 import Poly.Monoidal.Tensor
@@ -42,7 +38,54 @@ import Poly.Monoidal.These
 import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
 import Poly.Monoidal.Interchange
-import Poly.Functor.Set
+
+--------------------------------------------------------------------------------
+-- Poly.Closed
+
+open import Poly.Closed
+import Poly.Closed.Hom
+import Poly.Closed.Exponential
+
+--------------------------------------------------------------------------------
+-- Poly.Data
+
+import Poly.Data.Identity
+import Poly.Data.Maybe
+import Poly.Data.List
+import Poly.Data.Vector
+import Poly.Data.Map
+import Poly.Data.Tuple
+import Poly.Data.Store
+
+--------------------------------------------------------------------------------
+-- Poly.Optic
+
+import Poly.Optic.Lens
+
+--------------------------------------------------------------------------------
+-- Poly.Machine
+
+open import Poly.Machine
+import Poly.Machine.Moore
+import Poly.Machine.Mealy
+import Poly.Machine.FromMealys
+import Poly.Machine.Pairing
+import Poly.Machine.Close
+
+--------------------------------------------------------------------------------
+-- Poly.Wiring
+
 import Poly.Wiring.Diagram
+
+--------------------------------------------------------------------------------
+-- Poly.Example
+
+import Poly.Example.Polynomial
+import Poly.Example.Machine.TwosComplement
+import Poly.Example.Machine.Automaton
+import Poly.Example.Machine.Turing
+import Poly.Example.Machine.Counter
+import Poly.Example.Machine.Gate
+import Poly.Example.Machine.Factorial
 import Poly.Example.Wiring.Basic
 import Poly.Example.Wiring.Fibonacci
