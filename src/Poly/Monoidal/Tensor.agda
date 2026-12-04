@@ -24,7 +24,7 @@ open _≃_
 infixr 7 _⊗_
 _⊗_ : Poly → Poly → Poly
 (P ⊗ Q) .Base  = Base P × Base Q
-(P ⊗ Q) .Fiber (ptag , qtag) = Fiber P ptag × Fiber Q qtag
+(P ⊗ Q) .Fiber (p-base , q-base) = Fiber P p-base × Fiber Q q-base
 
 -- | A helper function to help Agda resolve equality with no-eta-expansion.
 compute-tensor
@@ -41,12 +41,12 @@ map-fiber uncompute-tensor = const id
 
 -- | Functorial Action of _⊗_
 _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
-(p⇒q ⊗⇒ r⇒z) .map-base (ptag , rtag) = (map-base p⇒q ptag) , (map-base r⇒z rtag)
-(p⇒q ⊗⇒ r⇒z) .map-fiber (ptag , rtag) (qargs , zargs) = (map-fiber p⇒q ptag qargs) , (map-fiber r⇒z rtag zargs)
+(p⇒q ⊗⇒ r⇒z) .map-base (p-base , r-base) = (map-base p⇒q p-base) , (map-base r⇒z r-base)
+(p⇒q ⊗⇒ r⇒z) .map-fiber (p-base , r-base) (q-fib , z-fib) = (map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)
 
 ⊗-swap : ∀{P Q : Poly} → P ⊗ Q ⇒ Q ⊗ P
-⊗-swap .map-base (ptag , qtag) = qtag , ptag
-⊗-swap .map-fiber tag (qargs , pargs) = pargs , qargs
+⊗-swap .map-base (p-base , q-base) = q-base , p-base
+⊗-swap .map-fiber base (q-fib , p-fib) = p-fib , q-fib
 
 ⊗-first : ∀{P Q R : Poly} → P ⇒ R → P ⊗ Q ⇒ R ⊗ Q
 ⊗-first f = f ⊗⇒ idₚ
@@ -55,12 +55,12 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 ⊗-second g = idₚ ⊗⇒ g
 
 ⊗-split-l : ∀{P : Poly} → P ⇒ P ⊗ P
-⊗-split-l .map-base ptag =  ptag , ptag
-⊗-split-l .map-fiber ptag (f , g) = f
+⊗-split-l .map-base p-base =  p-base , p-base
+⊗-split-l .map-fiber p-base (f , g) = f
 
 ⊗-split-r : ∀{P : Poly} → P ⇒ P ⊗ P
-⊗-split-r .map-base ptag =  ptag , ptag
-⊗-split-r .map-fiber ptag (f , g) = g
+⊗-split-r .map-base p-base =  p-base , p-base
+⊗-split-r .map-fiber p-base (f , g) = g
 
 ⊗-unit-l : ∀{P : Poly} → ProposedIso (𝕐 ⊗ P) P
 map-base (fwd ⊗-unit-l) (tt , p-base) = p-base
@@ -80,5 +80,5 @@ map-fiber (bwd ⊗-assoc) _ (p-fib , (q-fib , r-fib)) = ((p-fib , q-fib) , r-fib
 
 -- | The parallel product represents day convolution.
 ⊗-⟦⟧ : ∀{P Q : Poly} → ⟦ P ⊗ Q ⟧ ≃ day ⟦ P ⟧ ⟦ Q ⟧
-⊗-⟦⟧ {P = P} {Q = Q} .to ((ptag , qtag) , f) = P .Fiber ptag , Q .Fiber qtag , (λ pargs qargs → f (pargs , qargs)) , (ptag , id) , (qtag , id)
-⊗-⟦⟧ .from (B , C , f , (ptag , b) , (qtag , c)) = (ptag , qtag) , λ (pargs , qargs) → f (b pargs) (c qargs)
+⊗-⟦⟧ {P = P} {Q = Q} .to ((p-base , q-base) , f) = P .Fiber p-base , Q .Fiber q-base , (λ p-fib q-fib → f (p-fib , q-fib)) , (p-base , id) , (q-base , id)
+⊗-⟦⟧ .from (B , C , f , (p-base , b) , (q-base , c)) = (p-base , q-base) , λ (p-fib , q-fib) → f (b p-fib) (c q-fib)

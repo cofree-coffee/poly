@@ -24,46 +24,46 @@ open _≃_
 infixr 7 _×ₚ_
 _×ₚ_ : Poly → Poly → Poly
 (P ×ₚ Q) .Base  =  P .Base × Q .Base
-(P ×ₚ Q) .Fiber (ptag , qtag) = P .Fiber ptag ⊎ Q .Fiber qtag
+(P ×ₚ Q) .Fiber (p-base , q-base) = P .Fiber p-base ⊎ Q .Fiber q-base
 
 _×ₚ⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ Z
-(p⇒q ×ₚ⇒ r⇒z) .map-base (ptag , rtag) = (map-base p⇒q ptag) , (map-base r⇒z rtag)
-(p⇒q ×ₚ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₁ qargs) = inj₁ (map-fiber p⇒q ptag qargs)
-(p⇒q ×ₚ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₂ zargs) = inj₂ (map-fiber r⇒z rtag zargs)
+(p⇒q ×ₚ⇒ r⇒z) .map-base (p-base , r-base) = (map-base p⇒q p-base) , (map-base r⇒z r-base)
+(p⇒q ×ₚ⇒ r⇒z) .map-fiber (p-base , r-base) (inj₁ q-fib) = inj₁ (map-fiber p⇒q p-base q-fib)
+(p⇒q ×ₚ⇒ r⇒z) .map-fiber (p-base , r-base) (inj₂ z-fib) = inj₂ (map-fiber r⇒z r-base z-fib)
 
 ×-monoid : ∀{P : Poly} → ProposedComonoid (_×ₚ_) 𝟙
 ProposedComonoid.P (×-monoid {P}) = P
 map-base (ProposedComonoid.e ×-monoid) p-base = tt
-map-fiber (ProposedComonoid.e ×-monoid) tag ()
+map-fiber (ProposedComonoid.e ×-monoid) base ()
 map-base (ProposedComonoid._⋆_ ×-monoid) p-base = p-base , p-base
-map-fiber (ProposedComonoid._⋆_ ×-monoid) tag (inj₁ p-fib) = p-fib
-map-fiber (ProposedComonoid._⋆_ ×-monoid) tag (inj₂ p-fib) = p-fib
+map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inj₁ p-fib) = p-fib
+map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inj₂ p-fib) = p-fib
 
 -- | _×ₚ_ fst eliminator
 ×ₚ-fst : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ P
-×ₚ-fst .map-base (ptag , qtag) = ptag
-×ₚ-fst .map-fiber (ptag , qtag) pargs = inj₁ pargs
+×ₚ-fst .map-base (p-base , q-base) = p-base
+×ₚ-fst .map-fiber (p-base , q-base) p-fib = inj₁ p-fib
 
 -- | _×ₚ_ snd eliminator
 ×ₚ-snd : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ Q
-×ₚ-snd .map-base (ptag , qtag) = qtag
-×ₚ-snd .map-fiber (ptag , qtag) qargs = inj₂ qargs
+×ₚ-snd .map-base (p-base , q-base) = q-base
+×ₚ-snd .map-fiber (p-base , q-base) q-fib = inj₂ q-fib
 
 ×ₚ-swap : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ (Q ×ₚ P)
-×ₚ-swap .map-base (ptag , qtag) = qtag , ptag
-×ₚ-swap .map-fiber (ptag , qtag) (inj₁ qargs) = inj₂ qargs
-×ₚ-swap .map-fiber (ptag , qtag) (inj₂ pargs) = inj₁ pargs
+×ₚ-swap .map-base (p-base , q-base) = q-base , p-base
+×ₚ-swap .map-fiber (p-base , q-base) (inj₁ q-fib) = inj₂ q-fib
+×ₚ-swap .map-fiber (p-base , q-base) (inj₂ p-fib) = inj₁ p-fib
 
 ×ₚ-dupe : ∀{P : Poly} → P ⇒ P ×ₚ P
-×ₚ-dupe .map-base ptag =  ptag , ptag
-×ₚ-dupe .map-fiber ptag (inj₁ pargs) = pargs
-×ₚ-dupe .map-fiber ptag (inj₂ pargs) = pargs
+×ₚ-dupe .map-base p-base =  p-base , p-base
+×ₚ-dupe .map-fiber p-base (inj₁ p-fib) = p-fib
+×ₚ-dupe .map-fiber p-base (inj₂ p-fib) = p-fib
 
 _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
-(f &&& g) .map-base rtag =  map-base f rtag , map-base g rtag
-(f &&& g) .map-fiber rtag (inj₁ pargs) = map-fiber f rtag pargs
-(f &&& g) .map-fiber rtag (inj₂ qargs) = map-fiber g rtag qargs
+(f &&& g) .map-base r-base =  map-base f r-base , map-base g r-base
+(f &&& g) .map-fiber r-base (inj₁ p-fib) = map-fiber f r-base p-fib
+(f &&& g) .map-fiber r-base (inj₂ q-fib) = map-fiber g r-base q-fib
 
 ×ₚ-⟦⟧ : ∀{P Q : Poly} → ⟦ P ×ₚ Q ⟧ ≃ ⟦ P ⟧ ×₁ ⟦ Q ⟧
-×ₚ-⟦⟧ .to ((ptag , qtag) , f) = (ptag , λ pargs → f (inj₁ pargs)) , (qtag , λ qargs → f (inj₂ qargs))
-×ₚ-⟦⟧ .from ((ptag , f) , (qtag , g)) = (ptag , qtag) , [ f , g ]
+×ₚ-⟦⟧ .to ((p-base , q-base) , f) = (p-base , λ p-fib → f (inj₁ p-fib)) , (q-base , λ q-fib → f (inj₂ q-fib))
+×ₚ-⟦⟧ .from ((p-base , f) , (q-base , g)) = (p-base , q-base) , [ f , g ]

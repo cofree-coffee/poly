@@ -28,12 +28,12 @@ vnil : ∀{A : Set} → Vector 0 A
 vnil = zero , λ ()
 
 vcons : ∀{A : Set} → {n : ℕ} → A → Vector n A → Vector (suc n) A
-vcons a (tag , args) = tag , λ where
+vcons a (base , fiber) = base , λ where
   zero → a
-  (suc x) → args x
+  (suc x) → fiber x
 
 vector⇒list : ∀{A : Set} → ∀ (n : ℕ) → Vector n A → List A
-vector⇒list n (tag , args) = n , args
+vector⇒list n (base , fiber) = n , fiber
 
 list⇒vector : ∀{A : Set} → List A → Σ[ n ∈ ℕ ] Vector n A
-list⇒vector (tag , args) = tag , zero , args
+list⇒vector (base , fiber) = base , zero , fiber

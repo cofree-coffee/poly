@@ -18,7 +18,7 @@ Identity : Set → Set
 Identity = ⟦ 𝕐 ⟧
 
 runIdentity : ∀{A : Set} → Identity A → A
-runIdentity (tt , args) = args tt
+runIdentity (tt , fiber) = fiber tt
 
 id' : ∀{A : Set} → Identity A → Identity A
 id' id = idₚ {P = 𝕐} ⟨$⟩ id

@@ -21,36 +21,36 @@ _∨_ :  Poly → Poly → Poly
 P ∨ Q = P + (P ×ₚ Q) + Q
 
 -- _∨⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ∨ R ⇒ Q ∨ Z
--- (p⇒q ∨⇒ r⇒z) .map-base (inj₁ ptag) = inj₁ (map-base p⇒q ptag)
--- (p⇒q ∨⇒ r⇒z) .map-base (inj₂ (inj₁ (ptag , rtag))) = inj₂ (inj₁ ((map-base p⇒q ptag) , (map-base r⇒z rtag)))
--- (p⇒q ∨⇒ r⇒z) .map-base (inj₂ (inj₂ rtag)) = inj₂ (inj₂ (map-base r⇒z rtag))
--- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₁ ptag) args = map-fiber p⇒q ptag args
--- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₂ (inj₁ (ptag , rtag))) (qargs , zargs) = (map-fiber p⇒q ptag qargs) , map-fiber r⇒z rtag zargs
--- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₂ (inj₂ rtag)) args = map-fiber r⇒z rtag args
+-- (p⇒q ∨⇒ r⇒z) .map-base (inj₁ p-base) = inj₁ (map-base p⇒q p-base)
+-- (p⇒q ∨⇒ r⇒z) .map-base (inj₂ (inj₁ (p-base , r-base))) = inj₂ (inj₁ ((map-base p⇒q p-base) , (map-base r⇒z r-base)))
+-- (p⇒q ∨⇒ r⇒z) .map-base (inj₂ (inj₂ r-base)) = inj₂ (inj₂ (map-base r⇒z r-base))
+-- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₁ p-base) fiber = map-fiber p⇒q p-base fiber
+-- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₂ (inj₁ (p-base , r-base))) (q-fib , z-fib) = (map-fiber p⇒q p-base q-fib) , map-fiber r⇒z r-base z-fib
+-- (p⇒q ∨⇒ r⇒z) .map-fiber (inj₂ (inj₂ r-base)) fiber = map-fiber r⇒z r-base fiber
 
 -- | _∨_ This Inclusion
 This : ∀{P Q : Poly} → P ⇒ (P ∨ Q)
-This .map-base ptag = inj₁ ptag
-This .map-fiber ptag = id
+This .map-base p-base = inj₁ p-base
+This .map-fiber p-base = id
 
 -- | _∨_ That Inclusion
 That : ∀{P Q : Poly} → Q ⇒ (P ∨ Q)
-That .map-base qtag = inj₂ (inj₂ qtag)
-That .map-fiber qtag = id
+That .map-base q-base = inj₂ (inj₂ q-base)
+That .map-fiber q-base = id
 
 -- | _∨_ These Inclusion
 These : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ (P ∨ Q)
-These .map-base tags = inj₂ (inj₁ tags)
-These .map-fiber tags = id
+These .map-base bases = inj₂ (inj₁ bases)
+These .map-fiber bases = id
 
 -- | _∨_ Eliminator
 theseₚ : ∀{P Q R : Poly} → P ⇒ R → Q ⇒ R → (P ×ₚ Q) ⇒ R → (P ∨ Q) ⇒ R
-(theseₚ p⇒r q⇒r pq⇒r) .map-base  (inj₁ ptag) = map-base p⇒r ptag
-(theseₚ p⇒r q⇒r pq⇒r) .map-base (inj₂ (inj₁ tags)) = map-base pq⇒r tags
-(theseₚ p⇒r q⇒r pq⇒r) .map-base (inj₂ (inj₂ qtag)) = map-base q⇒r qtag
-(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₁ ptag) args = map-fiber p⇒r ptag args
-(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₁ tags)) args = map-fiber pq⇒r tags args
-(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₂ qtag)) args = map-fiber q⇒r qtag args
+(theseₚ p⇒r q⇒r pq⇒r) .map-base  (inj₁ p-base) = map-base p⇒r p-base
+(theseₚ p⇒r q⇒r pq⇒r) .map-base (inj₂ (inj₁ bases)) = map-base pq⇒r bases
+(theseₚ p⇒r q⇒r pq⇒r) .map-base (inj₂ (inj₂ q-base)) = map-base q⇒r q-base
+(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₁ p-base) fiber = map-fiber p⇒r p-base fiber
+(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₁ bases)) fiber = map-fiber pq⇒r bases fiber
+(theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₂ q-base)) fiber = map-fiber q⇒r q-base fiber
 --theseₚ p⇒r q⇒r pq⇒r = {!!}
 
 --------------------------------------------------------------------------------
@@ -62,13 +62,13 @@ infixr 8 _Ⓥ_
 _Ⓥ_ : Poly → Poly → Poly
 (P Ⓥ Q) .Base = P .Base × Q .Base
 (P Ⓥ Q) .Fiber = λ where
-  (ptag , qtag) →  Fiber P ptag ⊎ (Fiber P ptag × Fiber Q qtag) ⊎ Fiber Q qtag
+  (p-base , q-base) →  Fiber P p-base ⊎ (Fiber P p-base × Fiber Q q-base) ⊎ Fiber Q q-base
 
 _Ⓥ⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P Ⓥ  R ⇒ Q Ⓥ Z
-(p⇒q Ⓥ⇒ r⇒z) .map-base (ptag , rtag) = map-base p⇒q ptag , map-base r⇒z rtag
-(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₁ qargs) = inj₁ (map-fiber p⇒q ptag qargs)
-(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₂ (inj₁ (qargs , zargs))) = inj₂ (inj₁ ((map-fiber p⇒q ptag qargs) , (map-fiber r⇒z rtag zargs)))
-(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₂ (inj₂ zargs)) = inj₂ (inj₂ (map-fiber r⇒z rtag zargs))
+(p⇒q Ⓥ⇒ r⇒z) .map-base (p-base , r-base) = map-base p⇒q p-base , map-base r⇒z r-base
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inj₁ q-fib) = inj₁ (map-fiber p⇒q p-base q-fib)
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inj₂ (inj₁ (q-fib , z-fib))) = inj₂ (inj₁ ((map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)))
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inj₂ (inj₂ z-fib)) = inj₂ (inj₂ (map-fiber r⇒z r-base z-fib))
 
 --------------------------------------------------------------------------------
 

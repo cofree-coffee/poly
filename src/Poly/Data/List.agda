@@ -67,9 +67,9 @@ Nil : ∀{A : Set} → List A
 Nil = zero , λ ()
 
 Cons : ∀{A : Set} → A → List A → List A
-Cons a (tag , args) = (suc tag) , λ where
+Cons a (base , fiber) = (suc base) , λ where
   zero → a
-  (suc x) → args x
+  (suc x) → fiber x
 
 ex : Agda.List ℕ
 ex = List→ADT (Cons 20 (Cons 1 Nil))
@@ -99,7 +99,7 @@ empty = (zero , λ ()) , λ ()
 -- just-nil = (suc zero , λ _ → zero ) , λ ()
 
 -- just-cons : {A : Set} → A → List A → List-Maybe A
--- just-cons a (tag , args) = (suc tag , λ where x → suc zero) , λ x → a
+-- just-cons a (base , fiber) = (suc base , λ where x → suc zero) , λ x → a
 
 ×-monoid : ProposedMonoid (_×ₚ_) 𝟙
 P ×-monoid = listₚ

@@ -46,7 +46,7 @@ record Poly-Rep : Set where
   field
     Base : Set
     Functors : Base → Set → Set
-    IsRepr : ∀ (tag : Base) → IsRepresentable (Functors tag)
+    IsRepr : ∀ (base : Base) → IsRepresentable (Functors base)
 
 open Poly-Rep public
 
@@ -55,7 +55,7 @@ private variable
   P Q R : Poly-Rep
 
 intoFunctor : Poly-Rep → (Set → Set)
-intoFunctor cor = λ X → Σ[ tag ∈ cor .Base ] cor .Functors tag X
+intoFunctor cor = λ X → Σ[ base ∈ cor .Base ] cor .Functors base X
 
 --------------------------------------------------------------------------------
 
@@ -80,4 +80,4 @@ Base maybeₚ = Fin 2
 Functors maybeₚ zero X = Fin 0 → X
 Functors maybeₚ (suc zero) X = Fin 1 → X
 IsRepr maybeₚ zero = proveIsRepr (Fin 0) (record { to = λ f () ; from = λ g () ; from∘to = λ f → {!!} ; to∘from = λ y → {!!} })
-IsRepr maybeₚ (suc tag) = proveIsRepr (Fin 1) (record { to = λ F tt → {!!} ; from = λ f → {!!} ; from∘to = {!!} ; to∘from = {!!} })
+IsRepr maybeₚ (suc base) = proveIsRepr (Fin 1) (record { to = λ F tt → {!!} ; from = λ f → {!!} ; from∘to = {!!} ; to∘from = {!!} })

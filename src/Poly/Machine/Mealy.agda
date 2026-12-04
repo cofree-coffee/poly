@@ -23,7 +23,7 @@ Mealy S I O = monomial (S × I) S ⇒ monomial O ⊤
 
 mealy : ∀{S I O : Set} → (S × I → (S × O)) → Mealy S I O
 mealy f .map-base = proj₂ ∘ f
-mealy f .map-fiber tag = λ _ → (proj₁ ∘ f) tag
+mealy f .map-fiber base = λ _ → (proj₁ ∘ f) base
 
 -- | Evaluate one step of a Mealy Machine with a given input @I@ and
 -- | state @S@.

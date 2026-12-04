@@ -28,12 +28,12 @@ open _≃_
 --
 -- 𝟙y^𝟚 ◁ X ≡ 𝟙X^𝟚
 _◁_ : Poly → Poly → Poly
-(P ◁ Q) .Base = Σ[ ptag ∈ P .Base ] (P .Fiber ptag → Q .Base) 
+(P ◁ Q) .Base = Σ[ p-base ∈ P .Base ] (P .Fiber p-base → Q .Base) 
 (P ◁ Q) .Fiber  (pbase , f) =  Σ[ pfib ∈ P .Fiber pbase ] Q .Fiber (f pfib)
 
 _◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
-(p⇒q ◁⇒ r⇒z) .map-base (ptag , parg→rtag) = (map-base p⇒q ptag) , λ qargs → map-base r⇒z (parg→rtag (map-fiber p⇒q ptag qargs))
-(p⇒q ◁⇒ r⇒z) .map-fiber (ptag , parg→rtag) (qargs , zargs) = map-fiber p⇒q ptag qargs , map-fiber r⇒z (parg→rtag (map-fiber p⇒q ptag qargs)) zargs
+(p⇒q ◁⇒ r⇒z) .map-base (p-base , p-fib→r-base) = (map-base p⇒q p-base) , λ q-fib → map-base r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib))
+(p⇒q ◁⇒ r⇒z) .map-fiber (p-base , p-fib→r-base) (q-fib , z-fib) = map-fiber p⇒q p-base q-fib , map-fiber r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib)) z-fib
 
 ◁-split-l : {P : Poly} → P ⇒ P ◁ P
 ◁-split-l .map-base pbase = pbase , λ f → pbase
@@ -77,8 +77,8 @@ map-fiber (bwd ×-◁-iso) ((p-base , f) , q-base , g) (inj₂ q-fib , r-fib) = 
 
 --| Functor composition with _◁_ is well behaved.
 ⟦⟧-◁ : ∀{P Q : Poly} → ⟦ P ◁ Q ⟧ ≃ ⟦ P ⟧ ∘ ⟦ Q ⟧
-⟦⟧-◁ .to ((ptag , qtag) , f) = ptag , λ pargs → qtag pargs , λ qargs → f (pargs , qargs)
-⟦⟧-◁ .from (ptag , f) = (ptag , λ pargs → proj₁ (f pargs)) , λ{ (pargs , qargs) → proj₂ (f pargs) qargs }
+⟦⟧-◁ .to ((p-base , q-base) , f) = p-base , λ p-fib → q-base p-fib , λ q-fib → f (p-fib , q-fib)
+⟦⟧-◁ .from (p-base , f) = (p-base , λ p-fib → proj₁ (f p-fib)) , λ{ (p-fib , q-fib) → proj₂ (f p-fib) q-fib }
 
 pow-◁ : ℕ → Poly → Poly
 pow-◁ zero p = 𝕐 

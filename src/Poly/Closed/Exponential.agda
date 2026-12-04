@@ -24,48 +24,48 @@ open _≃_
 -- | Adjoint to the cartesian product _×ₚ_.
 -- Denoted q^p in the book.
 _~>_ : Poly → Poly → Poly
-P ~> Q = Product (P .Base) λ ptag → Q ◁ (constant (P .Fiber ptag) + 𝕐)
+P ~> Q = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) + 𝕐)
 
 -- | Adjoint to the parallel product _⊗_.
 [_~>_] : Poly → Poly → Poly
-[ P ~> Q ] = Product (P .Base) λ ptag → Q ◁ (constant (P .Fiber ptag) ×ₚ 𝕐)
+[ P ~> Q ] = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) ×ₚ 𝕐)
 
 -- | Does the converse hold?
 ⟦⟧-~> : ∀{P Q : Poly} → ∀{a b} → exp {a = a} {b = b} ⟦ P ⟧ ⟦ Q ⟧ ↝ ⟦ P ~> Q ⟧ 
 ⟦⟧-~> f =
-  (λ ptag → proj₁ (f (λ x _ → x) (ptag , λ _ → lift tt)) , λ qargs → inj₂ tt) ,
-  λ (ptag , qargs , tt) → proj₂ (f (λ x _ → x) (ptag , λ x → lift tt)) qargs
+  (λ p-base → proj₁ (f (λ x _ → x) (p-base , λ _ → lift tt)) , λ q-fib → inj₂ tt) ,
+  λ (p-base , q-fib , tt) → proj₂ (f (λ x _ → x) (p-base , λ x → lift tt)) q-fib
 
 -- | Adjunction _×ₚ Q ⊣ Q ~>_
 curry-×ₚ : ∀{P Q R : Poly} → P ×ₚ Q ⇒ R → P ⇒ (Q ~> R)
-curry-×ₚ P×Q⇒R .map-base ptag qtag = P×Q⇒R .map-base (ptag , qtag) , λ rargs →
-  case P×Q⇒R .map-fiber (ptag , qtag) rargs of λ where
-    (inj₁ pargs) → inj₂ tt
-    (inj₂ qargs) → inj₁ qargs
-curry-×ₚ P×Q⇒R .map-fiber ptag (qtag , rargs , f) with P×Q⇒R .map-fiber (ptag , qtag) rargs
-... | inj₁ pargs = pargs
+curry-×ₚ P×Q⇒R .map-base p-base q-base = P×Q⇒R .map-base (p-base , q-base) , λ r-fib →
+  case P×Q⇒R .map-fiber (p-base , q-base) r-fib of λ where
+    (inj₁ p-fib) → inj₂ tt
+    (inj₂ q-fib) → inj₁ q-fib
+curry-×ₚ P×Q⇒R .map-fiber p-base (q-base , r-fib , f) with P×Q⇒R .map-fiber (p-base , q-base) r-fib
+... | inj₁ p-fib = p-fib
 ... | inj₂ _ = ⊥-elim f
 
 uncurry-×ₚ : ∀{P Q R : Poly} → P ⇒ (Q ~> R) → P ×ₚ Q ⇒ R
-uncurry-×ₚ P⇒Q~>R .map-base (ptag , qtag) = proj₁ (P⇒Q~>R .map-base ptag qtag)
-uncurry-×ₚ P⇒Q~>R .map-fiber (ptag , qtag) rargs
-    with proj₂ (P⇒Q~>R .map-base ptag qtag) rargs | (λ x → P⇒Q~>R .map-fiber ptag (qtag , rargs , x))
-... | inj₁ qargs | _ = inj₂ qargs
+uncurry-×ₚ P⇒Q~>R .map-base (p-base , q-base) = proj₁ (P⇒Q~>R .map-base p-base q-base)
+uncurry-×ₚ P⇒Q~>R .map-fiber (p-base , q-base) r-fib
+    with proj₂ (P⇒Q~>R .map-base p-base q-base) r-fib | (λ x → P⇒Q~>R .map-fiber p-base (q-base , r-fib , x))
+... | inj₁ q-fib | _ = inj₂ q-fib
 ... | inj₂ tt    | f = inj₁ (f tt)
 
 apply-×ₚ : ∀{P Q : Poly} → (P ~> Q) ×ₚ P ⇒ Q
 apply-×ₚ = uncurry-×ₚ idₚ
 
 curry-⊗ : ∀{P Q R : Poly} → P ⊗ Q ⇒ R → P ⇒ [ Q ~> R ]
-curry-⊗ P⊗Q⇒R .map-base ptag qtag = P⊗Q⇒R .map-base (ptag , qtag) , λ rargs →
-  proj₂ (P⊗Q⇒R .map-fiber (ptag , qtag) rargs) , tt
-curry-⊗ P⊗Q⇒R .map-fiber ptag (qtag , rargs , inj₂ tt) =
-  proj₁ (P⊗Q⇒R .map-fiber (ptag , qtag) rargs)
+curry-⊗ P⊗Q⇒R .map-base p-base q-base = P⊗Q⇒R .map-base (p-base , q-base) , λ r-fib →
+  proj₂ (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib) , tt
+curry-⊗ P⊗Q⇒R .map-fiber p-base (q-base , r-fib , inj₂ tt) =
+  proj₁ (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib)
 
 uncurry-⊗ : ∀{P Q R : Poly} → P ⇒ [ Q ~> R ] → P ⊗ Q ⇒ R
-uncurry-⊗ P⇒[Q~>R] .map-base (ptag , qtag) = proj₁ (P⇒[Q~>R] .map-base ptag qtag)
-uncurry-⊗ P⇒[Q~>R] .map-fiber (ptag , qtag) rargs =
-  P⇒[Q~>R] .map-fiber ptag (qtag , rargs , inj₂ tt) , proj₁ (proj₂ (P⇒[Q~>R] .map-base ptag qtag) rargs)
+uncurry-⊗ P⇒[Q~>R] .map-base (p-base , q-base) = proj₁ (P⇒[Q~>R] .map-base p-base q-base)
+uncurry-⊗ P⇒[Q~>R] .map-fiber (p-base , q-base) r-fib =
+  P⇒[Q~>R] .map-fiber p-base (q-base , r-fib , inj₂ tt) , proj₁ (proj₂ (P⇒[Q~>R] .map-base p-base q-base) r-fib)
 
 apply-⊗ : ∀{P Q : Poly} → [ P ~> Q ] ⊗ P ⇒ Q
 apply-⊗ = uncurry-⊗ idₚ

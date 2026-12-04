@@ -54,8 +54,8 @@ Nothing : ∀{A : Set} → Maybe A
 Nothing = ηₚ nothing (tt , (λ ()))
 
 case-maybe : ∀{A B : Set} → B → (A → B) → Maybe A → B
-case-maybe cnothing cjust (inj₁ x , args) = cnothing
-case-maybe cnothing cjust (inj₂ y , args) = cjust (args tt)
+case-maybe cnothing cjust (inj₁ x , fiber) = cnothing
+case-maybe cnothing cjust (inj₂ y , fiber) = cjust (fiber tt)
 
 andᶠ : Fin 2 → Fin 2 → Fin 2
 andᶠ zero y = zero

@@ -29,10 +29,10 @@ _+_ : Poly → Poly → Poly
 (P + Q) .Fiber (inj₂ y) = Q .Fiber y
 
 _+⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P + R ⇒ Q + Z
-(p⇒q +⇒ r⇒z) .map-base (inj₁ ptag) = inj₁ (map-base p⇒q ptag)
-(p⇒q +⇒ r⇒z) .map-base (inj₂ rtag) = inj₂ (map-base r⇒z rtag)
-(p⇒q +⇒ r⇒z) .map-fiber (inj₁ ptag) = map-fiber p⇒q ptag
-(p⇒q +⇒ r⇒z) .map-fiber (inj₂ rtag) = map-fiber r⇒z rtag
+(p⇒q +⇒ r⇒z) .map-base (inj₁ p-base) = inj₁ (map-base p⇒q p-base)
+(p⇒q +⇒ r⇒z) .map-base (inj₂ r-base) = inj₂ (map-base r⇒z r-base)
+(p⇒q +⇒ r⇒z) .map-fiber (inj₁ p-base) = map-fiber p⇒q p-base
+(p⇒q +⇒ r⇒z) .map-fiber (inj₂ r-base) = map-fiber r⇒z r-base
 
 +-split-l : ∀{P : Poly} → P ⇒ P + P
 map-base +-split-l p-base = inj₁ p-base
@@ -73,25 +73,25 @@ rightₚ = +-unital-l .bwd ⨟ₚ +-monoid .ε +⇒ idₚ
 
 -- | Co-Product eliminator
 eitherₚ : ∀{P Q R : Poly} → P ⇒ R → Q ⇒ R → (P + Q) ⇒ R
-eitherₚ p⇒r q⇒r .map-base (inj₁ ptag) = p⇒r .map-base ptag
-eitherₚ p⇒r q⇒r .map-base (inj₂ qtag) = q⇒r .map-base qtag
-eitherₚ p⇒r q⇒r .map-fiber (inj₁ tag) = p⇒r .map-fiber tag
-eitherₚ p⇒r q⇒r .map-fiber (inj₂ tag) = q⇒r .map-fiber tag
+eitherₚ p⇒r q⇒r .map-base (inj₁ p-base) = p⇒r .map-base p-base
+eitherₚ p⇒r q⇒r .map-base (inj₂ q-base) = q⇒r .map-base q-base
+eitherₚ p⇒r q⇒r .map-fiber (inj₁ base) = p⇒r .map-fiber base
+eitherₚ p⇒r q⇒r .map-fiber (inj₂ base) = q⇒r .map-fiber base
 
 +-left : ∀{P Q R : Poly} → P ⇒ Q → (P + R) ⇒ (Q + R)
-+-left p⇒q .map-base (inj₁ ptag) = inj₁ (map-base p⇒q ptag)
-+-left p⇒q .map-base (inj₂ rtag) = inj₂ rtag
-+-left p⇒q .map-fiber (inj₁ ptag) args = map-fiber p⇒q ptag args
-+-left p⇒q .map-fiber (inj₂ rtag) args = args
++-left p⇒q .map-base (inj₁ p-base) = inj₁ (map-base p⇒q p-base)
++-left p⇒q .map-base (inj₂ r-base) = inj₂ r-base
++-left p⇒q .map-fiber (inj₁ p-base) fiber = map-fiber p⇒q p-base fiber
++-left p⇒q .map-fiber (inj₂ r-base) fiber = fiber
 
 right : ∀{P Q R : Poly} → P ⇒ Q → (R + P) ⇒ (R + Q)
-right p⇒q .map-base (inj₁ rtag) = inj₁ rtag
-right p⇒q .map-base (inj₂ ptag) = inj₂ (map-base p⇒q ptag)
-right p⇒q .map-fiber (inj₁ rtag) args = args
-right p⇒q .map-fiber (inj₂ ptag) args = map-fiber p⇒q ptag args
+right p⇒q .map-base (inj₁ r-base) = inj₁ r-base
+right p⇒q .map-base (inj₂ p-base) = inj₂ (map-base p⇒q p-base)
+right p⇒q .map-fiber (inj₁ r-base) fiber = fiber
+right p⇒q .map-fiber (inj₂ p-base) fiber = map-fiber p⇒q p-base fiber
 
 ⟦⟧-+ : ∀{P Q : Poly} → ⟦ P + Q ⟧ ≃ ⟦ P ⟧ +₁ ⟦ Q ⟧
-⟦⟧-+ .to (inj₁ ptag , x) = inj₁ (ptag , x)
-⟦⟧-+ .to (inj₂ qtag , y) = inj₂ (qtag , y)
-⟦⟧-+ .from (inj₁ (ptag , x)) = inj₁ ptag , x
-⟦⟧-+ .from (inj₂ (qtag , y)) = inj₂ qtag , y
+⟦⟧-+ .to (inj₁ p-base , x) = inj₁ (p-base , x)
+⟦⟧-+ .to (inj₂ q-base , y) = inj₂ (q-base , y)
+⟦⟧-+ .from (inj₁ (p-base , x)) = inj₁ p-base , x
+⟦⟧-+ .from (inj₂ (q-base , y)) = inj₂ q-base , y
