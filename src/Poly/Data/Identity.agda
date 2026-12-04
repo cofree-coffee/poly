@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.Identity where
+module Poly.Data.Identity where
 
 --------------------------------------------------------------------------------
 

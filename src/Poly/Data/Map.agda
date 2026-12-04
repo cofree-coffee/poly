@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type --allow-unsolved-metas #-}
-module Poly.Types.Map where
+module Poly.Data.Map where
 
 --------------------------------------------------------------------------------
 

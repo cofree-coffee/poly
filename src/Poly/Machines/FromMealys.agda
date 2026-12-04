@@ -15,7 +15,7 @@ open import Poly.Map.Iso
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore
 open import Poly.Monoidal.Compose
-open import Poly.Types.Store
+open import Poly.Data.Store
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------

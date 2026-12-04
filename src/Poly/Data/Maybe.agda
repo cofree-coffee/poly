@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.Maybe where
+module Poly.Data.Maybe where
 
 --------------------------------------------------------------------------------
 

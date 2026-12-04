@@ -1,4 +1,4 @@
-module Poly.Types.Store where
+module Poly.Data.Store where
 
 --------------------------------------------------------------------------------
 

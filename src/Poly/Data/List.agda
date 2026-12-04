@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.List where
+module Poly.Data.List where
 
 --------------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Coproduct hiding (_+_)
 open import Poly.Monoidal.Product hiding (×-monoid)
 open import Poly.Monoidal.These
-open import Poly.Types.Maybe
+open import Poly.Data.Maybe
 
 --------------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Lens where
+module Poly.Optic.Lens where
 
 --------------------------------------------------------------------------------
 

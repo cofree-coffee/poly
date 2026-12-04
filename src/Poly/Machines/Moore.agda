@@ -5,7 +5,7 @@ module Poly.Machines.Moore where
 open import Data.List using (List; _∷_; [])
 open import Data.Product using (_×_; _,_)
 open import Poly
-open import Poly.Lens
+open import Poly.Optic.Lens
 open import Poly.Monoidal.Tensor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 

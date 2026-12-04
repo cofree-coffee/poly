@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.Tuple where
+module Poly.Data.Tuple where
 
 --------------------------------------------------------------------------------
 

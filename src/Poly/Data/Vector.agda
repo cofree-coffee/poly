@@ -1,5 +1,5 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Types.Vector where
+module Poly.Data.Vector where
 
 --------------------------------------------------------------------------------
 
@@ -8,7 +8,7 @@ open import Data.Nat using (ℕ; zero; suc)
 open import Data.Product using (_,_; Σ-syntax)
 open import Poly
 open import Poly.Functor
-open import Poly.Types.List hiding (vcons)
+open import Poly.Data.List hiding (vcons)
 open import Data.Bool
 --------------------------------------------------------------------------------
 
