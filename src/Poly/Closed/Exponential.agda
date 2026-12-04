@@ -1,4 +1,4 @@
-module Poly.Exponentials where
+module Poly.Closed.Exponential where
 
 --------------------------------------------------------------------------------
 

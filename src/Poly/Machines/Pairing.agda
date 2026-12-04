@@ -11,7 +11,7 @@ open import Function using (id)
 open import Poly
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore
-open import Poly.Monoidal
+open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 

@@ -14,7 +14,7 @@ open import Poly.Map.Iso
 open import Poly.Machines.Mealy
 open import Poly.Machines.Moore
 open import Poly.Machines.Pairing
-open import Poly.Monoidal
+open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 

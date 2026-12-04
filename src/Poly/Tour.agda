@@ -10,7 +10,9 @@ import Poly.Algebra.Comonoid
 import Poly.Algebra.Monoid
 import Poly.Map.Iso
 import Poly.Examples
-import Poly.Exponentials
+import Poly.Closed
+import Poly.Closed.Hom
+import Poly.Closed.Exponential
 import Poly.Lens
 import Poly.Machines.Moore
 import Poly.Machines.Mealy
@@ -33,5 +35,6 @@ import Poly.Monoidal.Compose
 import Poly.Monoidal.These
 import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
+import Poly.Monoidal.Interchange
 import Poly.Functor.Set
 import Poly.WiringDiagrams
