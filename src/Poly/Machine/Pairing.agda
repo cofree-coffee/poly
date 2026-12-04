@@ -11,7 +11,6 @@ open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
 open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 
@@ -64,14 +63,3 @@ annihilate
   → Mealy T B A
   → monomial S S ⊗ monomial T T ⇒ 𝕐
 annihilate = witness (λ _ → tt)
-
--- | One tick of the closed loop.
-annihilate-step
-  : ∀ {S T A B : Set}
-  → (moore : Moore S A B)
-  → (mealy : Mealy T B A)
-  → (s : S)
-  → (t : T)
-  → annihilate moore mealy .map-fiber (s , t) tt
-  ≡ (moore .map-fiber s (mealy .map-base (t , moore .map-base s)) , mealy .map-fiber (t , moore .map-base s) tt)
-annihilate-step moore mealy s t = refl

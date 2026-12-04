@@ -61,16 +61,21 @@ import Poly.Data.Store
 -- Poly.Optic
 
 import Poly.Optic.Lens
+import Poly.Optic.Lens.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Machine
 
 open import Poly.Machine
 import Poly.Machine.Moore
+import Poly.Machine.Moore.Properties
 import Poly.Machine.Mealy
 import Poly.Machine.FromMealys
+import Poly.Machine.FromMealys.Properties
 import Poly.Machine.Pairing
+import Poly.Machine.Pairing.Properties
 import Poly.Machine.Close
+import Poly.Machine.Close.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Wiring

@@ -5,10 +5,12 @@ module Poly.Functor where
 
 open import Data.Product using (_,_; Σ-syntax; proj₁; proj₂)
 open import Data.Unit using (⊤; tt)
-open import Function using (id)
+open import Function using (Morphism; const; id)
 open import Poly.Core
 open import Poly.Map
 open import Poly.Functor.Set
+
+open _≃_
 
 --------------------------------------------------------------------------------
 
@@ -37,3 +39,15 @@ inert (tt , f) a = f tt a
 polymap : ∀{P Q : Poly} → ⟦ P ⟧ ↝ ⟦ Q ⟧ → P ⇒ Q
 polymap f .map-base p-base = proj₁ (f (p-base , id))
 polymap f .map-fiber p-base q-fib = proj₂ (f (p-base , id)) q-fib
+
+⟦⟧-𝕐 : ⟦ 𝕐 ⟧ ≃ id
+⟦⟧-𝕐 .to (_ , f) = f tt
+⟦⟧-𝕐 .from x = tt , λ _ → x
+
+⟦⟧-𝕐^ : ∀{ T : Set} → ⟦ 𝕐^ T ⟧ ≃ Morphism T
+⟦⟧-𝕐^ .to (_ , f) = f
+⟦⟧-𝕐^ .from = tt ,_
+
+⟦⟧-constant : ∀{S : Set} → ⟦ constant S ⟧ ≃ const S
+⟦⟧-constant .to (s , _) = s
+⟦⟧-constant .from = _, λ()

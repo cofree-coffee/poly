@@ -8,9 +8,7 @@ open import Data.Product using (_×_; _,_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Function using (id)
 open import Poly
-open import Poly.Optic.Lens
 open import Poly.Monoidal.Tensor
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 
@@ -28,9 +26,6 @@ Moore S I O = S y^ S ⇒ O y^ I
 moore : ∀{S I O : Set} → (S → O) → (S → I → S) → Moore S I O
 moore output transition .map-base = output
 moore output transition .map-fiber s = transition s
-
-Moore≡Lens : ∀{S I O : Set} → Moore S I O ≡ Lens S S O I
-Moore≡Lens = refl
 
 -- | We can then recover the output and transition functions by
 -- | eta-expanding around '.map-base' and '.map-fiber'.
