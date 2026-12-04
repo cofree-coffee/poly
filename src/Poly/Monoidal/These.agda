@@ -1,9 +1,9 @@
 {-# OPTIONS --type-in-type #-}
-module Poly.Monoidal.Or where
+module Poly.Monoidal.These where
 
 --------------------------------------------------------------------------------
 
-open import Data.Product using (_,_)
+open import Data.Product using (_×_; _,_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Function using (id)
 open import Poly
@@ -52,3 +52,38 @@ theseₚ : ∀{P Q R : Poly} → P ⇒ R → Q ⇒ R → (P ×ₚ Q) ⇒ R → (
 (theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₁ tags)) args = map-fiber pq⇒r tags args
 (theseₚ p⇒r q⇒r pq⇒r) .map-fiber (inj₂ (inj₂ qtag)) args = map-fiber q⇒r qtag args
 --theseₚ p⇒r q⇒r pq⇒r = {!!}
+
+--------------------------------------------------------------------------------
+
+-- | P Ⓥ Q
+--
+-- Σ[ (i , j) ∈ P .Base × Q . Base] x^(aᵢ Ⓥ bⱼ)
+infixr 8 _Ⓥ_
+_Ⓥ_ : Poly → Poly → Poly
+(P Ⓥ Q) .Base = P .Base × Q .Base
+(P Ⓥ Q) .Fiber = λ where
+  (ptag , qtag) →  Fiber P ptag ⊎ (Fiber P ptag × Fiber Q qtag) ⊎ Fiber Q qtag
+
+_Ⓥ⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P Ⓥ  R ⇒ Q Ⓥ Z
+(p⇒q Ⓥ⇒ r⇒z) .map-base (ptag , rtag) = map-base p⇒q ptag , map-base r⇒z rtag
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₁ qargs) = inj₁ (map-fiber p⇒q ptag qargs)
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₂ (inj₁ (qargs , zargs))) = inj₂ (inj₁ ((map-fiber p⇒q ptag qargs) , (map-fiber r⇒z rtag zargs)))
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (ptag , rtag) (inj₂ (inj₂ zargs)) = inj₂ (inj₂ (map-fiber r⇒z rtag zargs))
+
+--------------------------------------------------------------------------------
+
+-- | P ⊘ Q
+--
+-- P ⊘ Q ≔ P + (P ×ₚ Q) + Q
+infixr 4 _⊘_
+_⊘_ : Poly → Poly → Poly
+P ⊘ Q = P + (P ×ₚ Q) + Q
+
+--------------------------------------------------------------------------------
+
+-- | P ⊛ Q
+--
+-- P ⊛ Q ≔  P + (P Ⓥ Q) + Q
+infixr 4 _⊛_
+_⊛_ : Poly → Poly → Poly
+P ⊛ Q = P + (P Ⓥ Q) + Q

@@ -12,6 +12,7 @@ open import Poly
 open import Poly.Functor
 open import Poly.Functor.Set
 open import Poly.Monoidal.Compose
+open import Poly.Monoidal.Indexed
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
 open import Poly.Monoidal.Tensor

@@ -30,7 +30,8 @@ import Poly.Monoidal.Coproduct
 import Poly.Monoidal.Product
 import Poly.Monoidal.Tensor
 import Poly.Monoidal.Compose
-import Poly.Monoidal.Or
-import Poly.Monoidal.Other
+import Poly.Monoidal.These
+import Poly.Monoidal.Lifted
+import Poly.Monoidal.Indexed
 import Poly.Functor.Set
 import Poly.WiringDiagrams

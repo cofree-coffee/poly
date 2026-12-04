@@ -19,7 +19,7 @@ open import Poly.Algebra.Monoid
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Coproduct hiding (_+_)
 open import Poly.Monoidal.Product hiding (×-monoid)
-open import Poly.Monoidal.Or
+open import Poly.Monoidal.These
 open import Poly.Types.Maybe
 
 --------------------------------------------------------------------------------

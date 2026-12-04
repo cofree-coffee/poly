@@ -90,20 +90,8 @@ right p⇒q .map-base (inj₂ ptag) = inj₂ (map-base p⇒q ptag)
 right p⇒q .map-fiber (inj₁ rtag) args = args
 right p⇒q .map-fiber (inj₂ ptag) args = map-fiber p⇒q ptag args
 
--- | Index sums
-Sum : (I : Set) → (I → Poly) → Poly
-Sum I P .Base = ∃[ i ] P i .Base
-Sum I P .Fiber (i , ptag) = P i .Fiber ptag
-
-infix 2 Sum
-syntax Sum I (λ i → P) = Σₚ[ i ∈ I ] P
-
 ⟦⟧-+ : ∀{P Q : Poly} → ⟦ P + Q ⟧ ≃ ⟦ P ⟧ +₁ ⟦ Q ⟧
 ⟦⟧-+ .to (inj₁ ptag , x) = inj₁ (ptag , x)
 ⟦⟧-+ .to (inj₂ qtag , y) = inj₂ (qtag , y)
 ⟦⟧-+ .from (inj₁ (ptag , x)) = inj₁ ptag , x
 ⟦⟧-+ .from (inj₂ (qtag , y)) = inj₂ qtag , y
-
-⟦⟧-Sum : {I : Set} → {P : I → Poly} → ⟦ Σₚ[ i ∈ I ] (P i) ⟧ ≃ (Σ₁[ i ∈ I ] ⟦ P i ⟧)
-⟦⟧-Sum .to ((i , ptag) , f) = i , ptag , f
-⟦⟧-Sum .from (i , ptag , f) = (i , ptag) , f

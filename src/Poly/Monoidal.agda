@@ -12,8 +12,8 @@ open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Product
 open import Poly.Monoidal.Tensor
-open import Poly.Monoidal.Or
-open import Poly.Monoidal.Other
+open import Poly.Monoidal.These
+open import Poly.Monoidal.Lifted
 
 --------------------------------------------------------------------------------
 

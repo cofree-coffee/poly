@@ -67,15 +67,3 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
 ×ₚ-⟦⟧ : ∀{P Q : Poly} → ⟦ P ×ₚ Q ⟧ ≃ ⟦ P ⟧ ×₁ ⟦ Q ⟧
 ×ₚ-⟦⟧ .to ((ptag , qtag) , f) = (ptag , λ pargs → f (inj₁ pargs)) , (qtag , λ qargs → f (inj₂ qargs))
 ×ₚ-⟦⟧ .from ((ptag , f) , (qtag , g)) = (ptag , qtag) , [ f , g ]
-
--- | p ×ₚ q can be recovered as Product Bool (if _ then q else p)
-Product : (I : Set) → (I → Poly) → Poly
-(Product I f) .Base = ∀ (i : I) → f i .Base
-(Product I f) .Fiber tags = Σ[ i ∈ I ] (f i) .Fiber (tags i)
-
-infix 2 Product
-syntax Product I (λ i → P) = Πₚ[ i ∈ I ] P
-
-⟦⟧-Product : {I : Set} {P : I → Poly} → ⟦ Πₚ[ i ∈ I ] P i ⟧ ≃ (Π₁[ i ∈ I ] ⟦ P i ⟧)
-⟦⟧-Product .to (ptag , f) i = ptag i , λ pargs → f (i , pargs)
-⟦⟧-Product .from f = proj₁ ∘ f , λ (i , pargs) → proj₂ (f i) pargs
