@@ -4,7 +4,6 @@ module Poly.Data.Vector where
 
 open import Poly.Prelude
 open import Poly.Prelude.Fin
-open import Data.List.Base using (List; _∷_; [])
 open import Poly
 open import Poly.Functor
 open import Poly.Data.List hiding (vcons)

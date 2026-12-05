@@ -49,5 +49,6 @@ constant S = monomial S ⊥
 𝕐 = monomial ⊤ ⊤
 
 -- | Power.
+infix 30 𝕐^_
 𝕐^_ : (T : Type) → Poly
 𝕐^_ T = monomial ⊤ T

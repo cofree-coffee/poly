@@ -12,9 +12,8 @@ open _≃₁_
 --------------------------------------------------------------------------------
 
 -- | Interpretation of a Poly as a functor @Set → Set@
-instance
-  ⟦⟧-Poly : ⟦⟧-notation Poly
-  ⟦⟧-Poly = brackets (Type → Type) λ P X → Σ[ base ∈ P .Base ] (P .Fiber base → X)
+⟦_⟧ : Poly → (Type → Type)
+⟦ P ⟧ X = Σ[ base ∈ P .Base ] (P .Fiber base → X)
 
 mapₚ : ∀{P : Poly} → ∀{A B : Type} → (A → B) → ⟦ P ⟧ A → ⟦ P ⟧ B
 mapₚ f (base , fiber) = base , λ x → f (fiber x)
