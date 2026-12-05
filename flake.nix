@@ -9,7 +9,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
-        agda = pkgs.agda.withPackages (p: [ p.standard-library ]);
+        agda = pkgs.agda.withPackages (p: [ p.standard-library p._1lab ]);
       in
       {
         formatter = pkgs.nixpkgs-fmt;
