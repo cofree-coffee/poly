@@ -25,6 +25,7 @@ monomial : (S T : Type) ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ → Poly
 (monomial S T) .Base-set = hlevel 2
 (monomial S T) .Fiber-set = λ _ → hlevel 2
 
+infix 30 _y^_
 _y^_ = monomial
 
 -- | S × X⁰
