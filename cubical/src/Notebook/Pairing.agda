@@ -16,12 +16,12 @@ open import Poly.Monoidal.Tensor
 --------------------------------------------------------------------------------
 
 drop-⊤-fiber
-  : ∀ {S T : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄
+  : ∀ {S T : Type}
   → monomial S (T × ⊤) ⇒ monomial S T
 map-base drop-⊤-fiber = id
 map-fiber drop-⊤-fiber _ t = t , tt
 
-module _ {S T A B : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄ where
+module _ {S T A B : Type} where
 
   -- | A Mealy machine is a Moore machine on the interface [By , Ay].
   curry-mealy
@@ -40,21 +40,19 @@ module _ {S T A B : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ ⦃ _ 
 -- | Turn a map @Ay ⇒ By@ into a map out of @Ayᴮ@ that answers each
 -- | output with the reply of that map and observes both through @f@.
 reply-with
-  : ∀ { A B C : Type} ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄ ⦃ _ : H-Level C 2 ⦄
+  : ∀ { A B C : Type}
   → (A × B → C)
   → [ monomial A ⊤ , monomial B ⊤ ] ⇒ [ monomial A B , monomial C ⊤ ]
 map-base (reply-with f) Ay⇒By = record { map-base = λ a → f (a , (Ay⇒By .map-base a)) ; map-fiber = λ a _ → Ay⇒By .map-base a }
 map-fiber (reply-with _) Ay⇒By (a , tt) = a , tt
 
-module _
-  {S T A B : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄
-  where
+module _ {S T A B : Type} where
 
   -- | Close the loop between the two machines and observe each tick
   -- | through @f@. The Mealy machine reads the Moore output of the same
   -- | tick. The Moore machine reads the Mealy reply of the same tick.
   witness
-    : ∀ {C : Type} ⦃ _ : H-Level C 2 ⦄
+    : ∀ {C : Type}
     → (B × A → C)
     → Moore S A B
     → Mealy T B A

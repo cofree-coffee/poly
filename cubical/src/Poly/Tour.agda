@@ -15,6 +15,7 @@ import Poly.Map.Properties
 -- Poly.Monoidal
 
 import Poly.Monoidal.Tensor
+import Poly.Monoidal.Tensor.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Closed

@@ -12,8 +12,6 @@ open import Poly.Monoidal.Tensor
 [_,_] : Poly → Poly → Poly
 Base [ P , Q ] = P ⇒ Q
 Fiber [ P , Q ] = λ f → Σ[ p ∈ P .Base ] Q .Fiber (f .map-base p)
-Base-set [ P , Q ] = ⇒-is-set
-Fiber-set [ P , Q ] = λ f → Σ-is-hlevel 2 (P .Base-set) λ p → Q .Fiber-set (f .map-base p)
 
 ⊗-to-hom : ∀{ P Q R : Poly} → P ⊗ Q ⇒ R → P ⇒ [ Q , R ]
 map-base (map-base (⊗-to-hom p⊗q) p-base) q-base = p⊗q .map-base (p-base , q-base)

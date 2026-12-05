@@ -16,8 +16,6 @@ infixr 25 _⊗_
 _⊗_ : Poly → Poly → Poly
 (P ⊗ Q) .Base  = Base P × Base Q
 (P ⊗ Q) .Fiber (p-base , q-base) = Fiber P p-base × Fiber Q q-base
-(P ⊗ Q) .Base-set = ×-is-hlevel 2 (P .Base-set) (Q .Base-set)
-(P ⊗ Q) .Fiber-set (p-base , q-base) = ×-is-hlevel 2 (P .Fiber-set p-base) (Q .Fiber-set q-base)
 
 -- | Functorial Action of _⊗_
 infixr 45 _⊗⇒_
@@ -38,14 +36,12 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 -- | A helper function to help Agda resolve equality with no-eta-expansion.
 compute-tensor
   : ∀ {S T A B : Type}
-  → ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄
   → S y^ T ⊗ A y^ B ⇒ (S × A) y^ (T × B)
 map-base compute-tensor = id
 map-fiber compute-tensor = λ _ → id
 
 uncompute-tensor
   : ∀ {S T A B : Type}
-  → ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level T 2 ⦄ ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄
   → (S × A) y^ (T × B) ⇒ S y^ T ⊗ A y^ B
 map-base uncompute-tensor = id
 map-fiber uncompute-tensor = λ _ → id

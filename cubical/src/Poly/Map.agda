@@ -43,9 +43,3 @@ _⨟ₚ_ : ∀{P Q R : Poly} → P ⇒ Q → Q ⇒ R → P ⇒ R
 ⇒-path p q i .map-fiber = q i
 
 unquoteDecl ⇒-iso = declare-record-iso ⇒-iso (quote _⇒_)
-
-⇒-is-set : ∀{P Q : Poly} → is-set (P ⇒ Q)
-⇒-is-set {P} {Q} =
-  Iso→is-hlevel 2 ⇒-iso
-    (Σ-is-hlevel 2 (fun-is-hlevel 2 (Q .Base-set)) λ f →
-      Π-is-hlevel 2 λ base → fun-is-hlevel 2 (P .Fiber-set base))

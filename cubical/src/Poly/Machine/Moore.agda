@@ -16,10 +16,10 @@ open import Poly.Monoidal.Tensor
 -- S → O
 --
 -- Sxˢ → Oxᴵ
-Moore : (S I O : Type) ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level I 2 ⦄ ⦃ _ : H-Level O 2 ⦄ → Type
+Moore : (S I O : Type) → Type
 Moore S I O = S y^ S ⇒ O y^ I
 
-module _ {S I O : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level I 2 ⦄ ⦃ _ : H-Level O 2 ⦄ where
+module _ {S I O : Type} where
 
   -- | We can build a 'Moore' from an output function and a transition
   -- | function.
@@ -54,7 +54,6 @@ module _ {S I O : Type} ⦃ _ : H-Level S 2 ⦄ ⦃ _ : H-Level I 2 ⦄ ⦃ _ : 
 
 moore-×
   : ∀{S₁ S₂ I₁ I₂ O₁ O₂ : Type}
-  → ⦃ _ : H-Level S₁ 2 ⦄ ⦃ _ : H-Level S₂ 2 ⦄ ⦃ _ : H-Level I₁ 2 ⦄ ⦃ _ : H-Level I₂ 2 ⦄ ⦃ _ : H-Level O₁ 2 ⦄ ⦃ _ : H-Level O₂ 2 ⦄
   → Moore S₁ I₁ O₁ → Moore S₂ I₂ O₂ → Moore (S₁ × S₂) (I₁ × I₂) (O₁ × O₂)
 moore-× m n = uncompute-tensor ⨟ₚ m ⊗⇒ n ⨟ₚ compute-tensor
 
@@ -65,6 +64,6 @@ moore-× m n = uncompute-tensor ⨟ₚ m ⊗⇒ n ⨟ₚ compute-tensor
 -- Byᴬ ⇒ Byᴬ
 --
 -- monomial B B ⇒ monomial B A
-mds : ∀{A B : Type} ⦃ _ : H-Level A 2 ⦄ ⦃ _ : H-Level B 2 ⦄ → (A → B) → Moore B A B
+mds : ∀{A B : Type} → (A → B) → Moore B A B
 mds f .map-base = id
 mds f .map-fiber = λ _ a → f a

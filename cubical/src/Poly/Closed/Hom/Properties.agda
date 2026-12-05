@@ -5,6 +5,7 @@ module Poly.Closed.Hom.Properties where
 open import 1Lab.Prelude
 open import Poly.Core
 open import Poly.Map
+open import Poly.Map.Properties
 open import Poly.Monoidal.Tensor
 open import Poly.Closed.Hom
 
@@ -24,3 +25,8 @@ curry-equiv = Iso→Equiv curry-iso
 
 curry-path : ∀{P Q R : Poly} → (P ⊗ Q ⇒ R) ≡ (P ⇒ [ Q , R ])
 curry-path = ua curry-equiv
+
+hom-is-set-poly : ∀{P Q : Poly} → is-set-poly P → is-set-poly Q → is-set-poly [ P , Q ]
+hom-is-set-poly P-set Q-set .base-set = ⇒-is-set P-set Q-set
+hom-is-set-poly P-set Q-set .fiber-set f =
+  Σ-is-hlevel 2 (P-set .base-set) λ p-base → Q-set .fiber-set (f .map-base p-base)

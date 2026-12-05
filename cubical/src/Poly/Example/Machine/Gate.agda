@@ -12,7 +12,7 @@ open import Poly.Monoidal.Tensor
 --------------------------------------------------------------------------------
 -- Logic Gates
 
-Gate : (I O : Type) ⦃ _ : H-Level I 2 ⦄ ⦃ _ : H-Level O 2 ⦄ → Type
+Gate : (I O : Type) → Type
 Gate I O = Moore O I O
 
 nand : Fin 2 → Fin 2 → Fin 2
