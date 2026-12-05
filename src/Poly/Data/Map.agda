@@ -3,28 +3,26 @@ module Poly.Data.Map where
 
 --------------------------------------------------------------------------------
 
-open import Data.Bool using (_∨_; Bool; true; false; T)
-open import Data.Maybe using (Maybe; just; nothing)
-open import Data.Product using (_,_; Σ-syntax)
-open import Data.Unit using (tt)
+open import Poly.Prelude hiding (Map)
+open import Data.Bool.Base using (or; is-true)
+open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Poly
 open import Poly.Functor
-open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 --------------------------------------------------------------------------------
 
-Mapₚ : (K : Set) → Poly
+Mapₚ : (K : Type) → Poly
 (Mapₚ K) .Base = K → Bool
-Mapₚ K .Fiber = λ k→bool →  Σ[ k ∈ K ] T (k→bool k)
+Mapₚ K .Fiber = λ k→bool →  Σ[ k ∈ K ] is-true (k→bool k)
 
-Map : (K : Set) → (V : Set) → Set
+Map : (K : Type) → (V : Type) → Type
 Map K V = ⟦ Mapₚ K ⟧ V
 
-lookup : ∀{K V : Set} → Map K V → K → Maybe V 
+lookup : ∀{K V : Type} → Map K V → K → Maybe V 
 lookup (k→Bool , getter) k with k→Bool k in eq
 ... | false = nothing
-... | true = just (getter (k , subst T (sym eq) tt))
+... | true = just (getter (k , substᵢ is-true (symᵢ eq) tt))
 
-insert : ∀{K V : Set} → (K → K → Bool) → K → V → Map K V → Map K V
-insert _≗_ k v (k→Bool , getter) = (λ k₁ → (k ≗ k₁) ∨ k→Bool k₁) , λ where
+insert : ∀{K V : Type} → (K → K → Bool) → K → V → Map K V → Map K V
+insert _≗_ k v (k→Bool , getter) = (λ k₁ → or (k ≗ k₁) (k→Bool k₁)) , λ where
   (k , prf) → {!!}

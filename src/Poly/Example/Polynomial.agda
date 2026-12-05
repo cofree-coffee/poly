@@ -2,11 +2,10 @@ module Poly.Example.Polynomial where
 
 --------------------------------------------------------------------------------
 
-open import Data.Fin hiding (_+_)
-open import Data.Product using (Σ-syntax)
+open import Poly.Prelude
+open import Poly.Prelude.Fin
 open import Poly
 open import Poly.Functor
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 -- Examples
@@ -41,7 +40,7 @@ p .Fiber  = λ where
   (suc (suc (suc zero))) → Fin 0
 
 -- | P y ≡ Σ [ i ∈ Fin 4 ] y^aᵢ 
-_ : ∀ {Y : Set} → (⟦ p ⟧ Y) ≡ (Σ[ i ∈ Fin 4 ] (p .Fiber i → Y))
+_ : ∀ {Y : Type} → (⟦ p ⟧ Y) ≡ (Σ[ i ∈ Fin 4 ] (p .Fiber i → Y))
 _ = refl
 
 -- | Adding coefficients to a polynomial.

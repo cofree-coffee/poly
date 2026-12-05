@@ -7,8 +7,7 @@ module Notebook.Close where
 
 --------------------------------------------------------------------------------
 
-open import Data.Product using (_,_)
-open import Data.Unit using (⊤; tt)
+open import Poly.Prelude
 open import Poly
 open import Poly.Map.Iso
 open import Poly.Machine.Mealy
@@ -16,7 +15,6 @@ open import Poly.Machine.Moore
 open import Notebook.Pairing
 open import Poly.Closed.Hom
 open import Poly.Monoidal.Tensor
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 -- The closing map
@@ -52,12 +50,12 @@ pair m n = (m ⊗⇒ n) ⨟ₚ ⊗-assoc .bwd ⨟ₚ close
 -- 'annihilate' is 'pair' at P = By and Q = Ay
 
 -- | The Moore interface @Byᴬ@ in the form @P ⊗ [ Q , 𝕐 ]@.
-moore-interface : ∀ {A B : Set} → monomial B A ⇒ monomial B ⊤ ⊗ [ monomial A ⊤ , 𝕐 ]
+moore-interface : ∀ {A B : Type} → monomial B A ⇒ monomial B ⊤ ⊗ [ monomial A ⊤ , 𝕐 ]
 moore-interface .map-base b = b , record { map-base = λ _ → tt ; map-fiber = λ _ _ → tt }
 moore-interface .map-fiber b (tt , (a , tt)) = a
 
 annihilate-pair-fiber
-  : ∀ {S T A B : Set}
+  : ∀ {S T A B : Type}
   → (moore : Moore S A B)
   → (mealy : Mealy T B A)
   → (s : S)

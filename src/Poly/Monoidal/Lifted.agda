@@ -3,7 +3,7 @@ module Poly.Monoidal.Lifted where
 
 --------------------------------------------------------------------------------
 
-open import Data.Product using (_×_; _,_)
+open import Poly.Prelude
 open import Poly
 
 --------------------------------------------------------------------------------
@@ -14,6 +14,6 @@ open import Poly
 --    Σ[ (p, q) ∈ P .Base × Q .Base ] (P .Fiber q) ∙ (Q .Fiber q)
 --
 -- TODO: Demand an actual monoid on set:
-_⊙_ : (Set → Set → Set) → Poly → Poly → Poly
+_⊙_ : (Type → Type → Type) → Poly → Poly → Poly
 Base ((_∙_ ⊙ P) Q) = P .Base × Q .Base
 Fiber ((_∙_ ⊙ P) Q) (p-base , q-base) = P .Fiber  p-base ∙ Q .Fiber  q-base

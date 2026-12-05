@@ -4,29 +4,28 @@ module Poly.Sketch.Representable where
 
 --------------------------------------------------------------------------------
 
-open import Data.Fin using (Fin; suc; zero)
-open import Data.Product using (Σ-syntax)
+open import Poly.Prelude hiding (Iso)
+open import Poly.Prelude.Fin
 open import Poly
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 
-infix 0 _≃_
-record _≃_ (F G : (Set → Set)) : Set₁ where
+infix 0 _≃₁_
+record _≃₁_ (F G : (Type → Type)) : Type₁ where
   field
-    to   : ∀ {X : Set} → F X → G X
-    from : ∀ {X : Set} → G X → F X
-    from∘to : ∀ {X : Set} (x : F X) → from (to x) ≡ x
-    to∘from : ∀ {X : Set} (y : G X) → to (from y) ≡ y
-open _≃_
+    to   : ∀ {X : Type} → F X → G X
+    from : ∀ {X : Type} → G X → F X
+    from∘to : ∀ {X : Type} (x : F X) → from (to x) ≡ x
+    to∘from : ∀ {X : Type} (y : G X) → to (from y) ≡ y
+open _≃₁_
 
 --------------------------------------------------------------------------------
 
-record IsRepresentable (F : Set → Set) : Set₁ where
+record IsRepresentable (F : Type → Type) : Type₁ where
   constructor proveIsRepr
   field
-    Index : Set
-    Iso : F ≃ λ X → (Index → X)
+    Index : Type
+    Iso : F ≃₁ λ X → (Index → X)
 
 trivial : ∀ I → IsRepresentable (λ X → (I → X))
 (trivial I) .IsRepresentable.Index = I
@@ -40,21 +39,21 @@ trivial : ∀ I → IsRepresentable (λ X → (I → X))
 
 --------------------------------------------------------------------------------
 
-record Poly-Rep : Set₁ where
+record Poly-Rep : Type₁ where
   no-eta-equality
   constructor poly
   field
-    Base : Set
-    Functors : Base → Set → Set
+    Base : Type
+    Functors : Base → Type → Type
     IsRepr : ∀ (base : Base) → IsRepresentable (Functors base)
 
 open Poly-Rep public
 
 private variable
-  A B C D S T I O : Set
+  A B C D S T O : Type
   P Q R : Poly-Rep
 
-intoFunctor : Poly-Rep → (Set → Set)
+intoFunctor : Poly-Rep → (Type → Type)
 intoFunctor cor = λ X → Σ[ base ∈ cor .Base ] cor .Functors base X
 
 --------------------------------------------------------------------------------
@@ -71,7 +70,7 @@ IsRepr identityₚ zero =
       ; to∘from = λ f → refl
       })
 
-Identity : Set → Set
+Identity : Type → Type
 Identity = intoFunctor identityₚ
 
 -- TODO:

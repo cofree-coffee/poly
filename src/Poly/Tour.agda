@@ -6,11 +6,14 @@ module Poly.Tour where
 
 open import Poly
 import Poly.Core
+import Poly.Prelude
+import Poly.Prelude.Fin
 
 --------------------------------------------------------------------------------
 -- Poly.Map
 
 import Poly.Map
+import Poly.Map.Properties
 import Poly.Map.Iso
 
 --------------------------------------------------------------------------------
@@ -33,6 +36,7 @@ open import Poly.Monoidal
 import Poly.Monoidal.Coproduct
 import Poly.Monoidal.Product
 import Poly.Monoidal.Tensor
+import Poly.Monoidal.Tensor.Properties
 import Poly.Monoidal.Compose
 import Poly.Monoidal.These
 import Poly.Monoidal.Lifted
@@ -44,6 +48,7 @@ import Poly.Monoidal.Interchange
 
 open import Poly.Closed
 import Poly.Closed.Hom
+import Poly.Closed.Hom.Properties
 import Poly.Closed.Exponential
 
 --------------------------------------------------------------------------------

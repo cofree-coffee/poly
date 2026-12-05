@@ -2,11 +2,11 @@ module Poly.Example.Machine.Counter where
 
 --------------------------------------------------------------------------------
 
-open import Data.Fin using (Fin; zero)
-open import Data.List using (_∷_; [])
-open import Data.Nat using (_⊔_; ℕ)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Function using (id)
+open import Poly.Prelude
+open import Data.Nat.Base using (max)
+open import Data.Sum.Base using (_⊎_; inl; inr)
+open import Poly.Prelude.Fin
+open import Data.List.Base using (List; _∷_; [])
 open import Poly
 open import Poly.Machine.Moore
 open import Poly.Monoidal.Product
@@ -19,9 +19,9 @@ open import Poly.Monoidal.Product
 -- ℕy^ℕ ⇒ ℕy^ℕ
 --
 -- monomial ℕ ℕ ⇒ monomial ℕ ℕ
-latch : Moore ℕ ℕ ℕ
+latch : Moore Nat Nat Nat
 map-base latch = id
-map-fiber latch = _⊔_
+map-fiber latch = max
 
 run-latch = process-moore 0 (1 ∷ 2 ∷ 2 ∷ 4 ∷ 3 ∷ 1 ∷ []) latch 
 
@@ -31,9 +31,9 @@ run-latch = process-moore 0 (1 ∷ 2 ∷ 2 ∷ 4 ∷ 3 ∷ 1 ∷ []) latch
 -- ℕy^ℕ ⇒ ℕy
 --
 -- monomial ℕ ℕ ⇒ monomial ℕ (Fin 1)
-counter : Moore ℕ (Fin 1) ℕ
+counter : Moore Nat (Fin 1) Nat
 counter .map-base = id
-counter .map-fiber n zero =  ℕ.suc n
+counter .map-fiber n zero =  suc n
 
 run-counter = process-moore' 0 (zero ∷ zero ∷ zero ∷ zero ∷ []) counter
 
@@ -45,7 +45,7 @@ run-counter = process-moore' 0 (zero ∷ zero ∷ zero ∷ zero ∷ []) counter
 -- ℕy^ℕ ⇒ ℕy
 --
 -- monomial ℕ ℕ ⇒ monomial ℕ (Fin 1)
-repeater : Moore ℕ (Fin 1) ℕ
+repeater : Moore Nat (Fin 1) Nat
 repeater .map-base n = n
 repeater .map-fiber n zero = n
 
@@ -58,7 +58,7 @@ run-repeater = process-moore' 7 (zero ∷ zero ∷ zero ∷ []) repeater
 -- ℕy^ℕ ⇒ y^ℕ
 --
 -- monomial ℕ ℕ ⇒ monomial (Fin 1) ℕ
-const-1 : Moore ℕ ℕ (Fin 1) 
+const-1 : Moore Nat Nat (Fin 1) 
 const-1 .map-base n = zero
 const-1 .map-fiber n = id
 
@@ -71,10 +71,10 @@ run-const-one = process-moore' 1 (1 ∷ 2 ∷ 3 ∷ []) const-1
 -- ℕy^ℕ ⇒ ℕy^(ℕ + 1)
 --
 -- monomial ℕ ℕ ⇒ monomial ℕ (ℕ ⊎ Fin 1)
-const-1+repeater' : Moore ℕ (ℕ ⊎ Fin 1) ℕ 
+const-1+repeater' : Moore Nat (Nat ⊎ Fin 1) Nat 
 const-1+repeater' .map-base = id
-const-1+repeater' .map-fiber n (inj₁ n') = n'
-const-1+repeater' .map-fiber n (inj₂ zero) = n
+const-1+repeater' .map-fiber n (inl n') = n'
+const-1+repeater' .map-fiber n (inr zero) = n
 
 -- | The binary categorical product implemented using more general
 -- Poly combinators.
@@ -82,10 +82,10 @@ const-1+repeater' .map-fiber n (inj₂ zero) = n
 -- >--ℕ+1--[ ]--1×ℕ-->
 --
 -- ℕy^ℕ ⇒ y^ℕ × ℕy 
-const-1+repeater : monomial ℕ ℕ ⇒ monomial (Fin 1) ℕ ×ₚ monomial ℕ (Fin 1) 
+const-1+repeater : monomial Nat Nat ⇒ monomial (Fin 1) Nat ×ₚ monomial Nat (Fin 1) 
 const-1+repeater = const-1 &&& repeater
 -- const-1+repeater .map-base n = zero , n
 -- const-1+repeater .map-fiber n (inj₁ n') = n'
 -- const-1+repeater .map-fiber n (inj₂ zero) = n
 
-run-const-1+repeater = process-moore' 0 (inj₁ 1 ∷ inj₂ zero ∷ inj₂ zero ∷ inj₁ 3 ∷ inj₂ zero ∷ []) const-1+repeater'
+run-const-1+repeater = process-moore' 0 (inl 1 ∷ inr zero ∷ inr zero ∷ inl 3 ∷ inr zero ∷ []) const-1+repeater'

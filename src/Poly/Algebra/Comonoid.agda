@@ -3,11 +3,12 @@ module Poly.Algebra.Comonoid where
 
 --------------------------------------------------------------------------------
 
+open import Poly.Prelude
 open import Poly
 
 --------------------------------------------------------------------------------
 
-record ProposedComonoid (_⊙_ : Poly → Poly → Poly) (I : Poly) : Set₁ where
+record ProposedComonoid (_⊙_ : Poly → Poly → Poly) (I : Poly) : Type₁ where
   constructor proposedComonoid
   field
     P : Poly

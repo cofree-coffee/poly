@@ -2,8 +2,8 @@ module Poly.Example.Machine.Gate where
 
 --------------------------------------------------------------------------------
 
-open import Data.Fin using (Fin; suc; zero)
-open import Data.Product using (_×_; _,_)
+open import Poly.Prelude
+open import Poly.Prelude.Fin
 open import Poly
 open import Poly.Machine.Moore
 open import Poly.Monoidal.Tensor
@@ -11,7 +11,7 @@ open import Poly.Monoidal.Tensor
 --------------------------------------------------------------------------------
 -- Logic Gates
 
-Gate : Set → Set → Set
+Gate : Type → Type → Type
 Gate I O = Moore O I O
 
 -- | NAND

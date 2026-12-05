@@ -2,12 +2,8 @@ module Poly.Functor.Set where
 
 --------------------------------------------------------------------------------
 
-open import Data.Product using (_×_; ∃-syntax)
+open import Poly.Prelude
 open import Data.Sum.Base using (_⊎_)
-open import Effect.Functor using (RawFunctor)
-open import Function.Base using (id ; _∘_)
-open import Level using (Level; suc; _⊔_)
-open import Relation.Binary using (_Preserves_⟶_)
 
 --------------------------------------------------------------------------------
 
@@ -16,54 +12,56 @@ open import Relation.Binary using (_Preserves_⟶_)
 private variable
   a b c d : Level
 
-infix 4 _↝_ _≃_
+infix 4 _↝_ _≃₁_
 
 -- | Natural transformation between functors on Set.
-_↝_ : (Set a → Set b) → (Set a → Set c) → Set (suc a ⊔ b ⊔ c)
+_↝_ : (Type a → Type b) → (Type a → Type c) → Type (lsuc a ⊔ b ⊔ c)
 F ↝ G = ∀ {A} → F A → G A
 
 -- | Natural isomorphism.
-record _≃_ (F : Set a → Set b) (G : Set a → Set c) : Set (suc a ⊔ b ⊔ c) where
+record _≃₁_ (F : Type a → Type b) (G : Type a → Type c) : Type (lsuc a ⊔ b ⊔ c) where
   constructor _,_
   field
     to : F ↝ G
     from : G ↝ F
 
-≃-refl : {F : Set a → Set b} → F ≃ F
+≃-refl : {F : Type a → Type b} → F ≃₁ F
 ≃-refl = id , id
 
-≃-sym : {F : Set a → Set b} {G : Set a → Set c} → F ≃ G → G ≃ F
+≃-sym : {F : Type a → Type b} {G : Type a → Type c} → F ≃₁ G → G ≃₁ F
 ≃-sym (to , from) = from , to
 
-≃-trans : {F : Set a → Set b} {G : Set a → Set c} {H : Set a → Set d} → F ≃ G → G ≃ H → F ≃ H
+≃-trans : {F : Type a → Type b} {G : Type a → Type c} {H : Type a → Type d} → F ≃₁ G → G ≃₁ H → F ≃₁ H
 ≃-trans (to₁ , from₁) (to₂ , from₂) = (to₂ ∘ to₁) , (from₁ ∘ from₂)
 
-≃-∘₁ : {F : Set b → Set c} → ⦃ RawFunctor F ⦄ → (F ∘_) Preserves (_≃_ {a = a}) ⟶ _≃_
-≃-∘₁ ⦃ RawF ⦄ (to , from) = (to <$>_) , (from <$>_)
-  where open RawFunctor RawF
+≃-∘₁
+  : {F : Type b → Type c} {G H : Type a → Type b}
+  → (map : ∀ {A B} → (A → B) → F A → F B)
+  → G ≃₁ H → (F ∘ G) ≃₁ (F ∘ H)
+≃-∘₁ map (to , from) = map to , map from
 
-≃-∘₂ : {F : Set a → Set b} → (_∘ F) Preserves _≃_ ⟶ (_≃_ {b = c})
+≃-∘₂ : {F : Type a → Type b} {G : Type b → Type c} {H : Type b → Type d} → G ≃₁ H → (G ∘ F) ≃₁ (H ∘ F)
 ≃-∘₂ (to , from) = to , from
 
 -- * Operations
 
-infixl 6 _+₁_
-infixl 7 _×₁_
+infixl 23 _+₁_
+infixl 25 _×₁_
 
 -- | Sum of two functors (aka. coproduct).
-_+₁_ : (F G : Set a → Set b) → Set a → Set b
+_+₁_ : (F G : Type a → Type b) → Type a → Type b
 (F +₁ G) A = F A ⊎ G A
 
 -- | Cartesian product of two functors.
-_×₁_ : (F G : Set a → Set b) → Set a → Set b
+_×₁_ : (F G : Type a → Type b) → Type a → Type b
 (F ×₁ G) A = F A × G A
 
 -- | Sum of functors.
-Sum₁ : (I : Set a) → (I → Set b → Set (a ⊔ c)) → Set b → Set (a ⊔ c)
-Sum₁ I F A = ∃[ i ] F i A
+Sum₁ : (I : Type a) → (I → Type b → Type (a ⊔ c)) → Type b → Type (a ⊔ c)
+Sum₁ I F A = Σ[ i ∈ I ] F i A
 
 -- | Product of functors.
-Product₁ : (I : Set a) → (I → Set b → Set (a ⊔ c)) → Set b → Set (a ⊔ c)
+Product₁ : (I : Type a) → (I → Type b → Type (a ⊔ c)) → Type b → Type (a ⊔ c)
 Product₁ I F A = (i : I) → F i A
 
 infix 2 Sum₁ Product₁
@@ -71,9 +69,9 @@ syntax Sum₁ I (λ i → F) = Σ₁[ i ∈ I ] F
 syntax Product₁ I (λ i → F) = Π₁[ i ∈ I ] F
 
 -- | Day convolution.
-day : (F : Set a → Set b) (G : Set a → Set c) → Set a → Set (suc a ⊔ b ⊔ c)
-day F G A = ∃[ B ] ∃[ C ] (B → C → A) × F B × G C
+day : (F : Type a → Type b) (G : Type a → Type c) → Type a → Type (lsuc a ⊔ b ⊔ c)
+day {a = a} F G A = Σ[ B ∈ Type a ] Σ[ C ∈ Type a ] (B → C → A) × F B × G C
 
 -- | Closure of Day convolution.
-exp : (F : Set a → Set b) (G : Set a → Set c) → Set a → Set (suc a ⊔ b ⊔ c)
+exp : (F : Type a → Type b) (G : Type a → Type c) → Type a → Type (lsuc a ⊔ b ⊔ c)
 exp F G A = ∀ {B C} → (A → B → C) → F B → G C

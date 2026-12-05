@@ -2,8 +2,7 @@ module Poly.Core where
 
 --------------------------------------------------------------------------------
 
-open import Data.Empty using (⊥)
-open import Data.Unit using (⊤)
+open import Poly.Prelude
 
 --------------------------------------------------------------------------------
 
@@ -25,25 +24,34 @@ open import Data.Unit using (⊤)
 -- p x ≔ Σ[ i ∈ I ] x^aᵢ
 --
 -- I is thus @P .Base@ and @aᵢ@ is @P .Fiber i@.
-record Poly : Set₁ where
+record Poly : Type₁ where
   no-eta-equality
   field
-    Base : Set
-    Fiber : Base → Set
+    Base : Type
+    Fiber : Base → Type
 
 open Poly public
+
+record is-set-poly (P : Poly) : Type where
+  no-eta-equality
+  field
+    base-set : is-set (P .Base)
+    fiber-set : (base : P .Base) → is-set (P .Fiber base)
+
+open is-set-poly public
 
 --------------------------------------------------------------------------------
 
 -- | S × Yᵀ
-monomial : Set → Set → Poly
+monomial : (S T : Type) → Poly
 (monomial S T) .Base = S
-(monomial S T) .Fiber  = λ _ → T
+(monomial S T) .Fiber = λ _ → T
 
+infix 30 _y^_
 _y^_ = monomial
 
 -- | S × X⁰
-constant : Set → Poly
+constant : (S : Type) → Poly
 constant S = monomial S ⊥
 
 𝟘 : Poly
@@ -59,5 +67,6 @@ constant S = monomial S ⊥
 𝕐 = monomial ⊤ ⊤
 
 -- | Power.
-𝕐^_ : Set → Poly
-𝕐^_ = monomial ⊤
+infix 30 𝕐^_
+𝕐^_ : (T : Type) → Poly
+𝕐^_ T = monomial ⊤ T

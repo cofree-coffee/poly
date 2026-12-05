@@ -2,15 +2,11 @@ module Poly.Data.Tuple where
 
 --------------------------------------------------------------------------------
 
-open import Data.Nat
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (_×_; _,_; Σ-syntax; proj₁; proj₂)
-open import Data.Unit using (tt)
-open import Data.Fin using (Fin; zero; suc)
+open import Poly.Prelude
+open import Poly.Prelude.Fin
 open import Poly
 open import Poly.Functor
 open import Poly.Monoidal
-open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 
 --------------------------------------------------------------------------------
 
@@ -19,7 +15,7 @@ open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 2-tuple .Base = Fin 1
 2-tuple .Fiber = λ _ → Fin 2
 
-2-Tuple : Set → Set → Set
+2-Tuple : Type → Type → Type
 2-Tuple A B = ⟦ 2-tuple ⟧ (A × B)
 
 -- mk-tuple : ∀{A : Set} → A → A → 2-Tuple A

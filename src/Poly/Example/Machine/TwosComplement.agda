@@ -2,10 +2,9 @@ module Poly.Example.Machine.TwosComplement where
 
 --------------------------------------------------------------------------------
 
-open import Data.Bool using (Bool; true; false)
-open import Data.Fin using (Fin; suc; zero)
-open import Data.List using (_∷_; [])
-open import Data.Product using (_,_)
+open import Poly.Prelude
+open import Poly.Prelude.Fin
+open import Data.List.Base using (List; _∷_; [])
 open import Poly
 open import Poly.Machine.Mealy
 

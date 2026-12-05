@@ -2,9 +2,7 @@ module Poly.Monoidal.Tensor where
 
 --------------------------------------------------------------------------------
 
-open import Data.Unit
-open import Data.Product using (_×_; _,_)
-open import Function using (const; id)
+open import Poly.Prelude
 open import Poly
 open import Poly.Functor
 open import Poly.Map.Iso
@@ -12,7 +10,7 @@ open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
 open import Poly.Functor.Set
 
-open _≃_
+open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -20,25 +18,26 @@ open _≃_
 -- Also called the Parallel Product of two Polynomials
 --
 -- P ⊗ Q ≔ ∑[ i ∈ P .Base × Q .Base ] y^(aᵢ × bⱼ)
-infixr 7 _⊗_
+infixr 25 _⊗_
 _⊗_ : Poly → Poly → Poly
 (P ⊗ Q) .Base  = Base P × Base Q
 (P ⊗ Q) .Fiber (p-base , q-base) = Fiber P p-base × Fiber Q q-base
 
 -- | A helper function to help Agda resolve equality with no-eta-expansion.
 compute-tensor
-  : ∀ {S T A B : Set}
+  : ∀ {S T A B : Type}
   → S y^ T ⊗ A y^ B ⇒ (S × A) y^ (T × B)
 map-base compute-tensor = id
-map-fiber compute-tensor = const id
+map-fiber compute-tensor = (λ _ → id)
 
 uncompute-tensor
-  : ∀ {S T A B : Set}
+  : ∀ {S T A B : Type}
   → (S × A) y^ (T × B) ⇒ S y^ T ⊗ A y^ B 
 map-base uncompute-tensor = id
-map-fiber uncompute-tensor = const id
+map-fiber uncompute-tensor = (λ _ → id)
 
 -- | Functorial Action of _⊗_
+infixr 45 _⊗⇒_
 _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 (p⇒q ⊗⇒ r⇒z) .map-base (p-base , r-base) = (map-base p⇒q p-base) , (map-base r⇒z r-base)
 (p⇒q ⊗⇒ r⇒z) .map-fiber (p-base , r-base) (q-fib , z-fib) = (map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)
@@ -78,6 +77,6 @@ map-base (bwd ⊗-assoc) ((p-base , q-base) , r-base) = (p-base , q-base , r-bas
 map-fiber (bwd ⊗-assoc) _ (p-fib , (q-fib , r-fib)) = ((p-fib , q-fib) , r-fib)
 
 -- | The parallel product represents day convolution.
-⊗-⟦⟧ : ∀{P Q : Poly} → ⟦ P ⊗ Q ⟧ ≃ day ⟦ P ⟧ ⟦ Q ⟧
+⊗-⟦⟧ : ∀{P Q : Poly} → ⟦ P ⊗ Q ⟧ ≃₁ day ⟦ P ⟧ ⟦ Q ⟧
 ⊗-⟦⟧ {P = P} {Q = Q} .to ((p-base , q-base) , f) = P .Fiber p-base , Q .Fiber q-base , (λ p-fib q-fib → f (p-fib , q-fib)) , (p-base , id) , (q-base , id)
 ⊗-⟦⟧ .from (B , C , f , (p-base , b) , (q-base , c)) = (p-base , q-base) , λ (p-fib , q-fib) → f (b p-fib) (c q-fib)

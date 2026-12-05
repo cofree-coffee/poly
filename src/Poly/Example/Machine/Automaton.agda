@@ -2,9 +2,9 @@ module Poly.Example.Machine.Automaton where
 
 --------------------------------------------------------------------------------
 
-open import Data.Bool using (Bool; true; false)
-open import Data.Fin using (Fin; suc; zero)
-open import Data.List using (_∷_; [])
+open import Poly.Prelude
+open import Poly.Prelude.Fin
+open import Data.List.Base using (List; _∷_; [])
 open import Poly
 open import Poly.Machine.Moore
 
@@ -16,10 +16,10 @@ open import Poly.Machine.Moore
 -- Syˢ ⇒ 2yᵃ
 --
 --  monomial fin fin ⇒ monomial Bool A
-DFSA : Set → Set → Set
+DFSA : Type → Type → Type
 DFSA S A = Moore S A Bool
 
-data Alphabet : Set where
+data Alphabet : Type where
   a₀ : Alphabet
   a₁ : Alphabet
 

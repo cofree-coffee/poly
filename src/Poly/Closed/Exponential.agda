@@ -2,12 +2,8 @@ module Poly.Closed.Exponential where
 
 --------------------------------------------------------------------------------
 
-open import Data.Empty using (⊥-elim)
-open import Data.Product using (_,_; proj₁; proj₂)
-open import Data.Sum using (inj₁; inj₂)
-open import Data.Unit using (tt)
-open import Function using (case_of_)
-open import Level using (lift)
+open import Poly.Prelude
+open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
 open import Poly.Functor
 open import Poly.Functor.Set
@@ -17,7 +13,7 @@ open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
 open import Poly.Monoidal.Tensor
 
-open _≃_
+open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -33,39 +29,43 @@ P ~> Q = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) + �
 -- | Does the converse hold?
 ⟦⟧-~> : ∀{P Q : Poly} → exp ⟦ P ⟧ ⟦ Q ⟧ ↝ ⟦ P ~> Q ⟧
 ⟦⟧-~> f =
-  (λ p-base → proj₁ (f (λ x _ → x) (p-base , λ _ → lift tt)) , λ q-fib → inj₂ tt) ,
-  λ (p-base , q-fib , tt) → proj₂ (f (λ x _ → x) (p-base , λ x → lift tt)) q-fib
+  (λ p-base → fst (f (λ x _ → x) (p-base , λ _ → lift tt)) , λ q-fib → inr tt) ,
+  λ (p-base , q-fib , tt) → snd (f (λ x _ → x) (p-base , λ x → lift tt)) q-fib
 
 -- | Adjunction _×ₚ Q ⊣ Q ~>_
 curry-×ₚ : ∀{P Q R : Poly} → P ×ₚ Q ⇒ R → P ⇒ (Q ~> R)
 curry-×ₚ P×Q⇒R .map-base p-base q-base = P×Q⇒R .map-base (p-base , q-base) , λ r-fib →
   case P×Q⇒R .map-fiber (p-base , q-base) r-fib of λ where
-    (inj₁ p-fib) → inj₂ tt
-    (inj₂ q-fib) → inj₁ q-fib
+    (inl p-fib) → inr tt
+    (inr q-fib) → inl q-fib
 curry-×ₚ P×Q⇒R .map-fiber p-base (q-base , r-fib , f) with P×Q⇒R .map-fiber (p-base , q-base) r-fib
-... | inj₁ p-fib = p-fib
-... | inj₂ _ = ⊥-elim f
+... | inl p-fib = p-fib
+... | inr _ = absurd f
 
 uncurry-×ₚ : ∀{P Q R : Poly} → P ⇒ (Q ~> R) → P ×ₚ Q ⇒ R
-uncurry-×ₚ P⇒Q~>R .map-base (p-base , q-base) = proj₁ (P⇒Q~>R .map-base p-base q-base)
-uncurry-×ₚ P⇒Q~>R .map-fiber (p-base , q-base) r-fib
-    with proj₂ (P⇒Q~>R .map-base p-base q-base) r-fib | (λ x → P⇒Q~>R .map-fiber p-base (q-base , r-fib , x))
-... | inj₁ q-fib | _ = inj₂ q-fib
-... | inj₂ tt    | f = inj₁ (f tt)
+uncurry-×ₚ P⇒Q~>R .map-base (p-base , q-base) = fst (P⇒Q~>R .map-base p-base q-base)
+uncurry-×ₚ {P} {Q} P⇒Q~>R .map-fiber (p-base , q-base) r-fib =
+  go (snd (P⇒Q~>R .map-base p-base q-base) r-fib) (λ x → P⇒Q~>R .map-fiber p-base (q-base , r-fib , x))
+  where
+    go : (s : Q .Fiber q-base ⊎ ⊤)
+       → ((constant (Q .Fiber q-base) + 𝕐) .Fiber s → P .Fiber p-base)
+       → P .Fiber p-base ⊎ Q .Fiber q-base
+    go (inl q-fib) _ = inr q-fib
+    go (inr tt) f = inl (f tt)
 
 apply-×ₚ : ∀{P Q : Poly} → (P ~> Q) ×ₚ P ⇒ Q
 apply-×ₚ = uncurry-×ₚ idₚ
 
 curry-⊗ : ∀{P Q R : Poly} → P ⊗ Q ⇒ R → P ⇒ [ Q ~> R ]
 curry-⊗ P⊗Q⇒R .map-base p-base q-base = P⊗Q⇒R .map-base (p-base , q-base) , λ r-fib →
-  proj₂ (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib) , tt
-curry-⊗ P⊗Q⇒R .map-fiber p-base (q-base , r-fib , inj₂ tt) =
-  proj₁ (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib)
+  snd (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib) , tt
+curry-⊗ P⊗Q⇒R .map-fiber p-base (q-base , r-fib , inr tt) =
+  fst (P⊗Q⇒R .map-fiber (p-base , q-base) r-fib)
 
 uncurry-⊗ : ∀{P Q R : Poly} → P ⇒ [ Q ~> R ] → P ⊗ Q ⇒ R
-uncurry-⊗ P⇒[Q~>R] .map-base (p-base , q-base) = proj₁ (P⇒[Q~>R] .map-base p-base q-base)
+uncurry-⊗ P⇒[Q~>R] .map-base (p-base , q-base) = fst (P⇒[Q~>R] .map-base p-base q-base)
 uncurry-⊗ P⇒[Q~>R] .map-fiber (p-base , q-base) r-fib =
-  P⇒[Q~>R] .map-fiber p-base (q-base , r-fib , inj₂ tt) , proj₁ (proj₂ (P⇒[Q~>R] .map-base p-base q-base) r-fib)
+  P⇒[Q~>R] .map-fiber p-base (q-base , r-fib , inr tt) , fst (snd (P⇒[Q~>R] .map-base p-base q-base) r-fib)
 
 apply-⊗ : ∀{P Q : Poly} → [ P ~> Q ] ⊗ P ⇒ Q
 apply-⊗ = uncurry-⊗ idₚ

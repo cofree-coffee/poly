@@ -2,25 +2,24 @@ module Poly.Data.Identity where
 
 --------------------------------------------------------------------------------
 
-open import Data.Product using (_,_; proj₂)
-open import Data.Unit using (tt)
+open import Poly.Prelude hiding (id)
 open import Poly
 open import Poly.Functor
 open import Poly.Monoidal
 
 --------------------------------------------------------------------------------
 
-identity : ∀{A : Set} → ⟦ 𝕐 ⟧ A → A 
+identity : ∀{A : Type} → ⟦ 𝕐 ⟧ A → A 
 identity (tt , f) = f tt
 
-Identity : Set → Set
+Identity : Type → Type
 Identity = ⟦ 𝕐 ⟧
 
-runIdentity : ∀{A : Set} → Identity A → A
+runIdentity : ∀{A : Type} → Identity A → A
 runIdentity (tt , fiber) = fiber tt
 
-id' : ∀{A : Set} → Identity A → Identity A
+id' : ∀{A : Type} → Identity A → Identity A
 id' id = idₚ {P = 𝕐} ⟨$⟩ id
 
-id : ∀{A : Set} → A → A
-id x = proj₂ (id' (tt , λ _ → x)) tt
+id : ∀{A : Type} → A → A
+id x = snd (id' (tt , λ _ → x)) tt

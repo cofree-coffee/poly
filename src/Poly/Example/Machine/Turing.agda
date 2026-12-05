@@ -2,41 +2,39 @@ module Poly.Example.Machine.Turing where
 
 --------------------------------------------------------------------------------
 
-open import Data.Bool using (true; false)
-open import Data.Fin using (Fin; zero)
-open import Data.Integer using (ℤ)
-import Data.Integer as ℤ
-open import Data.List using (List; _∷_; [])
-open import Data.Product using (_×_; _,_)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
+open import Poly.Prelude
+open import Data.Dec.Base using (Dec; yes; no; _≡?_)
+open import Data.Int.Base using (Int; pos; sucℤ; predℤ)
+open import Data.Sum.Base using (_⊎_; inl; inr)
+open import Poly.Prelude.Fin
+open import Data.List.Base using (List; _∷_; [])
 open import Poly
 open import Poly.Machine.Moore
 open import Poly.Monoidal.Tensor
-open import Relation.Nullary
 
 --------------------------------------------------------------------------------
 -- Turing Machines
 
-data V : Set where
+data V : Type where
   zero : V
   one : V
   blank : V
 
-data M : Set where
+data M : Type where
   Left : M
   Right : M
 
-Tape : Set → Set
+Tape : Type → Type
 Tape S = monomial S S ⇒ monomial V (V × M) 
 
 -- monomial S S ⇒ monomial (V ⊎ M) V 
-Processor : Set → Set
+Processor : Type → Type
 Processor S = Moore S V (V ⊎ M) 
 
-decide : ℤ → ℤ → (ℤ → V) → V → V
-decide n c f v with n ℤ.≟ c
-... | .true because ofʸ p = v
-... | .false because ofⁿ ¬p = f n
+decide : Int → Int → (Int → V) → V → V
+decide n c f v with n ≡? c
+... | yes p = v
+... | no ¬p = f n
 
 -- | The Tape of a Turing machine has states (V^ℤ × ℤ), outputs V, and
 -- inputs V x {L,R}, so as a Moore machine it is a lens:
@@ -44,15 +42,15 @@ decide n c f v with n ℤ.≟ c
 --   (V^ℤ × ℤ)y^(V^ℤ × ℤ) ⇒ Vy^(V + {L,R})
 --
 --  monomial ((ℤ → V) × ℤ) ((ℤ → V) × ℤ) ⇒ monomial V (V ⊎ M)
-tape : Moore ((ℤ → V) × ℤ) (V ⊎ M) V
+tape : Moore ((Int → V) × Int) (V ⊎ M) V
 tape .map-base (f , z) = f z
-tape .map-fiber (f , c) (inj₂ Left) = f , (ℤ.pred c)
-tape .map-fiber (f , c) (inj₂ Right) = f , (ℤ.suc c)
-tape .map-fiber (f , c) (inj₁ in-v) = (λ n → decide n c f in-v) , c
+tape .map-fiber (f , c) (inr Left) = f , (predℤ c)
+tape .map-fiber (f , c) (inr Right) = f , (sucℤ c)
+tape .map-fiber (f , c) (inl in-v) = (λ n → decide n c f in-v) , c
 
 -- monomial S S ⇒ monomial (V ⊎ M) V
 processor
-  : ∀ {S : Set}
+  : ∀ {S : Type}
   → (S → V ⊎ M)
   → (S → V → S)
   → Moore S V (V ⊎ M)
@@ -61,34 +59,34 @@ processor nextCommand updateState .map-fiber = updateState
 
 -- turing-wire : ∀{S : Set} → V y^ (V ⊎ M) ⊗ (V ⊎ M) y^ V ⇒ (Fin 1) y^ (Fin 1) 
 turing-wire
-  : ∀{S : Set}
+  : ∀{S : Type}
   → V y^ (V ⊎ M) ⊗ (V ⊎ M) y^ V ⇒ (Fin 1) y^ (Fin 1) 
 map-base turing-wire s = zero
-map-fiber turing-wire (tape-output , inj₁ processor-output) zero = (inj₁ processor-output) , tape-output
-map-fiber turing-wire (tape-output , inj₂ processr-output) zero = (inj₂ processr-output) , tape-output
+map-fiber turing-wire (tape-output , inl processor-output) zero = (inl processor-output) , tape-output
+map-fiber turing-wire (tape-output , inr processr-output) zero = (inr processr-output) , tape-output
 
 tape⊗⇒processor
-  : ∀ {S : Set}
+  : ∀ {S : Type}
   → (S → V ⊎ M)
   → (S → V → S)
-  → ((ℤ → V) × ℤ) y^ ((ℤ → V) × ℤ) ⊗ S y^ S ⇒ V y^ (V ⊎ M) ⊗ (V ⊎ M) y^ V
+  → ((Int → V) × Int) y^ ((Int → V) × Int) ⊗ S y^ S ⇒ V y^ (V ⊎ M) ⊗ (V ⊎ M) y^ V
 tape⊗⇒processor nextCommand updateState =
   tape ⊗⇒ processor nextCommand updateState
 
 turing-machine
-  : ∀ {S : Set}
+  : ∀ {S : Type}
   → (S → V ⊎ M)
   → (S → V → S)
-  → Moore ((((ℤ → V) × ℤ) × S)) (Fin 1) (Fin 1)
+  → Moore ((((Int → V) × Int) × S)) (Fin 1) (Fin 1)
 turing-machine {S} nextCommand updateState =
   uncompute-tensor ⨟ₚ tape⊗⇒processor nextCommand updateState ⨟ₚ turing-wire {S = S}
 
-run-turing-machine : ∀{S : Set} → (S → V ⊎ M) → (S → V → S) → (s : S) → List (Fin 1) × ((((ℤ → V) × ℤ) × S))
+run-turing-machine : ∀{S : Type} → (S → V ⊎ M) → (S → V → S) → (s : S) → List (Fin 1) × ((((Int → V) × Int) × S))
 run-turing-machine nextCommand updateState initialState =
-  process-moore' (((λ _ → blank) , ℤ.+0) , initialState) (zero ∷ zero ∷ []) (turing-machine nextCommand updateState)
+  process-moore' (((λ _ → blank) , pos 0) , initialState) (zero ∷ zero ∷ []) (turing-machine nextCommand updateState)
 
 -- The 3-state busy beaver
-data State : Set where
+data State : Type where
   a : State
   b : State
   c : State
