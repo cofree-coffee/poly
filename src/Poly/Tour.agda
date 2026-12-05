@@ -8,6 +8,7 @@ open import Poly
 import Poly.Core
 import Poly.Prelude
 import Poly.Prelude.Fin
+import Poly.Prelude.Fin.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Map
