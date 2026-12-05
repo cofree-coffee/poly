@@ -22,12 +22,12 @@ idₚ : ∀{P : Poly} → P ⇒ P
 idₚ .map-base base = base
 idₚ .map-fiber base fiber = fiber
 
-infixr 4 _∘ₚ_
+infixr 40 _∘ₚ_
 _∘ₚ_ : ∀{P Q R : Poly} → Q ⇒ R → P ⇒ Q → P ⇒ R
 (q⇒r ∘ₚ p⇒q) .map-base = q⇒r .map-base ∘ p⇒q .map-base
 (q⇒r ∘ₚ p⇒q) .map-fiber p-base r-fib = p⇒q .map-fiber p-base (map-fiber q⇒r (map-base p⇒q p-base) r-fib)
 
-infixr 4 _⨟ₚ_
+infixr 40 _⨟ₚ_
 _⨟ₚ_ : ∀{P Q R : Poly} → P ⇒ Q → Q ⇒ R → P ⇒ R
 (p⇒q ⨟ₚ q⇒r) .map-base = q⇒r .map-base ∘ p⇒q .map-base
 (p⇒q ⨟ₚ q⇒r) .map-fiber p-base r-fib = p⇒q .map-fiber p-base (map-fiber q⇒r (map-base p⇒q p-base) r-fib)

@@ -12,7 +12,7 @@ open import Poly.Map
 -- Also called the Parallel Product of two Polynomials
 --
 -- P ⊗ Q ≔ ∑[ i ∈ P .Base × Q .Base ] y^(aᵢ × bⱼ)
-infixr 7 _⊗_
+infixr 25 _⊗_
 _⊗_ : Poly → Poly → Poly
 (P ⊗ Q) .Base  = Base P × Base Q
 (P ⊗ Q) .Fiber (p-base , q-base) = Fiber P p-base × Fiber Q q-base
