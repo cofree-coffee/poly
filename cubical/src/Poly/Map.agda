@@ -2,7 +2,7 @@ module Poly.Map where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import 1Lab.Reflection.Record
 open import Poly.Core
 

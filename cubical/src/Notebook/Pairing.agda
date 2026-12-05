@@ -3,7 +3,7 @@ module Notebook.Pairing where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import Data.List.Base using (List; _∷_; [])
 open import Data.Nat.Base using (Nat; suc; _*_)
 open import Poly.Core

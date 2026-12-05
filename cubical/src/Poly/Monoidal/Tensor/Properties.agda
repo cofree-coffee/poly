@@ -2,7 +2,7 @@ module Poly.Monoidal.Tensor.Properties where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import Poly.Core
 open import Poly.Monoidal.Tensor
 

@@ -2,7 +2,7 @@ module Poly.Example.Machine.Gate where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import Data.Fin.Base using (Fin; fzero; fsuc; fin-view; zero; suc)
 open import Poly.Core
 open import Poly.Map

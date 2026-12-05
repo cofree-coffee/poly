@@ -2,7 +2,7 @@ module Poly.Machine.Mealy where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import Data.List.Base using (List; _∷_; [])
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly.Core

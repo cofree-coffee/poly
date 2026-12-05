@@ -2,7 +2,7 @@ module Poly.Example.Machine.Counter where
 
 --------------------------------------------------------------------------------
 
-open import 1Lab.Prelude
+open import Poly.Prelude
 open import Data.Fin.Base using (Fin; fzero)
 open import Data.List.Base using (List; _∷_; [])
 open import Data.Nat.Base using (Nat; zero; suc; max)
