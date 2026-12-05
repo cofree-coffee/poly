@@ -34,3 +34,6 @@ Fin-equiv = Iso→Equiv Fin-iso
 
 Fin-path : ∀ {n} → Fin n ≡ 1Lab.Fin n
 Fin-path = ua Fin-equiv
+
+Fin-is-set : ∀ {n} → is-set (Fin n)
+Fin-is-set = subst is-set (sym Fin-path) (hlevel 2)
