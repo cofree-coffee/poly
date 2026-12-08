@@ -32,7 +32,7 @@ map-fiber compute-tensor = (λ _ → id)
 
 uncompute-tensor
   : ∀ {S T A B : Type}
-  → (S × A) y^ (T × B) ⇒ S y^ T ⊗ A y^ B 
+  → (S × A) y^ (T × B) ⇒ S y^ T ⊗ A y^ B
 map-base uncompute-tensor = id
 map-fiber uncompute-tensor = (λ _ → id)
 
@@ -60,21 +60,27 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 ⊗-split-r .map-base p-base =  p-base , p-base
 ⊗-split-r .map-fiber p-base (f , g) = g
 
-⊗-unit-l : ∀{P : Poly} → ProposedIso (𝕐 ⊗ P) P
-map-base (fwd ⊗-unit-l) (tt , p-base) = p-base
-map-fiber (fwd ⊗-unit-l) (tt , p-base) p-fiber = tt , p-fiber
-map-base (bwd ⊗-unit-l) p-base = tt , p-base
-map-fiber (bwd ⊗-unit-l) p-base (tt , p-fib) = p-fib
+⊗-unit-l : ∀{P : Poly} →  𝕐 ⊗ P ≅ₚ P
+⊗-unit-l .fwd .map-base (tt , p-base) = p-base
+⊗-unit-l .fwd .map-fiber (tt , p-base) p-fib = tt , p-fib
+⊗-unit-l .bwd .map-base p-base = tt , p-base
+⊗-unit-l .bwd .map-fiber p-base (tt , p-fib) = p-fib
+⊗-unit-l .fwd-bwd = ⇒-path refl refl
+⊗-unit-l .bwd-fwd = ⇒-path refl refl
 
-⊗-unit-r : ∀{P : Poly} → ProposedIso (P ⊗ 𝕐) P
+⊗-unit-r : ∀{P : Poly} → P ⊗ 𝕐 ≅ₚ P
 fwd ⊗-unit-r = ⊗-swap ⨟ₚ ⊗-unit-l .fwd
 bwd ⊗-unit-r = ⊗-unit-l .bwd ⨟ₚ ⊗-swap
+fwd-bwd ⊗-unit-r = ⇒-path refl refl
+bwd-fwd ⊗-unit-r = ⇒-path refl refl
 
-⊗-assoc : ∀{P Q R : Poly} → ProposedIso (P ⊗ (Q ⊗ R)) ((P ⊗ Q) ⊗ R)
-map-base (fwd ⊗-assoc) (p-base , q-base , r-base) = (p-base , q-base) , r-base
-map-fiber (fwd ⊗-assoc) _ ((p-fib , q-fib) , r-fib) = p-fib , (q-fib , r-fib)
-map-base (bwd ⊗-assoc) ((p-base , q-base) , r-base) = (p-base , q-base , r-base)
-map-fiber (bwd ⊗-assoc) _ (p-fib , (q-fib , r-fib)) = ((p-fib , q-fib) , r-fib)
+⊗-assoc : ∀{P Q R : Poly} →  (P ⊗ (Q ⊗ R)) ≅ₚ ((P ⊗ Q) ⊗ R)
+⊗-assoc .fwd .map-base (p-base , q-base , r-base) = (p-base , q-base) , r-base
+⊗-assoc .fwd .map-fiber (p-base , q-base , r-base) ((p-fib , q-fib) , r-fib) = p-fib , (q-fib , r-fib)
+⊗-assoc .bwd .map-base ((p-base , q-base) , r-base) = (p-base , q-base , r-base)
+⊗-assoc .bwd .map-fiber _ (p-fib , (q-fib , r-fib)) = ((p-fib , q-fib) , r-fib)
+⊗-assoc .fwd-bwd = ⇒-path refl refl
+⊗-assoc .bwd-fwd = ⇒-path refl refl
 
 -- | The parallel product represents day convolution.
 ⊗-⟦⟧ : ∀{P Q : Poly} → ⟦ P ⊗ Q ⟧ ≃₁ day ⟦ P ⟧ ⟦ Q ⟧

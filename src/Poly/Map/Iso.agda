@@ -8,10 +8,11 @@ open import Poly
 
 --------------------------------------------------------------------------------
 
--- | An Isomorphism in Poly with no laws provided
-record ProposedIso (P Q : Poly) : Type where
+record _≅ₚ_ (P Q : Poly) : Type where
   field
     fwd : P ⇒ Q
     bwd : Q ⇒ P
+    fwd-bwd : fwd ⨟ₚ bwd ≡ idₚ
+    bwd-fwd : bwd ⨟ₚ fwd ≡ idₚ
 
-open ProposedIso public
+open _≅ₚ_ public

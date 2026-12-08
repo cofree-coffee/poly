@@ -31,27 +31,13 @@ fromMealys observe transition .map-fiber s i =
 
 -- | The Moore interface is a composite. 'fwd' goes from the
 -- | composite to the monomial.
-interface-iso : ∀{I O : Type} → ProposedIso (monomial O ⊤ ◁ monomial ⊤ I) (monomial O I)
+interface-iso : ∀{I O : Type} → (monomial O ⊤ ◁ monomial ⊤ I) ≅ₚ (monomial O I)
 interface-iso .fwd .map-base (o , _) = o
 interface-iso .fwd .map-fiber _ i = tt , i
 interface-iso .bwd .map-base o = o , λ _ → tt
 interface-iso .bwd .map-fiber _ (_ , i) = i
-
-interface-iso-fwd-bwd-base : ∀{I O : Type} → (b : (monomial O ⊤ ◁ monomial ⊤ I) .Base)
-  → (interface-iso {I} {O} .fwd ⨟ₚ interface-iso .bwd) .map-base b ≡ b
-interface-iso-fwd-bwd-base b = refl
-
-interface-iso-fwd-bwd-fiber : ∀{I O : Type} → (b : (monomial O ⊤ ◁ monomial ⊤ I) .Base) → (x : ⊤ × I)
-  → (interface-iso {I} {O} .fwd ⨟ₚ interface-iso .bwd) .map-fiber b x ≡ x
-interface-iso-fwd-bwd-fiber b x = refl
-
-interface-iso-bwd-fwd-base : ∀{I O : Type} → (o : O)
-  → (interface-iso {I} {O} .bwd ⨟ₚ interface-iso .fwd) .map-base o ≡ o
-interface-iso-bwd-fwd-base o = refl
-
-interface-iso-bwd-fwd-fiber : ∀{I O : Type} → (o : O) → (i : I)
-  → (interface-iso {I} {O} .bwd ⨟ₚ interface-iso .fwd) .map-fiber o i ≡ i
-interface-iso-bwd-fwd-fiber o i = refl
+interface-iso .fwd-bwd = ⇒-path refl refl
+interface-iso .bwd-fwd = ⇒-path refl refl
 
 --------------------------------------------------------------------------------
 -- Part 2: Mealy S ⊤ O is a map store S ⇒ Oy

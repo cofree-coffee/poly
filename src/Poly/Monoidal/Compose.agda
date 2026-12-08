@@ -24,7 +24,7 @@ open _≃₁_
 -- 𝟙y^𝟚 ◁ X ≡ 𝟙X^𝟚
 infixr 27 _◁_
 _◁_ : Poly → Poly → Poly
-(P ◁ Q) .Base = Σ[ p-base ∈ P .Base ] (P .Fiber p-base → Q .Base) 
+(P ◁ Q) .Base = Σ[ p-base ∈ P .Base ] (P .Fiber p-base → Q .Base)
 (P ◁ Q) .Fiber  (pbase , f) =  Σ[ pfib ∈ P .Fiber pbase ] Q .Fiber (f pfib)
 
 infixr 45 _◁⇒_
@@ -40,37 +40,174 @@ _◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
 ◁-split-r .map-base pbase = pbase , λ f → pbase
 ◁-split-r .map-fiber pbase (pfib₁ , pfib₂) = pfib₂
 
-◁-unit-l : {P : Poly} → ProposedIso P (𝕐 ◁ P)
+◁-unit-l : {P : Poly} → P ≅ₚ (𝕐 ◁ P)
 map-base (fwd ◁-unit-l) p-base = tt , λ _ → p-base
 map-fiber (fwd ◁-unit-l) p-base = snd
 map-base (bwd ◁-unit-l) (tt , f) = f tt
 map-fiber (bwd ◁-unit-l) p-base p-fib = tt , p-fib
+fwd-bwd ◁-unit-l = ⇒-path refl refl
+bwd-fwd ◁-unit-l = ⇒-path refl refl
 
-◁-unit-r : {P : Poly} → ProposedIso P (P ◁ 𝕐)
+◁-unit-r : {P : Poly} → P ≅ₚ (P ◁ 𝕐)
 map-base (fwd ◁-unit-r) p-base = p-base , λ _ → tt
-map-fiber (fwd ◁-unit-r) p-base = fst 
+map-fiber (fwd ◁-unit-r) p-base = fst
 map-base (bwd ◁-unit-r) = fst
 map-fiber (bwd ◁-unit-r) p-base p-fib = p-fib , tt
+fwd-bwd ◁-unit-r = ⇒-path refl refl
+bwd-fwd ◁-unit-r = ⇒-path refl refl
 
-+-◁-iso : ∀{P Q R : Poly} → ProposedIso ((P + Q) ◁ R) ((P ◁ R) + (Q ◁ R))
-map-base (fwd +-◁-iso) (inl p-base , f) = inl (p-base , f)
-map-base (fwd +-◁-iso) (inr q-base , g) = inr (q-base , g)
-map-fiber (fwd +-◁-iso) (inl p-base , f) (p-fib , r-fib) = p-fib , r-fib
-map-fiber (fwd +-◁-iso) (inr q-base , g) (q-fib , r-fib) = q-fib , r-fib
-map-base (bwd +-◁-iso) (inl (p-base , f)) = (inl p-base) , f
-map-base (bwd +-◁-iso) (inr (q-base , g)) = (inr q-base) , g
-map-fiber (bwd +-◁-iso) (inl (p-base , f)) (p-fib , r-fib) = p-fib , r-fib
-map-fiber (bwd +-◁-iso) (inr (q-base , g)) (q-fib , r-fib) = q-fib , r-fib
+module _ {P Q R : Poly} where
+  +-◁-iso-fwd : (P + Q) ◁ R ⇒ P ◁ R + Q ◁ R
+  +-◁-iso-fwd .map-base (inl p-base , f) = inl (p-base , f)
+  +-◁-iso-fwd .map-base (inr q-base , g) = inr (q-base , g)
+  +-◁-iso-fwd .map-fiber (inl p-base , f) (p-fib , r-fib) = p-fib , r-fib
+  +-◁-iso-fwd .map-fiber (inr q-base , g) (q-fib , r-fib) = q-fib , r-fib
 
-×-◁-iso : ∀{P Q R : Poly} → ProposedIso ((P ×ₚ Q) ◁ R) ((P ◁ R) ×ₚ (Q ◁ R))
-map-base (fwd ×-◁-iso) ((p-base , q-base) , f) = (p-base , λ p-fib → f (inl p-fib)) , q-base , λ q-fib → f (inr q-fib)
-fst (map-fiber (fwd ×-◁-iso) ((p-base , q-base) , f) (inl (p-fib , r-fib))) = inl p-fib
-fst (map-fiber (fwd ×-◁-iso) ((p-base , q-base) , f) (inr (q-fib , r-fib))) = inr q-fib
-snd (map-fiber (fwd ×-◁-iso) ((p-base , q-base) , g) (inl (p-fib , r-fib))) = r-fib
-snd (map-fiber (fwd ×-◁-iso) ((p-base , q-base) , g) (inr (q-fib , r-fib))) = r-fib
-map-base (bwd ×-◁-iso) ((p-base , f) , q-base , g) = (p-base , q-base) , (λ { (inl p-fib) → f p-fib ; (inr q-fib) → g q-fib })
-map-fiber (bwd ×-◁-iso) ((p-base , f) , q-base , g) (inl p-fib , r-fib) = inl (p-fib , r-fib)
-map-fiber (bwd ×-◁-iso) ((p-base , f) , q-base , g) (inr q-fib , r-fib) = inr (q-fib , r-fib)
+  +-◁-iso-bwd : P ◁ R + Q ◁ R ⇒ (P + Q) ◁ R
+  +-◁-iso-bwd .map-base (inl (p-base , f)) = (inl p-base , f)
+  +-◁-iso-bwd .map-base (inr (q-base , g)) = (inr q-base , g)
+  +-◁-iso-bwd .map-fiber (inl (p-base , f)) (p-fib , r-fib) = p-fib , r-fib
+  +-◁-iso-bwd .map-fiber (inr (q-base , g)) (q-fib , r-fib) = q-fib , r-fib
+
+  +-◁-iso-base-fwd-bwd :
+      (x
+       : Σ (P .Base ⊎ Q .Base)
+         (λ p-base → (P + Q) .Fiber p-base → R .Base)) →
+      +-◁-iso-bwd .map-base (+-◁-iso-fwd .map-base x) ≡ x
+  +-◁-iso-base-fwd-bwd (inl p-base , f) = refl
+  +-◁-iso-base-fwd-bwd (inr x , g) = refl
+
+  +-◁-iso-fiber-fwd-bwd :
+      (a
+       : Σ (P .Base ⊎ Q .Base)
+         (λ p-base → (P + Q) .Fiber p-base → R .Base)) →
+      PathP
+      (λ z →
+         Σ ((P + Q) .Fiber (+-◁-iso-base-fwd-bwd a z .fst))
+         (λ pfib → R .Fiber (+-◁-iso-base-fwd-bwd a z .snd pfib)) →
+         Σ ((P + Q) .Fiber (a .fst)) (λ pfib → R .Fiber (a .snd pfib)))
+      (λ r-fib →
+         +-◁-iso-fwd .map-fiber a
+         (map-fiber +-◁-iso-bwd (map-base +-◁-iso-fwd a) r-fib))
+      (λ fiber → fiber)
+  +-◁-iso-fiber-fwd-bwd (inl p-base , f) = refl
+  +-◁-iso-fiber-fwd-bwd (inr q-base , g) = refl
+
+  +-◁-iso-base-bwd-fwd :
+    (x
+     : Σ (P .Base) (λ p-base → P .Fiber p-base → R .Base) ⊎
+       Σ (Q .Base) (λ p-base → Q .Fiber p-base → R .Base)) →
+    +-◁-iso-fwd .map-base (+-◁-iso-bwd .map-base x) ≡ x
+  +-◁-iso-base-bwd-fwd (inl (p-base , f)) = refl
+  +-◁-iso-base-bwd-fwd (inr (q-base , g)) = refl
+
+  +-◁-iso-fiber-bwd-fwd :
+    (a
+     : Σ (P .Base) (λ p-base → P .Fiber p-base → R .Base) ⊎
+       Σ (Q .Base) (λ p-base → Q .Fiber p-base → R .Base)) →
+    PathP
+    (λ z →
+       (P ◁ R + Q ◁ R) .Fiber (+-◁-iso-base-bwd-fwd a z) →
+       (P ◁ R + Q ◁ R) .Fiber a)
+    (λ r-fib →
+       +-◁-iso-bwd .map-fiber a
+       (map-fiber +-◁-iso-fwd (map-base +-◁-iso-bwd a) r-fib))
+    (λ fiber → fiber)
+  +-◁-iso-fiber-bwd-fwd (inl (p-base , f)) = refl
+  +-◁-iso-fiber-bwd-fwd (inr (q-base , g)) = refl
+
+  +-◁-iso : ((P + Q) ◁ R) ≅ₚ ((P ◁ R) + (Q ◁ R))
+  +-◁-iso .fwd = +-◁-iso-fwd
+  +-◁-iso .bwd = +-◁-iso-bwd
+  +-◁-iso .fwd-bwd = ⇒-path (funext +-◁-iso-base-fwd-bwd) (funextP +-◁-iso-fiber-fwd-bwd)
+  +-◁-iso .bwd-fwd = ⇒-path (funext +-◁-iso-base-bwd-fwd) (funextP +-◁-iso-fiber-bwd-fwd)
+
+module _ {P Q R : Poly} where
+  ×-◁-iso-fwd : (P ×ₚ Q) ◁ R ⇒ P ◁ R ×ₚ Q ◁ R
+  ×-◁-iso-fwd .map-base ((p-base , q-base) , f) = (p-base , λ p-fib → f (inl p-fib)) , q-base , (λ q-fib → f (inr q-fib))
+  ×-◁-iso-fwd .map-fiber (p-base , q-base) (inl (p-fib , r-fib)) = inl p-fib , r-fib
+  ×-◁-iso-fwd .map-fiber (p-base , q-base) (inr (q-fib , r-fib)) = (inr q-fib) , r-fib
+
+  ×-◁-iso-bwd : P ◁ R ×ₚ Q ◁ R ⇒ (P ×ₚ Q) ◁ R
+  ×-◁-iso-bwd .map-base ((p-base , f) , q-base , g) = (p-base , q-base) , λ { (inl p-fib) → f p-fib ; (inr q-fib) → g q-fib}
+  ×-◁-iso-bwd .map-fiber ((p-base , f) , q-base , g) (inl p-fib , r-fib) = inl (p-fib , r-fib)
+  ×-◁-iso-bwd .map-fiber ((p-base , f) , q-base , g) (inr q-fib , r-fib) = inr (q-fib , r-fib)
+
+  ×-◁-iso-base-fwd-bwd :
+      (x
+       : Σ-syntax (P .Base × Q .Base)
+         (λ p-base →
+            P .Fiber (p-base .fst) ⊎ Q .Fiber (p-base .snd) → R .Base)) →
+      (×-◁-iso-bwd .map-base ∘ ×-◁-iso-fwd .map-base) x ≡ x
+  ×-◁-iso-base-fwd-bwd ((p-base , q-base) , f) = Σ-pathp refl (funext λ { (inl p-fib) → refl ; (inr q-fib) → refl })
+
+  ×-◁-iso-fiber-fwd-bwd-split :
+      (a
+       : Σ-syntax (P .Base × Q .Base)
+         (λ p-base →
+            P .Fiber (p-base .fst) ⊎ Q .Fiber (p-base .snd) → R .Base)) →
+      (s : P .Fiber (a .fst .fst) ⊎ Q .Fiber (a .fst .snd)) →
+      PathP
+        (λ z →
+           R .Fiber (funext ×-◁-iso-base-fwd-bwd z a .snd s) →
+           Σ-syntax (P .Fiber (a .fst .fst) ⊎ Q .Fiber (a .fst .snd))
+           (λ pfib → R .Fiber (a .snd pfib)))
+        (λ r-fib →
+           ×-◁-iso-fwd .map-fiber ((a .fst .fst , a .fst .snd) , a .snd)
+           (map-fiber ×-◁-iso-bwd
+             ((a .fst .fst , (λ p-fib → a .snd (inl p-fib))) ,
+              a .fst .snd , (λ q-fib → a .snd (inr q-fib)))
+             (s , r-fib)))
+        (λ fiber → (s , fiber))
+  ×-◁-iso-fiber-fwd-bwd-split ((p-base , q-base) , f) (inl p-fib) = refl
+  ×-◁-iso-fiber-fwd-bwd-split ((p-base , q-base) , f) (inr q-fib) = refl
+
+  ×-◁-iso-fiber-fwd-bwd :
+      (a
+       : Σ-syntax (P .Base × Q .Base)
+         (λ p-base →
+            P .Fiber (p-base .fst) ⊎ Q .Fiber (p-base .snd) → R .Base)) →
+      PathP
+      (λ z →
+         Σ-syntax
+         (P .Fiber (funext ×-◁-iso-base-fwd-bwd z a .fst .fst) ⊎
+          Q .Fiber (funext ×-◁-iso-base-fwd-bwd z a .fst .snd))
+         (λ pfib → R .Fiber (funext ×-◁-iso-base-fwd-bwd z a .snd pfib)) →
+         Σ-syntax (P .Fiber (a .fst .fst) ⊎ Q .Fiber (a .fst .snd))
+         (λ pfib → R .Fiber (a .snd pfib)))
+      (λ r-fib →
+         ×-◁-iso-fwd .map-fiber a
+         (map-fiber ×-◁-iso-bwd
+          ((a .fst .fst , (λ p-fib → a .snd (inl p-fib))) ,
+           a .fst .snd , (λ q-fib → a .snd (inr q-fib)))
+          r-fib))
+      (λ fiber → fiber)
+  ×-◁-iso-fiber-fwd-bwd ((p-base , q-base) , f) i (pq-fib , r-fib) = ×-◁-iso-fiber-fwd-bwd-split ((p-base , q-base) , f) pq-fib i r-fib
+
+  ×-◁-iso-base-bwd-fwd :
+      (a
+       : Σ-syntax (P .Base) (λ p-base → P .Fiber p-base → R .Base) ×
+         Σ-syntax (Q .Base) (λ p-base → Q .Fiber p-base → R .Base)) →
+      (×-◁-iso-fwd .map-base ∘ ×-◁-iso-bwd .map-base) a ≡ a
+  ×-◁-iso-base-bwd-fwd ((p-base , p-fib) , q-base , q-fib) = refl
+
+  ×-◁-iso-fiber-bwd-fwd :
+      (x
+       : Σ-syntax (P .Base) (λ p-base → P .Fiber p-base → R .Base) ×
+         Σ-syntax (Q .Base) (λ p-base → Q .Fiber p-base → R .Base)) →
+      Path (((P ◁ R) ×ₚ (Q ◁ R)) .Fiber x → ((P ◁ R) ×ₚ (Q ◁ R)) .Fiber x)
+      (λ r-fib →
+         ×-◁-iso-bwd .map-fiber x
+         (map-fiber ×-◁-iso-fwd (×-◁-iso-bwd .map-base x) r-fib))
+      (λ fiber → fiber)
+  ×-◁-iso-fiber-bwd-fwd ((p-base , p-fib) , q-base , q-fib) i (inl x) = inl x
+  ×-◁-iso-fiber-bwd-fwd ((p-base , p-fib) , q-base , q-fib) i (inr x) = inr x
+
+  ×-◁-iso : ((P ×ₚ Q) ◁ R) ≅ₚ ((P ◁ R) ×ₚ (Q ◁ R))
+  ×-◁-iso .fwd = ×-◁-iso-fwd
+  ×-◁-iso .bwd = ×-◁-iso-bwd
+  ×-◁-iso .fwd-bwd = ⇒-path (funext ×-◁-iso-base-fwd-bwd) (funextP ×-◁-iso-fiber-fwd-bwd)
+  ×-◁-iso .bwd-fwd = ⇒-path (funextP ×-◁-iso-base-bwd-fwd) (funext ×-◁-iso-fiber-bwd-fwd)
 
 --| Functor composition with _◁_ is well behaved.
 ⟦⟧-◁ : ∀{P Q : Poly} → ⟦ P ◁ Q ⟧ ≃₁ ⟦ P ⟧ ∘ ⟦ Q ⟧
@@ -78,7 +215,7 @@ map-fiber (bwd ×-◁-iso) ((p-base , f) , q-base , g) (inr q-fib , r-fib) = inr
 ⟦⟧-◁ .from (p-base , f) = (p-base , λ p-fib → fst (f p-fib)) , λ{ (p-fib , q-fib) → snd (f p-fib) q-fib }
 
 pow-◁ : Nat → Poly → Poly
-pow-◁ zero p = 𝕐 
+pow-◁ zero p = 𝕐
 pow-◁ (suc n) p = p ◁ pow-◁ n p
 
 pow-◁⇒ : ∀{P Q : Poly} → (n : Nat) → P ⇒ Q → (pow-◁ n P) ⇒ (pow-◁ n Q)
@@ -93,11 +230,10 @@ pow-◁⇒ (suc n) p⇒q = p⇒q ◁⇒ pow-◁⇒ n p⇒q
 ◁-assocᵣ .map-base ((p , q) , r) = p , (λ x → (q x) , (λ y → r (x , y)))
 ◁-assocᵣ .map-fiber (_ , _) (p , q , r) = (p , q) , r
 
--- 
+--
 x²◁x³ : Poly
 x²◁x³ = monomial (Fin 1) (Fin 2) ◁ monomial (Fin 1) (Fin 3)
 
 x²◁x³' : Poly
 Base x²◁x³' = Σ[ x²-base ∈ Fin 1 ] (Fin 2 → Fin 1)
 Fiber x²◁x³' (x²-base , f) = Σ[ x²-fib ∈ Fin 2 ] (Fin 3)
-

@@ -11,7 +11,6 @@ open import Poly.Algebra.Monoid
 open import Poly.Map.Iso
 open import Poly.Functor.Set
 
-open ProposedIso
 open _≃₁_
 
 --------------------------------------------------------------------------------
@@ -50,20 +49,58 @@ map-base (_⋆_ (+-monoid {P})) (inr p-base) = p-base
 map-fiber (_⋆_ (+-monoid {P})) (inl p-base) p-fib = p-fib
 map-fiber (_⋆_ (+-monoid {P})) (inr p-base) p-fib = p-fib
 
-+-unital-r : ∀{P : Poly} → ProposedIso (P + 𝟘) P
-map-base (fwd +-unital-r) (inl p-base) = p-base
-map-fiber (fwd +-unital-r) (inl p-base) p-fib = p-fib
-map-base (bwd +-unital-r) p-base = inl p-base
-map-fiber (bwd +-unital-r) p-base p-fib = p-fib
+module _ {P : Poly} where
+  +-unital-r-fwd : P + 𝟘 ⇒ P
+  +-unital-r-fwd .map-base (inl p-base) = p-base
+  +-unital-r-fwd .map-fiber (inl p-base) p-fib = p-fib
 
-+-unital-l : ∀{P : Poly} → ProposedIso (𝟘 + P) P
-map-base (fwd +-unital-l) (inr p-base) = p-base
-map-fiber (fwd +-unital-l) (inr p-base) p-fib = p-fib
-map-base (bwd +-unital-l) p-base = inr p-base
-map-fiber (bwd +-unital-l) p-base p-fib = p-fib
+  +-unital-r-bwd : P ⇒ P + 𝟘
+  +-unital-r-bwd .map-base p-base = inl p-base
+  +-unital-r-bwd .map-fiber p-base p-fib = p-fib
+
+  +-unital-r-base :
+    (x : P .Base ⊎ ⊥)
+    → inl (+-unital-r-fwd .map-base x) ≡ x
+  +-unital-r-base (inl p-base) = refl
+
+  +-unital-r-fiber :
+    (base : P .Base ⊎ ⊥) →
+    PathP (λ i → (P + 𝟘) .Fiber (+-unital-r-base base i) → (P + 𝟘) .Fiber base) (λ r-fib → +-unital-r-fwd .map-fiber base r-fib) (λ fiber → fiber)
+  +-unital-r-fiber (inl p-base) = refl
+
+  +-unital-r : P + 𝟘 ≅ₚ P
+  fwd +-unital-r = +-unital-r-fwd
+  bwd +-unital-r = +-unital-r-bwd
+  fwd-bwd (+-unital-r) = ⇒-path (funext +-unital-r-base) (funextP +-unital-r-fiber)
+  bwd-fwd +-unital-r = ⇒-path refl refl
+
+module _ {P : Poly} where
+  +-unital-l-fwd : 𝟘 + P ⇒ P
+  +-unital-l-fwd .map-base (inr p-base) = p-base
+  +-unital-l-fwd .map-fiber (inr p-base) p-fib = p-fib
+
+  +-unital-l-bwd : P ⇒ 𝟘 + P
+  +-unital-l-bwd .map-base p-base = inr p-base
+  +-unital-l-bwd .map-fiber p-base p-fib = p-fib
+
+  +-unital-l-base :
+    (x : ⊥ ⊎ P .Base)
+    → inr (+-unital-l-fwd .map-base x) ≡ x
+  +-unital-l-base (inr p-base) = refl
+
+  +-unital-l-fiber :
+    (base : ⊥ ⊎ P .Base) →
+    PathP (λ i → (𝟘 + P) .Fiber (+-unital-l-base base i) → (𝟘 + P) .Fiber base) (λ r-fib → +-unital-l-fwd .map-fiber base r-fib) (λ fiber → fiber)
+  +-unital-l-fiber (inr p-base) = refl
+
+  +-unital-l : (𝟘 + P) ≅ₚ P
+  fwd +-unital-l = +-unital-l-fwd
+  bwd +-unital-l = +-unital-l-bwd
+  fwd-bwd +-unital-l  = ⇒-path (funext +-unital-l-base) (funextP +-unital-l-fiber)
+  bwd-fwd +-unital-l = ⇒-path refl refl
 
 -- | Co-Product Left Inclusion
-leftₚ : ∀{P Q : Poly} → P ⇒ (P + Q) 
+leftₚ : ∀{P Q : Poly} → P ⇒ (P + Q)
 leftₚ = +-unital-r .bwd ⨟ₚ idₚ +⇒ +-monoid .ε
 
 -- | Co-Product Right Inclusion
