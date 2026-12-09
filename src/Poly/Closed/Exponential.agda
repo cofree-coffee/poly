@@ -13,8 +13,6 @@ open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
 open import Poly.Monoidal.Tensor
 
-open _≃₁_
-
 --------------------------------------------------------------------------------
 
 -- | Adjoint to the cartesian product _×ₚ_.
@@ -26,11 +24,27 @@ P ~> Q = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) + �
 [_~>_] : Poly → Poly → Poly
 [ P ~> Q ] = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) ×ₚ 𝕐)
 
--- | Does the converse hold?
-⟦⟧-~> : ∀{P Q : Poly} → exp ⟦ P ⟧ ⟦ Q ⟧ ↝ ⟦ P ~> Q ⟧
-⟦⟧-~> f =
-  (λ p-base → fst (f (λ x _ → x) (p-base , λ _ → lift tt)) , λ q-fib → inr tt) ,
-  λ (p-base , q-fib , tt) → snd (f (λ x _ → x) (p-base , λ x → lift tt)) q-fib
+-- | The closure of Day convolution on two polynomial functors maps into the
+-- functor of the tensor hom.
+⟦⟧-[~>]-to : ∀{P Q : Poly} {X : Type} → exp ⟦ P ⟧ ⟦ Q ⟧ X → ⟦ [ P ~> Q ] ⟧ X
+⟦⟧-[~>]-to run .fst p-base = run _,_ (p-base , id) .fst , (λ q-fib → run _,_ (p-base , id) .snd q-fib .snd , tt )
+⟦⟧-[~>]-to run .snd (p-base , q-fib , unit-dir) = run _,_ (p-base , id) .snd q-fib .fst
+
+-- | The functor of the tensor hom maps back to the closure of Day convolution.
+⟦⟧-[~>]-from : ∀{P Q : Poly} {X : Type} → ⟦ [ P ~> Q ] ⟧ X → exp ⟦ P ⟧ ⟦ Q ⟧ X
+⟦⟧-[~>]-from (bases , fib) combine (p-base , p-fib→b) .fst = bases p-base .fst
+⟦⟧-[~>]-from (bases , fib) combine (p-base , p-fib→b) .snd q-fib =
+  combine
+    (fib (p-base , (q-fib , inr tt)))
+    (p-fib→b (bases p-base .snd q-fib .fst))
+
+-- | The functor of the tensor hom is a retract of the closure of Day
+-- convolution. The other round trip needs naturality in B and C, which 'exp'
+-- does not state.
+⟦⟧-[~>]-to-from
+  : ∀{P Q : Poly} {X : Type} (x : ⟦ [ P ~> Q ] ⟧ X)
+  → ⟦⟧-[~>]-to {P = P} {Q = Q} (⟦⟧-[~>]-from {P = P} {Q = Q} x) ≡ x
+⟦⟧-[~>]-to-from (bases , fib) = Σ-pathp refl (funext (λ { (p-base , q-fib , inr tt) → refl }))
 
 -- | Adjunction _×ₚ Q ⊣ Q ~>_
 curry-×ₚ : ∀{P Q R : Poly} → P ×ₚ Q ⇒ R → P ⇒ (Q ~> R)
