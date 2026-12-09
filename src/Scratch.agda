@@ -11,7 +11,6 @@ open import Poly
 open import Poly.Monoidal.Product
 open import Poly.Monoidal.Tensor
 open import Poly.Monoidal.Coproduct renaming (_+_ to _+ₚ_)
-open import Poly.Functor.Set using (_≃₁_)
 
 nyan : Poly
 Base nyan =  Nat

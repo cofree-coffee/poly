@@ -7,41 +7,16 @@ open import Data.Sum.Base using (_⊎_)
 
 --------------------------------------------------------------------------------
 
--- * Natural transformations and isomorphisms
+-- * Natural transformations
 
 private variable
-  a b c d : Level
+  a b c : Level
 
-infix 4 _↝_ _≃₁_
+infix 4 _↝_
 
 -- | Natural transformation between functors on Set.
 _↝_ : (Type a → Type b) → (Type a → Type c) → Type (lsuc a ⊔ b ⊔ c)
 F ↝ G = ∀ {A} → F A → G A
-
--- | Natural isomorphism.
-record _≃₁_ (F : Type a → Type b) (G : Type a → Type c) : Type (lsuc a ⊔ b ⊔ c) where
-  constructor _,_
-  field
-    to : F ↝ G
-    from : G ↝ F
-
-≃-refl : {F : Type a → Type b} → F ≃₁ F
-≃-refl = id , id
-
-≃-sym : {F : Type a → Type b} {G : Type a → Type c} → F ≃₁ G → G ≃₁ F
-≃-sym (to , from) = from , to
-
-≃-trans : {F : Type a → Type b} {G : Type a → Type c} {H : Type a → Type d} → F ≃₁ G → G ≃₁ H → F ≃₁ H
-≃-trans (to₁ , from₁) (to₂ , from₂) = (to₂ ∘ to₁) , (from₁ ∘ from₂)
-
-≃-∘₁
-  : {F : Type b → Type c} {G H : Type a → Type b}
-  → (map : ∀ {A B} → (A → B) → F A → F B)
-  → G ≃₁ H → (F ∘ G) ≃₁ (F ∘ H)
-≃-∘₁ map (to , from) = map to , map from
-
-≃-∘₂ : {F : Type a → Type b} {G : Type b → Type c} {H : Type b → Type d} → G ≃₁ H → (G ∘ F) ≃₁ (H ∘ F)
-≃-∘₂ (to , from) = to , from
 
 -- * Operations
 
