@@ -100,3 +100,9 @@ import Poly.Example.Wiring.Fibonacci
 import Notebook.FromMealys
 import Notebook.Pairing
 import Notebook.Close
+
+--------------------------------------------------------------------------------
+-- Book
+
+import Book.Chapter1
+import Book.Chapter2
