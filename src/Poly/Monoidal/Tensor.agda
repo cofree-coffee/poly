@@ -10,8 +10,6 @@ open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
 open import Poly.Functor.Set
 
-open _≃₁_
-
 --------------------------------------------------------------------------------
 
 -- | P ⊗ Q
@@ -82,7 +80,24 @@ bwd-fwd ⊗-unit-r = ⇒-path refl refl
 ⊗-assoc .fwd-bwd = ⇒-path refl refl
 ⊗-assoc .bwd-fwd = ⇒-path refl refl
 
--- | The parallel product represents day convolution.
-⊗-⟦⟧ : ∀{P Q : Poly} → ⟦ P ⊗ Q ⟧ ≃₁ day ⟦ P ⟧ ⟦ Q ⟧
-⊗-⟦⟧ {P = P} {Q = Q} .to ((p-base , q-base) , f) = P .Fiber p-base , Q .Fiber q-base , (λ p-fib q-fib → f (p-fib , q-fib)) , (p-base , id) , (q-base , id)
-⊗-⟦⟧ .from (B , C , f , (p-base , b) , (q-base , c)) = (p-base , q-base) , λ (p-fib , q-fib) → f (b p-fib) (c q-fib)
+-- | The functor of a tensor of polynomials maps into the Day convolution of their functors.
+⊗-⟦⟧-to : ∀{P Q : Poly} {X : Type} → ⟦ P ⊗ Q ⟧ X → day ⟦ P ⟧ ⟦ Q ⟧ X
+⊗-⟦⟧-to {P = P} {Q = Q} ((p-base , q-base) , fib) =
+    P .Fiber p-base
+  , ( Q .Fiber q-base)
+  , (λ p-fib q-fib → fib ((p-fib , q-fib)))
+  , (p-base , id)
+  , q-base , id
+
+-- | The Day convolution of two polynomial functors maps back to the functor of the tensor.
+⊗-⟦⟧-from : ∀{P Q : Poly} {X : Type} → day ⟦ P ⟧ ⟦ Q ⟧ X → ⟦ P ⊗ Q ⟧ X
+⊗-⟦⟧-from (X , Y , f , (p-base , g) , q-base , h) =
+    (p-base , q-base)
+  , (λ x → f (g (x .fst)) (h ( x .snd)))
+
+-- | The functor of a tensor is a retract of the Day convolution.
+-- | The other round trip needs the coend quotient, which 'day' does not have.
+⊗-⟦⟧-from-to
+  : ∀{P Q : Poly} {X : Type} (x : ⟦ P ⊗ Q ⟧ X)
+  → ⊗-⟦⟧-from {P = P} {Q = Q} (⊗-⟦⟧-to {P = P} {Q = Q} x) ≡ x
+⊗-⟦⟧-from-to ((p-base , q-base) , f) = refl
