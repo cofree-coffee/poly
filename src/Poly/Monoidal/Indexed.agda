@@ -5,9 +5,6 @@ module Poly.Monoidal.Indexed where
 open import Poly.Prelude
 open import Poly
 open import Poly.Functor
-open import Poly.Functor.Set
-
-open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -19,9 +16,19 @@ Sum I P .Fiber (i , p-base) = P i .Fiber p-base
 infix 2 Sum
 syntax Sum I (λ i → P) = Σₚ[ i ∈ I ] P
 
-⟦⟧-Sum : {I : Type} → {P : I → Poly} → ⟦ Σₚ[ i ∈ I ] (P i) ⟧ ≃₁ (Σ₁[ i ∈ I ] ⟦ P i ⟧)
-⟦⟧-Sum .to ((i , p-base) , f) = i , p-base , f
-⟦⟧-Sum .from (i , p-base , f) = (i , p-base) , f
+-- | The functor of an indexed sum of polynomials is the indexed sum of their functors.
+⟦⟧-Sum : {I X : Type} → {P : I → Poly} → ⟦ Σₚ[ i ∈ I ] (P i) ⟧ X ≃ (Σ[ i ∈ I ] ⟦ P i ⟧ X)
+⟦⟧-Sum .fst ((i , p-base) , f) = i , (p-base , f)
+⟦⟧-Sum .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (i , p-base , f) → (i , p-base) , f })
+      (λ x → refl)
+      λ x → refl)
+
+-- | The functor of an indexed sum of polynomials is the indexed sum of their functors, as a path.
+⟦⟧-Sum-path : {I : Type} → {P : I → Poly} → ⟦ Σₚ[ i ∈ I ] (P i) ⟧ ≡ λ X → (Σ[ i ∈ I ] ⟦ P i ⟧ X)
+⟦⟧-Sum-path {P = P} = funext λ X → ua (⟦⟧-Sum {P = P})
 
 --------------------------------------------------------------------------------
 
@@ -33,6 +40,16 @@ Product : (I : Type) → (I → Poly) → Poly
 infix 2 Product
 syntax Product I (λ i → P) = Πₚ[ i ∈ I ] P
 
-⟦⟧-Product : {I : Type} {P : I → Poly} → ⟦ Πₚ[ i ∈ I ] P i ⟧ ≃₁ (Π₁[ i ∈ I ] ⟦ P i ⟧)
-⟦⟧-Product .to (p-base , f) i = p-base i , λ p-fib → f (i , p-fib)
-⟦⟧-Product .from f = fst ∘ f , λ (i , p-fib) → snd (f i) p-fib
+-- | The functor of an indexed product of polynomials is the indexed product of their functors.
+⟦⟧-Product : {I X : Type} {P : I → Poly} → ⟦ Πₚ[ i ∈ I ] P i ⟧ X ≃ ((i : I) → ⟦ P i ⟧ X)
+⟦⟧-Product .fst (f , g) i = (f i) , λ p-fib → g (i , p-fib)
+⟦⟧-Product .snd =
+  is-iso→is-equiv
+    (iso
+      (λ f → (λ i → f i .fst) , λ { (i , p-fib) → f i .snd p-fib })
+      (λ x i → x)
+      λ x → refl)
+
+-- | The functor of an indexed product of polynomials is the indexed product of their functors, as a path.
+⟦⟧-Product-path : {I : Type} {P : I → Poly} → ⟦ Πₚ[ i ∈ I ] P i ⟧ ≡ λ X → ((i : I) → ⟦ P i ⟧ X)
+⟦⟧-Product-path {P = P} = funext (λ X → ua (⟦⟧-Product {P = P}))

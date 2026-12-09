@@ -7,9 +7,6 @@ open import Data.Sum.Base using (_⊎_; inl; inr; [_,_])
 open import Poly
 open import Poly.Functor
 open import Poly.Algebra.Comonoid
-open import Poly.Functor.Set
-
-open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -63,6 +60,16 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
 (f &&& g) .map-fiber r-base (inl p-fib) = map-fiber f r-base p-fib
 (f &&& g) .map-fiber r-base (inr q-fib) = map-fiber g r-base q-fib
 
-×ₚ-⟦⟧ : ∀{P Q : Poly} → ⟦ P ×ₚ Q ⟧ ≃₁ ⟦ P ⟧ ×₁ ⟦ Q ⟧
-×ₚ-⟦⟧ .to ((p-base , q-base) , f) = (p-base , λ p-fib → f (inl p-fib)) , (q-base , λ q-fib → f (inr q-fib))
-×ₚ-⟦⟧ .from ((p-base , f) , (q-base , g)) = (p-base , q-base) , [ f , g ]
+-- | The functor of a product of polynomials is the product of their functors.
+×ₚ-⟦⟧ : ∀{P Q : Poly} {X : Type} → ⟦ P ×ₚ Q ⟧ X ≃ (⟦ P ⟧ X × ⟦ Q ⟧ X)
+×ₚ-⟦⟧ .fst ((p-base , q-base) , fib) = (p-base , (λ x → fib (inl x))) , q-base , (λ x → fib (inr x))
+×ₚ-⟦⟧ .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { ((p-base , p-fib) , q-base , q-fib) → (p-base , q-base) , (λ { (inl x) → p-fib x ; (inr x) → q-fib x }) })
+      (λ x → refl)
+      λ { ((p-base , q-base) , fib) → Σ-pathp refl (funext (λ { (inl x) → refl ; (inr x) → refl })) })
+
+-- | The functor of a product of polynomials is the product of their functors, as a path.
+×ₚ-⟦⟧-path : ∀{P Q : Poly} → ⟦ P ×ₚ Q ⟧ ≡ λ X → (⟦ P ⟧ X × ⟦ Q ⟧ X)
+×ₚ-⟦⟧-path {P = P} {Q = Q} = funext (λ X → ua (×ₚ-⟦⟧ {P = P} {Q = Q}))

@@ -10,9 +10,6 @@ open import Poly.Functor
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
 open import Poly.Map.Iso
-open import Poly.Functor.Set
-
-open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -209,10 +206,19 @@ module _ {P Q R : Poly} where
   ×-◁-iso .fwd-bwd = ⇒-path (funext ×-◁-iso-base-fwd-bwd) (funextP ×-◁-iso-fiber-fwd-bwd)
   ×-◁-iso .bwd-fwd = ⇒-path (funextP ×-◁-iso-base-bwd-fwd) (funext ×-◁-iso-fiber-bwd-fwd)
 
---| Functor composition with _◁_ is well behaved.
-⟦⟧-◁ : ∀{P Q : Poly} → ⟦ P ◁ Q ⟧ ≃₁ ⟦ P ⟧ ∘ ⟦ Q ⟧
-⟦⟧-◁ .to ((p-base , q-base) , f) = p-base , λ p-fib → q-base p-fib , λ q-fib → f (p-fib , q-fib)
-⟦⟧-◁ .from (p-base , f) = (p-base , λ p-fib → fst (f p-fib)) , λ{ (p-fib , q-fib) → snd (f p-fib) q-fib }
+-- | The functor of a composite of polynomials is the composite of their functors.
+⟦⟧-◁ : ∀{P Q : Poly} {X : Type} → ⟦ P ◁ Q ⟧ X ≃ (⟦ P ⟧ ∘ ⟦ Q ⟧) X
+⟦⟧-◁ .fst ((p-base , f) , fib) = p-base , λ p-fib → (f p-fib) , λ q-fib → fib (p-fib , q-fib)
+⟦⟧-◁ .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (p-base , f) → (p-base , λ p-fib →  f p-fib .fst) , λ { (p-fib , q-fib) → f p-fib .snd q-fib } })
+      (λ x → refl)
+      λ x → refl)
+
+-- | The functor of a composite of polynomials is the composite of their functors, as a path.
+⟦⟧-◁-path : ∀{P Q : Poly} → ⟦ P ◁ Q ⟧ ≡ ⟦ P ⟧ ∘ ⟦ Q ⟧
+⟦⟧-◁-path {P = P} {Q = Q} = funext λ X → ua (⟦⟧-◁ {P = P} {Q = Q})
 
 pow-◁ : Nat → Poly → Poly
 pow-◁ zero p = 𝕐
@@ -230,7 +236,6 @@ pow-◁⇒ (suc n) p⇒q = p⇒q ◁⇒ pow-◁⇒ n p⇒q
 ◁-assocᵣ .map-base ((p , q) , r) = p , (λ x → (q x) , (λ y → r (x , y)))
 ◁-assocᵣ .map-fiber (_ , _) (p , q , r) = (p , q) , r
 
---
 x²◁x³ : Poly
 x²◁x³ = monomial (Fin 1) (Fin 2) ◁ monomial (Fin 1) (Fin 3)
 

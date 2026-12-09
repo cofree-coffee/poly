@@ -9,9 +9,6 @@ open import Poly.Functor
 open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
 open import Poly.Map.Iso
-open import Poly.Functor.Set
-
-open _≃₁_
 
 --------------------------------------------------------------------------------
 
@@ -126,8 +123,18 @@ right p⇒q .map-base (inr p-base) = inr (map-base p⇒q p-base)
 right p⇒q .map-fiber (inl r-base) fiber = fiber
 right p⇒q .map-fiber (inr p-base) fiber = map-fiber p⇒q p-base fiber
 
-⟦⟧-+ : ∀{P Q : Poly} → ⟦ P + Q ⟧ ≃₁ ⟦ P ⟧ +₁ ⟦ Q ⟧
-⟦⟧-+ .to (inl p-base , x) = inl (p-base , x)
-⟦⟧-+ .to (inr q-base , y) = inr (q-base , y)
-⟦⟧-+ .from (inl (p-base , x)) = inl p-base , x
-⟦⟧-+ .from (inr (q-base , y)) = inr q-base , y
+-- | The functor of a coproduct of polynomials is the coproduct of their functors.
+⟦⟧-+ : ∀{P Q : Poly} {X : Type} → ⟦ P + Q ⟧ X ≃ (⟦ P ⟧ X ⊎ ⟦ Q ⟧ X)
+⟦⟧-+ .fst (inl p-base , p-fib) = inl (p-base , p-fib)
+⟦⟧-+ .fst (inr q-base , q-fib) = inr (q-base , q-fib)
+⟦⟧-+ .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (inl (p-base , p-fib)) → (inl p-base) , p-fib
+         ; (inr (q-base , q-fib)) → (inr q-base) , q-fib })
+      (λ { (inl x) → refl ; (inr x) → refl })
+      λ { (inl x , p-fib) → refl ; (inr x , q-fib) → refl })
+
+-- | The functor of a coproduct of polynomials is the coproduct of their functors, as a path.
+⟦⟧-+-path : ∀{P Q : Poly} → ⟦ P + Q ⟧ ≡ λ X → (⟦ P ⟧ X ⊎ ⟦ Q ⟧ X)
+⟦⟧-+-path = funext λ X → ua ⟦⟧-+
