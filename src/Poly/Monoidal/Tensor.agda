@@ -8,7 +8,6 @@ open import Poly.Functor
 open import Poly.Map.Iso
 open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
-open import Poly.Functor.Set
 
 --------------------------------------------------------------------------------
 
@@ -79,6 +78,10 @@ bwd-fwd ⊗-unit-r = ⇒-path refl refl
 ⊗-assoc .bwd .map-fiber _ (p-fib , (q-fib , r-fib)) = ((p-fib , q-fib) , r-fib)
 ⊗-assoc .fwd-bwd = ⇒-path refl refl
 ⊗-assoc .bwd-fwd = ⇒-path refl refl
+
+-- | Day convolution.
+day : ∀ {a b c} (F : Type a → Type b) (G : Type a → Type c) → Type a → Type (lsuc a ⊔ b ⊔ c)
+day {a = a} F G A = Σ[ B ∈ Type a ] Σ[ C ∈ Type a ] (B → C → A) × F B × G C
 
 -- | The functor of a tensor of polynomials maps into the Day convolution of their functors.
 ⊗-⟦⟧-to : ∀{P Q : Poly} {X : Type} → ⟦ P ⊗ Q ⟧ X → day ⟦ P ⟧ ⟦ Q ⟧ X

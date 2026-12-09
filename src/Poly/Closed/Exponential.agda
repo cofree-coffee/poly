@@ -6,7 +6,6 @@ open import Poly.Prelude
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
 open import Poly.Functor
-open import Poly.Functor.Set
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Indexed
 open import Poly.Monoidal.Coproduct
@@ -23,6 +22,10 @@ P ~> Q = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) + �
 -- | Adjoint to the parallel product _⊗_.
 [_~>_] : Poly → Poly → Poly
 [ P ~> Q ] = Product (P .Base) λ p-base → Q ◁ (constant (P .Fiber p-base) ×ₚ 𝕐)
+
+-- | Closure of Day convolution.
+exp : ∀ {a b c} (F : Type a → Type b) (G : Type a → Type c) → Type a → Type (lsuc a ⊔ b ⊔ c)
+exp F G A = ∀ {B C} → (A → B → C) → F B → G C
 
 -- | The closure of Day convolution on two polynomial functors maps into the
 -- functor of the tensor hom.

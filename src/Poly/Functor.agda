@@ -5,9 +5,14 @@ module Poly.Functor where
 open import Poly.Prelude
 open import Poly.Core
 open import Poly.Map
-open import Poly.Functor.Set
 
 --------------------------------------------------------------------------------
+
+infix 4 _↝_
+
+-- | Natural transformation between functors on Set.
+_↝_ : ∀ {a b c} → (Type a → Type b) → (Type a → Type c) → Type (lsuc a ⊔ b ⊔ c)
+F ↝ G = ∀ {A} → F A → G A
 
 -- | Interpretation of a Poly as a functor @Set → Set@
 ⟦_⟧ : Poly → (Type → Type)

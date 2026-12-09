@@ -21,7 +21,6 @@ import Poly.Map.Iso
 -- Poly.Functor
 
 import Poly.Functor
-import Poly.Functor.Set
 import Poly.Functor.Properties
 
 --------------------------------------------------------------------------------
