@@ -22,6 +22,8 @@ import Poly.Map.Iso
 
 import Poly.Functor
 import Poly.Functor.Properties
+import Poly.Functor.Yoneda
+import Poly.Functor.Yoneda.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Algebra

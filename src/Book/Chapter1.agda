@@ -12,6 +12,9 @@ open import Poly.Prelude.Fin
 open import Data.Sum.Base using (_⊎_)
 open import Poly
 open import Poly.Functor
+open import Poly.Functor.Properties
+open import Poly.Functor.Yoneda
+open import Poly.Functor.Yoneda.Properties
 open import Poly.Map.Iso
 open import Poly.Monoidal.Indexed
 open import Poly.Monoidal.Product
@@ -62,14 +65,13 @@ Exercise-1-3-6 (S , e) = subst is-zero p tt
 
 -- Proposition 1.4, page 4.
 Proposition-1-4 : ∀ {R S : Type} → (R → S) → 𝕐^ S ⇒ 𝕐^ R
-Proposition-1-4 f .map-base tt = tt
-Proposition-1-4 f .map-fiber tt r = f r
+Proposition-1-4 = 𝕐^⇒
 
 -- Exercise 1.5, page 4.
 Exercise-1-5
   : ∀ {R S X Y : Type} (f : R → S) (h : X → Y) (x : ⟦ 𝕐^ S ⟧ X)
   → (Proposition-1-4 f ⟨$⟩ mapₚ {P = 𝕐^ S} h x) ≡ mapₚ {P = 𝕐^ R} h (Proposition-1-4 f ⟨$⟩ x)
-Exercise-1-5 f h _ = refl
+Exercise-1-5 {R = R} {S = S} f = ⟨$⟩-natural {P = 𝕐^ S} {Q = 𝕐^ R} (𝕐^⇒ f)
 
 -- Exercise 1.7, page 5.
 Exercise-1-7-component : ∀ {R S X : Type} → (R → S) → (S → X) → (R → X)
@@ -125,29 +127,22 @@ Exercise-1-7-6 g = refl
 
 -- Exercise 1.8, page 5.
 Exercise-1-8-id : ∀ {S : Type} → Proposition-1-4 (λ (s : S) → s) ≡ idₚ
-Exercise-1-8-id = ⇒-path refl refl
+Exercise-1-8-id = 𝕐^⇒-id
 
 Exercise-1-8-∘
   : ∀ {R S T : Type} (f : R → S) (g : S → T)
   → Proposition-1-4 g ⨟ₚ Proposition-1-4 f ≡ Proposition-1-4 (g ∘ f)
-Exercise-1-8-∘ f g = ⇒-path refl refl
+Exercise-1-8-∘ = 𝕐^⇒-∘
 
 -- Lemma 1.10 (Yoneda lemma), page 5.
 Lemma-1-10 : ∀ {P : Poly} {S : Type} → ⟦ P ⟧ S ≃ (𝕐^ S ⇒ P)
-Lemma-1-10 .fst a .map-base tt = a .fst
-Lemma-1-10 .fst a .map-fiber tt dir = a .snd dir
-Lemma-1-10 .snd =
-  is-iso→is-equiv
-    (iso
-      (λ lens → lens .map-base tt , λ dir → lens .map-fiber tt dir)
-      (λ x → ⇒-path refl refl)
-      λ x → refl)
+Lemma-1-10 {P = P} {S = S} = yoneda {P = P} {S = S}
 
 -- Exercise 1.12, page 5.
 Exercise-1-12-1
   : ∀ {P : Poly} {S X Y : Type} (a : ⟦ P ⟧ S) (g : S → X) (h : X → Y)
   → mapₚ {P = P} h (mapₚ {P = P} g a) ≡ mapₚ {P = P} (h ∘ g) a
-Exercise-1-12-1 a g h = refl
+Exercise-1-12-1 {P = P} = mapₚ-∘ {P = P}
 
 Exercise-1-12-2 : ∀ {P : Poly} {S : Type} → ⟦ P ⟧ S ≃ (𝕐^ S ⇒ P)
 Exercise-1-12-2 {P = P} {S = S} = Lemma-1-10 {P = P} {S = S}
@@ -155,21 +150,15 @@ Exercise-1-12-2 {P = P} {S = S} = Lemma-1-10 {P = P} {S = S}
 Exercise-1-12-3
   : ∀ {P Q : Poly} {S : Type} (φ : P ⇒ Q) (a : ⟦ P ⟧ S)
   → Lemma-1-10 {P = Q} {S = S} .fst (φ ⟨$⟩ a) ≡ Lemma-1-10 {P = P} {S = S} .fst a ⨟ₚ φ
-Exercise-1-12-3 φ a = ⇒-path refl refl
+Exercise-1-12-3 {P = P} {Q = Q} = yoneda-⟨$⟩ {P = P} {Q = Q}
 
 Exercise-1-12-4
   : ∀ {P : Poly} {S T : Type} (f : S → T) (a : ⟦ P ⟧ S)
   → Lemma-1-10 {P = P} {S = T} .fst (mapₚ {P = P} f a) ≡ Proposition-1-4 f ⨟ₚ Lemma-1-10 {P = P} {S = S} .fst a
-Exercise-1-12-4 f F = ⇒-path refl refl
+Exercise-1-12-4 {P = P} = yoneda-mapₚ {P = P}
 
 Exercise-1-12-5 : ∀ {S T : Type} → (T → S) ≃ (𝕐^ S ⇒ 𝕐^ T)
-Exercise-1-12-5 .fst f = Proposition-1-4 f
-Exercise-1-12-5 .snd =
-  is-iso→is-equiv
-    (iso
-      (λ lens → lens .map-fiber tt)
-      (λ x → ⇒-path refl refl)
-      λ x → refl)
+Exercise-1-12-5 = 𝕐^⇒-equiv
 
 --------------------------------------------------------------------------------
 -- 1.2 Sums and products of sets
