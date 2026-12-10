@@ -402,18 +402,38 @@ Corollary-1-38-indexed-product I F X = (i : I) → F i X
 
 -- Corollary 1.39 (Initial and terminal functors Set → Set), page 16.
 Corollary-1-39-initial : ∀ {F : Type → Type} → is-contr ((λ _ → ⊥) ↝ F)
-Corollary-1-39-initial = {!!}
+Corollary-1-39-initial .centre = λ ()
+Corollary-1-39-initial .paths f i {A} ()
 
 Corollary-1-39-terminal : ∀ {F : Type → Type} → is-contr (F ↝ (λ _ → ⊤))
-Corollary-1-39-terminal = {!!}
+Corollary-1-39-terminal .centre = λ x → tt
+Corollary-1-39-terminal .paths f i {A} x = tt
 
 -- Exercise 1.41, page 17.
-Exercise-1-41 : ∀ {A : Type} {P : Poly} → (Σₚ[ a ∈ A ] P) ≅ₚ (constant A ×ₚ P)
-Exercise-1-41 = {!!}
+Exercise-1-41 : ∀ {A : Type} {F : Type → Type} {X : Type} → (Σ[ a ∈ A ] F X) ≃ (A × F X)
+Exercise-1-41 .fst (a , fx) = a , fx
+Exercise-1-41 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ afx → afx)
+      (λ x → refl)
+      λ x → refl)
 
 -- Exercise 1.42, page 17.
-Exercise-1-42-1 : ∀ {I : Type} → (Πₚ[ i ∈ I ] 𝕐) ≅ₚ (𝕐^ I)
-Exercise-1-42-1 = {!!}
+Exercise-1-42-1 : ∀ {I X : Type} → ((i : I) → X) ≃ (I → X)
+Exercise-1-42-1 .fst f i = f i
+Exercise-1-42-1 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ x → x)
+      (λ x → refl)
+      λ x → refl)
 
-Exercise-1-42-2 : ∀ {I A : Type} → (Πₚ[ i ∈ I ] 𝕐^ A) ≅ₚ (𝕐^ (I × A))
-Exercise-1-42-2 = {!!}
+Exercise-1-42-2 : ∀ {I A X : Type} → ((i : I) → A → X) ≃ ((I × A) → X)
+Exercise-1-42-2 .fst f (i , a) = f i a
+Exercise-1-42-2 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ f i a → f (i , a))
+      (λ x → refl)
+      λ x → refl)
