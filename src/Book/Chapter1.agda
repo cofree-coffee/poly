@@ -328,9 +328,22 @@ Proposition-1-27
   → ((i : I) → Σ[ j ∈ J i ] X i j) ≃ (Σ[ j ∈ ((i : I) → J i) ] ((i : I) → X i (j i)))
 Proposition-1-27 = Σ-Π-distrib
 
+-- Corollary 1.29, page 13.
+Corollary-1-29
+  : ∀ {I J : Type} {X : I → J → Type}
+  → ((i : I) → Σ[ j ∈ J ] X i j) ≃ (Σ[ j ∈ (I → J) ] ((i : I) → X i (j i)))
+Corollary-1-29 = Proposition-1-27
+
 -- Exercise 1.35, page 14.
 Exercise-1-35 : ∀ {X Y Z : Type} → (X × (Y ⊎ Z)) ≃ ((X × Y) ⊎ (X × Z))
-Exercise-1-35 = {!!}
+Exercise-1-35 .Σ.fst (x , _⊎_.inl y) = _⊎_.inl (x , y)
+Exercise-1-35 .Σ.fst (x , _⊎_.inr z) = _⊎_.inr (x , z)
+Exercise-1-35 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (_⊎_.inl (x , y)) → x , (_⊎_.inl y) ; (_⊎_.inr (x , z)) → x , (_⊎_.inr z) })
+      (λ { (_⊎_.inl x) → refl ; (_⊎_.inr x) → refl })
+      (λ { (x , _⊎_.inl y) → refl ; (x , _⊎_.inr z) → refl }))
 
 -- Exercise 1.36, page 14.
 module _
@@ -341,17 +354,35 @@ module _
   Exercise-1-36-1
     : (Σ[ i ∈ I ] ((j : J i) → Σ[ k ∈ K i j ] X i j k))
     ≃ (Σ[ i ∈ I ] Σ[ k ∈ ((j : J i) → K i j) ] ((j : J i) → X i j (k j)))
-  Exercise-1-36-1 = {!!}
+  Exercise-1-36-1 .fst (i , f) = i , (λ j → f j .fst) , (λ j → f j .snd)
+  Exercise-1-36-1 .snd =
+    is-iso→is-equiv
+      (iso
+        (λ { (i , f₁ , f₂) → i , (λ j → (f₁ j) , (f₂ j)) })
+        (λ { (i , f) → refl })
+        λ { (i , f) → refl })
 
   Exercise-1-36-2
     : ((i : I) → Σ[ j ∈ J i ] ((k : K i j) → X i j k))
     ≃ (Σ[ j ∈ ((i : I) → J i) ] ((i : I) (k : K i (j i)) → X i (j i) k))
-  Exercise-1-36-2 = {!!}
+  Exercise-1-36-2 .fst f = (λ i → f i .fst) , (λ i k → f i .snd k)
+  Exercise-1-36-2 .snd =
+    is-iso→is-equiv
+      (iso
+        (λ { (f₁ , f₂) i → f₁ i  , f₂ i  })
+        (λ f → refl)
+        λ f → refl)
 
   Exercise-1-36-3
     : ((i : I) (j : J i) → Σ[ k ∈ K i j ] X i j k)
     ≃ (Σ[ k ∈ ((i : I) (j : J i) → K i j) ] ((i : I) (j : J i) → X i j (k i j)))
-  Exercise-1-36-3 = {!!}
+  Exercise-1-36-3 .fst f = (λ i j → f i j .fst) , λ i j → f i j .snd
+  Exercise-1-36-3 .snd =
+    is-iso→is-equiv
+      (iso
+        (λ { (f₁ , f₂) i j → (f₁ i j) , (f₂ i j) })
+        (λ f → refl)
+        λ f → refl)
 
 --------------------------------------------------------------------------------
 -- 1.4 Sums and products of functors Set → Set
