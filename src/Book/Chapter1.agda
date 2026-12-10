@@ -184,30 +184,66 @@ Definition-1-15 I X = (i : I) → X i
 
 -- Exercise 1.17, page 8.
 Exercise-1-17-1 : ∀ {I : Type} → I ≃ (Σ[ i ∈ I ] ⊤)
-Exercise-1-17-1 = {!!}
+Exercise-1-17-1 .fst i = i , tt
+Exercise-1-17-1 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (i , tt) → i })
+      (λ x → refl)
+      λ x → refl)
 
 Exercise-1-17-2 : ∀ {I : Type} → ⊤ ≃ ((i : I) → ⊤)
-Exercise-1-17-2 = {!!}
+Exercise-1-17-2 .fst tt i = tt
+Exercise-1-17-2 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { _ → tt })
+      (λ x → refl)
+      λ x → refl)
 
 Exercise-1-17-3 : (X : ⊥ → Type) (i : ⊥) → X i ≡ ⊤
-Exercise-1-17-3 = {!!}
+Exercise-1-17-3 X ()
 
 Exercise-1-17-4 : (X : ⊥ → Type) → (Σ[ i ∈ ⊥ ] X i) ≃ ⊥
-Exercise-1-17-4 = {!!}
+Exercise-1-17-4 X .fst ()
+Exercise-1-17-4 X .snd =
+  is-iso→is-equiv
+    (iso
+      (λ ())
+      (λ ())
+      λ ())
 
 Exercise-1-17-5 : (X : ⊥ → Type) → ((i : ⊥) → X i) ≃ ⊤
-Exercise-1-17-5 = {!!}
+Exercise-1-17-5 X .fst f = tt
+Exercise-1-17-5 X .snd =
+  is-iso→is-equiv
+    (iso
+      (λ x ())
+      (λ x → refl)
+      λ x → funext λ ())
 
 -- Exercise 1.19, page 9.
 Exercise-1-19-1
   : ∀ {I : Type} {X : I → Type} {Y : Type}
   → ((j : I) → X j → Y) ≃ ((Σ[ i ∈ I ] X i) → Y)
-Exercise-1-19-1 = {!!}
+Exercise-1-19-1 .fst f (j , Xj) = f j Xj
+Exercise-1-19-1 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ f j Xj → f (j , Xj))
+      (λ x → refl)
+      λ f → refl)
 
 Exercise-1-19-2
   : ∀ {I : Type} {X : I → Type} {Y : Type}
   → ((j : I) → Y → X j) ≃ (Y → (i : I) → X i)
-Exercise-1-19-2 = {!!}
+Exercise-1-19-2 .fst f y = λ i → f i y
+Exercise-1-19-2 .snd =
+  is-iso→is-equiv
+    (iso
+      (λ f j y → f y j)
+      (λ f i y → f y)
+      λ f i j y → f j y)
 
 -- Exercise 1.21, page 9.
 Exercise-1-21-1
@@ -215,23 +251,29 @@ Exercise-1-21-1
   → Path ((Σ[ i ∈ I ] X i) → (Σ[ i ∈ I ] Y i))
       (λ p → p .fst , f (p .fst) (p .snd))
       (Exercise-1-19-1 {X = X} .fst (λ j x → j , f j x))
-Exercise-1-21-1 = {!!}
+Exercise-1-21-1 f = refl
 
 Exercise-1-21-2
   : ∀ {I : Type} {X Y : I → Type} (f : (i : I) → X i → Y i)
   → Path (((i : I) → X i) → ((i : I) → Y i))
       (λ g i → f i (g i))
       (Exercise-1-19-2 {X = Y} .fst (λ j g → f j (g j)))
-Exercise-1-21-2 = {!!}
+Exercise-1-21-2 f = refl
 
 -- Exercise 1.22, page 10.
 Exercise-1-22-1 : ∀ {I : Type} {X : I → Type} (p : Σ[ i ∈ I ] X i) → X (p .fst)
-Exercise-1-22-1 = {!!}
+Exercise-1-22-1 (i , Xi) = Xi
 
 Exercise-1-22-2
   : ∀ {I : Type} {X : I → Type}
   → ((i : I) → X i) ≃ (Σ[ s ∈ (I → Σ[ i ∈ I ] X i) ] Path (I → I) (λ i → s i .fst) (λ i → i))
-Exercise-1-22-2 = {!!}
+Exercise-1-22-2 .fst f = (λ i → i , f i) , refl
+Exercise-1-22-2 {X = X} .snd =
+  is-iso→is-equiv
+    (iso
+      (λ { (piᵢ' , prf) i → subst  X (ap (λ f → f i) prf) (piᵢ' i .snd) })
+      (λ x → {!!})
+      λ f → funext λ x →  transport-refl (f x))
 
 -- Example 1.24, page 11.
 Example-1-24-I : Type
@@ -254,11 +296,28 @@ Exercise-1-25-B : Type
 Exercise-1-25-B =
   (i : Example-1-24-I) → Σ[ j ∈ Example-1-24-J i ] ((k : Example-1-24-K i j) → Example-1-24-X i j k)
 
+-- X _ _ _ = Fin 2
+-- K 0 0 = Fin 2
+-- K 1 0 = Fin 1
+-- K 1 1 = Fin 1
+--
+-- Therefore when i = 0, we have 2^2 implementations of Σ[ j ∈ Example-1-24-J i ] ((k : Example-1-24-K i j) → Example-1-24-X i j k) and when i = 1 we have (2^1 + 2^1)
+-- Because that whole thing is behind a (i : I) -> _ we multiply the cardinality when i = 0 and i = 1: 2^2 * (2^1 + 2^1)  = 16.
+
 Exercise-1-25-2 : Exercise-1-25-B ≃ Fin 16
 Exercise-1-25-2 = {!!}
 
-Exercise-1-25-3 : Exercise-1-25-B × Exercise-1-25-B × Exercise-1-25-B
-Exercise-1-25-3 = {!!}
+Exercise-1-25-3A : Exercise-1-25-B
+Exercise-1-25-3A zero = zero , λ { zero → zero ; (suc zero) → zero }
+Exercise-1-25-3A (suc zero) = zero , λ { zero → zero }
+
+Exercise-1-25-3B : Exercise-1-25-B
+Exercise-1-25-3B zero = zero , λ { zero → suc zero ; (suc zero) → suc zero }
+Exercise-1-25-3B (suc zero) = zero , λ { zero → suc zero }
+
+Exercise-1-25-3C : Exercise-1-25-B
+Exercise-1-25-3C zero = zero , λ { zero → suc zero ; (suc zero) → suc zero }
+Exercise-1-25-3C (suc zero) = suc zero , λ { zero → zero }
 
 --------------------------------------------------------------------------------
 -- 1.3 Expanding products of sums
