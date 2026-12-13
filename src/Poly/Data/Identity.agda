@@ -2,24 +2,27 @@ module Poly.Data.Identity where
 
 --------------------------------------------------------------------------------
 
-open import Poly.Prelude hiding (id)
+open import Poly.Prelude
 open import Poly
 open import Poly.Functor
 open import Poly.Monoidal
 
 --------------------------------------------------------------------------------
 
-identity : ∀{A : Type} → ⟦ 𝕐 ⟧ A → A 
-identity (tt , f) = f tt
-
 Identity : Type → Type
 Identity = ⟦ 𝕐 ⟧
+
+mkIdentity : ∀{A : Type} → A → Identity A
+mkIdentity x = tt , (λ { tt → x })
 
 runIdentity : ∀{A : Type} → Identity A → A
 runIdentity (tt , fiber) = fiber tt
 
-id' : ∀{A : Type} → Identity A → Identity A
-id' id = idₚ {P = 𝕐} ⟨$⟩ id
+idₚ-component : ∀{A : Type} → Identity A → Identity A
+idₚ-component x = idₚ {P = 𝕐} ⟨$⟩ x
 
-id : ∀{A : Type} → A → A
-id x = snd (id' (tt , λ _ → x)) tt
+id-via-Identity : ∀{A : Type} → A → A
+id-via-Identity x = runIdentity (mkIdentity x)
+
+id-via-idₚ : ∀{A : Type} → A → A
+id-via-idₚ x = runIdentity (idₚ-component (mkIdentity x))
