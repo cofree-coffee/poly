@@ -108,3 +108,4 @@ import Notebook.Close
 
 import Book.Chapter1
 import Book.Chapter2
+import Book.Chapter3
