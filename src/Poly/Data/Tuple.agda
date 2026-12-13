@@ -10,7 +10,6 @@ open import Poly.Monoidal
 
 --------------------------------------------------------------------------------
 
-
 2-tuple : Poly
 2-tuple .Base = Fin 1
 2-tuple .Fiber = λ _ → Fin 2
