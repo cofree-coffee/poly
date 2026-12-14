@@ -227,6 +227,19 @@ Definition-1-15 I X = (i : I) → X i
 -- Example 1.16, page 8.
 -- The sum and the product of a family of two small sets.
 
+Example-1-16-sum : Type
+Example-1-16-sum = Definition-1-14 (Fin 2) λ { zero → Fin 3 ; (suc zero) → Fin 2 }
+
+Example-1-16-sum-element : Example-1-16-sum
+Example-1-16-sum-element = zero , suc zero
+
+Example-1-16-product : Type
+Example-1-16-product = Definition-1-15 (Fin 2) λ { zero → Fin 3 ; (suc zero) → Fin 2 }
+
+Example-1-16-product-element : Example-1-16-product
+Example-1-16-product-element zero = suc zero
+Example-1-16-product-element (suc zero) = zero
+
 -- Exercise 1.17, page 8.
 -- Sums and products of copies of 1, and the empty family.
 
@@ -277,6 +290,12 @@ Exercise-1-17-5 X .snd =
 -- Proposition 1.18, page 8.
 -- The sum is the coproduct in Set, the product is the product.
 
+Proposition-1-18-ι : ∀{I : Type} {X : I → Type} → (j : I) → X j → Σ[ i ∈ I ] X i
+Proposition-1-18-ι j x = j , x
+
+Proposition-1-18-π : ∀{I : Type} {X : I → Type} → (j : I) → ((i : I) → X i) → X j
+Proposition-1-18-π j f = f j
+
 -- Exercise 1.19, page 9.
 -- The universal properties of the sum and of the product.
 
@@ -306,6 +325,12 @@ Exercise-1-19-2 .snd =
 
 -- Definition 1.20 (Categorical sum and product of functions), page 9.
 -- The sum and the product of an indexed family of functions.
+
+Definition-1-20-sum : ∀{I : Type} {X Y : I → Type} → (f : (i : I) → X i → Y i) → Σ[ i ∈ I ] X i → Σ[ i ∈ I ] Y i
+Definition-1-20-sum f (i , x) = i , f i x
+
+Definition-1-20-product : ∀{I : Type} {X Y : I → Type} → (f : (i : I) → X i → Y i) → ((i : I) → X i ) → ((i : I) → Y i )
+Definition-1-20-product f g i = f i (g i)
 
 -- Exercise 1.21, page 9.
 -- The sum and product of functions come from the universal properties.
@@ -416,9 +441,13 @@ Corollary-1-29 = Proposition-1-27
 
 -- Definition 1.31 (Completely distributive category), page 13.
 -- A category where products distribute over coproducts.
+--
+-- Parked.
 
 -- Corollary 1.33, page 14.
 -- Corollary 1.29 in a completely distributive category.
+--
+-- Parked.
 
 -- Exercise 1.35, page 14.
 -- The usual distributive law as a special case.
@@ -480,6 +509,8 @@ module _
 
 -- Proposition 1.37, page 15.
 -- Limits and colimits of functors Set → Set are pointwise.
+--
+-- Parked.
 
 -- Corollary 1.38 (Sums and products of functors Set → Set), page 16.
 -- The sum and the product of functors, binary and indexed.
@@ -507,6 +538,8 @@ Corollary-1-39-terminal .paths f i {A} x = tt
 
 -- Proposition 1.40, page 16.
 -- The category of functors Set → Set is completely distributive.
+--
+-- Parked.
 
 -- Exercise 1.41, page 17.
 -- An A-indexed sum of copies of F is the product A × F.
