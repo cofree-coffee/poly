@@ -100,9 +100,8 @@ import Poly.Example.Wiring.Fibonacci
 -- Notebook
 
 import Notebook.FromMealys
-import Notebook.Pairing
-import Notebook.Close
 import Notebook.UniversalPairing
+import Notebook.UniversalPairing.Example
 
 --------------------------------------------------------------------------------
 -- Book
