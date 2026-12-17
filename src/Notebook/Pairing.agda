@@ -24,7 +24,7 @@ curry-mealy
   : ∀ {T A B : Type}
   → Mealy T B A -- monomial (T × B) T ⇒ monomial A ⊤
   → monomial T T ⇒ [ monomial B ⊤ , monomial A ⊤ ]
-curry-mealy mealy = ⊗-to-hom (compute-tensor ⨟ₚ drop-⊤-fiber ⨟ₚ mealy)
+curry-mealy mealy = curryₚ (compute-tensor ⨟ₚ drop-⊤-fiber ⨟ₚ mealy)
 
 -- | Run the two machines side by side. The Moore machine gives @B@
 -- | and takes @A@. The Mealy machine takes @B@ and gives @A@.
@@ -53,7 +53,7 @@ witness
   → Moore S A B
   → Mealy T B A
   → monomial S S ⊗ monomial T T ⇒ monomial C ⊤
-witness f moore mealy = pair-machines moore mealy ⨟ₚ ⊗-second (reply-with f) ⨟ₚ eval
+witness f moore mealy = pair-machines moore mealy ⨟ₚ ⊗-second (reply-with f) ⨟ₚ ⊗-swap ⨟ₚ applyₚ
 
 -- | Close the loop and observe nothing.
 annihilate

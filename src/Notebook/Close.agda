@@ -28,18 +28,18 @@ close .map-fiber (p , σ , f) tt =
       d = σ .map-fiber q tt
   in f .map-fiber p d , (q , tt) , (p , d)
 
--- | 'close' is two uses of 'eval'.
-close-eval : ∀ {P Q : Poly} → P ⊗ [ Q , 𝕐 ] ⊗ [ P , Q ] ⇒ 𝕐
-close-eval {P} {Q} =
-  ⊗-second ⊗-swap ⨟ₚ ⊗-assoc .fwd ⨟ₚ ⊗-first (eval {P} {Q}) ⨟ₚ eval {Q} {𝕐}
+-- | 'close' is two uses of 'applyₚ'.
+close-apply : ∀ {P Q : Poly} → P ⊗ [ Q , 𝕐 ] ⊗ [ P , Q ] ⇒ 𝕐
+close-apply {P} {Q} =
+  ⊗-second ⊗-swap ⨟ₚ ⊗-assoc .fwd ⨟ₚ ⊗-first (⊗-swap ⨟ₚ applyₚ {P} {Q}) ⨟ₚ ⊗-swap ⨟ₚ applyₚ {Q} {𝕐}
 
-close-eval-fiber
+close-apply-fiber
   : ∀ {P Q : Poly}
   → (p : P .Base)
   → (σ : Q ⇒ 𝕐)
   → (f : P ⇒ Q)
-  → close-eval {P} {Q} .map-fiber (p , σ , f) tt ≡ close {P} {Q} .map-fiber (p , σ , f) tt
-close-eval-fiber p σ f = refl
+  → close-apply {P} {Q} .map-fiber (p , σ , f) tt ≡ close {P} {Q} .map-fiber (p , σ , f) tt
+close-apply-fiber p σ f = refl
 
 -- | Pair a machine that gives @P@ and takes @Q@ with a machine that
 -- | takes @P@ and gives @Q@.
