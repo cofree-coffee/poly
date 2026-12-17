@@ -242,3 +242,13 @@ x²◁x³ = monomial (Fin 1) (Fin 2) ◁ monomial (Fin 1) (Fin 3)
 x²◁x³' : Poly
 Base x²◁x³' = Σ[ x²-base ∈ Fin 1 ] (Fin 2 → Fin 1)
 Fiber x²◁x³' (x²-base , f) = Σ[ x²-fib ∈ Fin 2 ] (Fin 3)
+
+record Comonoid-◁ (P : Poly) : Type where
+  no-eta-equality
+  field
+    counit : P ⇒ 𝕐
+    comultiply : P ⇒ P ◁ P
+
+    left-counit : comultiply ⨟ₚ counit ◁⇒ idₚ ≡ ◁-unit-l .fwd
+    right-counit : comultiply ⨟ₚ idₚ ◁⇒ counit ≡ ◁-unit-r .fwd
+    coassociativity : comultiply ⨟ₚ idₚ ◁⇒ comultiply ≡ comultiply ⨟ₚ comultiply ◁⇒ idₚ ⨟ₚ ◁-assocᵣ

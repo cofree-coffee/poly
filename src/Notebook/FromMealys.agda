@@ -8,7 +8,6 @@ module Notebook.FromMealys where
 
 open import Poly.Prelude
 open import Poly
-open import Poly.Algebra.Comonoid
 open import Poly.Map.Iso
 open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
@@ -98,7 +97,7 @@ store-transition-roundtrip-fiber g s i = refl
 
 -- | The comultiplication of the store comonoid.
 δ : ∀{S : Type} → store S ⇒ store S ◁ store S
-δ {S} = ProposedComonoid._⋆_ (store-p-comonoid {S})
+δ = store-comonoid .Comonoid-◁.comultiply
 
 fromMealys' : ∀{S I O : Type} → Mealy S ⊤ O → Mealy S I ⊤ → Moore S I O
 fromMealys' f g = δ ⨟ₚ (observe→store f ◁⇒ transition→store g) ⨟ₚ interface-iso .fwd
@@ -117,13 +116,12 @@ fromMealys-fiber f g s i = refl
 -- | Two maps out of a '_◁_' comonoid give a map into the composite of
 -- | their codomains. The second map runs from the position that the
 -- | first map returns.
-comonoid-then : ∀{Q R : Poly} → (C : ProposedComonoid _◁_ 𝕐)
-  → ProposedComonoid.P C ⇒ Q → ProposedComonoid.P C ⇒ R → ProposedComonoid.P C ⇒ Q ◁ R
-comonoid-then C f g = ProposedComonoid._⋆_ C ⨟ₚ (f ◁⇒ g)
+comonoid-then : ∀{P Q R : Poly} → Comonoid-◁ P → P ⇒ Q → P ⇒ R → P ⇒ Q ◁ R
+comonoid-then C f g = C .Comonoid-◁.comultiply ⨟ₚ (f ◁⇒ g)
 
 -- | The case of the store comonoid.
 store-then : ∀{S : Type} → ∀{Q R : Poly} → store S ⇒ Q → store S ⇒ R → store S ⇒ Q ◁ R
-store-then = comonoid-then store-p-comonoid
+store-then = comonoid-then store-comonoid
 
 -- | 'fromMealys' is 'store-then' at Q = Oy and R = yᴵ, up to the
 -- | isomorphism of part 1.
