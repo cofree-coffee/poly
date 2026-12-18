@@ -23,7 +23,7 @@ store-right-counit = ⇒-path refl refl
 store-coassociativity
   : ∀{S : Type}
   → store-comultiply {S} ⨟ₚ idₚ ◁⇒ store-comultiply
-  ≡ store-comultiply ⨟ₚ store-comultiply ◁⇒ idₚ ⨟ₚ ◁-assocᵣ
+  ≡ store-comultiply ⨟ₚ store-comultiply ◁⇒ idₚ ⨟ₚ ◁-assoc .bwd
 store-coassociativity = ⇒-path refl refl
 
 store-comonoid : ∀{S : Type} → Comonoid-◁ (S y^ S)

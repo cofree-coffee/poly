@@ -60,13 +60,13 @@ _◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
 ◁-unit-r .fwd-bwd = ⇒-path refl refl
 ◁-unit-r .bwd-fwd = ⇒-path refl refl
 
-◁-assocₗ : ∀{P Q R : Poly} → P ◁ (Q ◁ R) ⇒ (P ◁ Q) ◁ R
-◁-assocₗ .map-base (p , qr) = (p , (λ a → let (q , r) = qr a in  q)) ,  λ (x , y) → let (q , r) = qr x in r y
-◁-assocₗ .map-fiber (_ , _) ((p , q) , r) = p , (q , r)
-
-◁-assocᵣ : ∀{P Q R : Poly} → (P ◁ Q) ◁ R ⇒ P ◁ (Q ◁ R)
-◁-assocᵣ .map-base ((p , q) , r) = p , (λ x → (q x) , (λ y → r (x , y)))
-◁-assocᵣ .map-fiber (_ , _) (p , q , r) = (p , q) , r
+◁-assoc : ∀{P Q R : Poly} → P ◁ (Q ◁ R) ≅ₚ (P ◁ Q) ◁ R
+◁-assoc .fwd .map-base (p , qr) = (p , (λ a → let (q , r) = qr a in  q)) ,  λ (x , y) → let (q , r) = qr x in r y
+◁-assoc .fwd .map-fiber (_ , _) ((p , q) , r) = p , (q , r)
+◁-assoc .bwd .map-base ((p , q) , r) = p , (λ x → (q x) , (λ y → r (x , y)))
+◁-assoc .bwd .map-fiber (_ , _) (p , q , r) = (p , q) , r
+◁-assoc .fwd-bwd = ⇒-path refl refl
+◁-assoc .bwd-fwd = ⇒-path refl refl
 
 --------------------------------------------------------------------------------
 -- Diagonals
@@ -144,7 +144,7 @@ record Comonoid-◁ (P : Poly) : Type where
 
     left-counit : comultiply ⨟ₚ counit ◁⇒ idₚ ≡ ◁-unit-l .fwd
     right-counit : comultiply ⨟ₚ idₚ ◁⇒ counit ≡ ◁-unit-r .fwd
-    coassociativity : comultiply ⨟ₚ idₚ ◁⇒ comultiply ≡ comultiply ⨟ₚ comultiply ◁⇒ idₚ ⨟ₚ ◁-assocᵣ
+    coassociativity : comultiply ⨟ₚ idₚ ◁⇒ comultiply ≡ comultiply ⨟ₚ comultiply ◁⇒ idₚ ⨟ₚ ◁-assoc .bwd
 
 --------------------------------------------------------------------------------
 -- Examples
