@@ -4,8 +4,8 @@ module Poly.Monoidal.Product where
 
 open import Data.Sum.Base using (_⊎_; inl; inr; [_,_])
 open import Poly
-open import Poly.Algebra.Comonoid
 open import Poly.Functor
+open import Poly.Map.Iso
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
@@ -32,11 +32,42 @@ _×⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ 
 ×-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ Z
 ×-bimap = _×⇒_
 
-×-first : ∀{P Q R : Poly} → P ⇒ Q → P ×ₚ R ⇒ Q ×ₚ R
+×-first : ∀{P Q R : Poly} → P ⇒ R → P ×ₚ Q ⇒ R ×ₚ Q
 ×-first f = f ×⇒ idₚ
 
-×-second : ∀{P Q R : Poly} → P ⇒ Q → R ×ₚ P ⇒ R ×ₚ Q
+×-second : ∀{P Q R : Poly} → Q ⇒ R → P ×ₚ Q ⇒ P ×ₚ R
 ×-second f = idₚ ×⇒ f
+
+--------------------------------------------------------------------------------
+-- Unitors and associator
+
+×-unit-l : {P : Poly} → (𝟙 ×ₚ P) ≅ₚ P
+×-unit-l .fwd .map-base (tt , p-base) = p-base
+×-unit-l .fwd .map-fiber (tt , p-base) p-fib = inr p-fib
+×-unit-l .bwd .map-base p-base = tt , p-base
+×-unit-l .bwd .map-fiber p-base (inr p-fib) = p-fib
+×-unit-l .fwd-bwd = ⇒-path refl (funext (λ x → funext (⊎-elim (λ ()) (λ p-fib → refl))))
+×-unit-l .bwd-fwd = ⇒-path (funext (λ p-base → refl)) refl
+
+×-unit-r : {P : Poly} → (P ×ₚ 𝟙) ≅ₚ P
+×-unit-r .fwd .map-base (p-base , tt) = p-base
+×-unit-r .fwd .map-fiber (p-base , tt) p-fib = inl p-fib
+×-unit-r .bwd .map-base p-base = p-base , tt
+×-unit-r .bwd .map-fiber p-base (inl p-fib) = p-fib
+×-unit-r .fwd-bwd = ⇒-path (funext λ p-base → refl) (funext (λ (p-base , tt) → funext (⊎-elim (λ x → refl) λ ())))
+×-unit-r .bwd-fwd = ⇒-path (funext (λ p-base → refl)) (funext (λ p-base → funext λ p-fib → refl))
+
+×-assoc : ∀{P Q R : Poly} → P ×ₚ (Q ×ₚ R) ≅ₚ (P ×ₚ Q) ×ₚ R
+×-assoc .fwd .map-base (p-base , q-base , r-base) = (p-base , q-base) , r-base
+×-assoc .fwd .map-fiber (p-base , q-base , r-base) (inl (inl p-fib)) = inl p-fib
+×-assoc .fwd .map-fiber (p-base , q-base , r-base) (inl (inr q-fib)) = inr (inl q-fib)
+×-assoc .fwd .map-fiber (p-base , q-base , r-base) (inr r-fib) = inr (inr r-fib)
+×-assoc .bwd .map-base ((p-base , q-base) , r-base) = p-base , (q-base , r-base)
+×-assoc .bwd .map-fiber ((p-base , q-base) , r-base) (inl p-fib) = inl (inl p-fib)
+×-assoc .bwd .map-fiber ((p-base , q-base) , r-base) (inr (inl q-fib)) = inl (inr q-fib)
+×-assoc .bwd .map-fiber ((p-base , q-base) , r-base) (inr (inr r-fib)) = inr r-fib
+×-assoc .fwd-bwd = ⇒-path refl (funext (λ (p-base , q-base , r-base ) → funext (⊎-elim (λ p-fib → refl) (⊎-elim (λ q-fib → refl) λ r-fib → refl))))
+×-assoc .bwd-fwd = ⇒-path (funext (λ (p-base , qr-base) → refl)) (funext (λ base → funext (⊎-elim (⊎-elim (λ x → refl) λ y → refl) λ y → refl)))
 
 --------------------------------------------------------------------------------
 -- Projections and pairing
@@ -57,11 +88,6 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
 (f &&& g) .map-fiber r-base (inl p-fib) = map-fiber f r-base p-fib
 (f &&& g) .map-fiber r-base (inr q-fib) = map-fiber g r-base q-fib
 
-×ₚ-dupe : ∀{P : Poly} → P ⇒ P ×ₚ P
-×ₚ-dupe .map-base p-base =  p-base , p-base
-×ₚ-dupe .map-fiber p-base (inl p-fib) = p-fib
-×ₚ-dupe .map-fiber p-base (inr p-fib) = p-fib
-
 --------------------------------------------------------------------------------
 -- Symmetry
 
@@ -71,15 +97,16 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
 ×ₚ-swap .map-fiber (p-base , q-base) (inr p-fib) = inl p-fib
 
 --------------------------------------------------------------------------------
--- Comonoids
+-- Comonoid structure
 
--- ×-monoid : ∀{P : Poly} → ProposedComonoid (_×ₚ_) 𝟙
--- ×-monoid {P} .ProposedComonoid.P = P
--- ×-monoid .ProposedComonoid.e .map-base p-base = tt
--- ×-monoid .ProposedComonoid.e .map-fiber base ()
--- ×-monoid .ProposedComonoid._⋆_ .map-base p-base = p-base , p-base
--- ×-monoid .ProposedComonoid._⋆_ .map-fiber base (inl p-fib) = p-fib
--- ×-monoid .ProposedComonoid._⋆_ .map-fiber base (inr p-fib) = p-fib
+×-counit : ∀{P : Poly} → P ⇒ 𝟙
+×-counit .map-base p-base = tt
+×-counit .map-fiber p-base ()
+
+×-comultiply : ∀{P : Poly} → P ⇒ P ×ₚ P
+×-comultiply .map-base p-base = p-base , p-base
+×-comultiply .map-fiber p-base (inl p-fib) = p-fib
+×-comultiply .map-fiber p-base (inr p-fib) = p-fib
 
 --------------------------------------------------------------------------------
 -- Extension

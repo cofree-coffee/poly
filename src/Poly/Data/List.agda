@@ -12,7 +12,7 @@ open import Poly.Functor
 open import Poly.Algebra.Monoid
 open import Poly.Monoidal.Compose
 open import Poly.Monoidal.Coproduct hiding (_+_)
-open import Poly.Monoidal.Product hiding (×-monoid)
+open import Poly.Monoidal.Product
 open import Poly.Monoidal.These
 open import Poly.Data.Maybe
 
@@ -113,7 +113,7 @@ sum (suc n) k = k zero + sum n (k ∘ suc)
 Σ-map f g (x , y) = f x , g y
 
 split-sum : ∀ (n : Nat) → (k : Fin n → Nat) → (i : Fin (sum n k)) → Σ[ j ∈ Fin n ] (Fin (k j))
-split-sum (suc n) k i with splitAt (k zero) i 
+split-sum (suc n) k i with splitAt (k zero) i
 ... | inl i = zero , i
 ... | inr i = Σ-map suc (λ i → i) (split-sum n (k ∘ suc) i)
 
@@ -141,4 +141,3 @@ l2 = list (2 ∷ [])
 
 -- alignₚ : ∀{ Γ : Poly } → Γ ⇒ listₚ → Γ ⇒ listₚ → Γ ⇒ (listₚ ◁ ({!!} ∨ {!!}))
 -- alignₚ = {!!}
-
