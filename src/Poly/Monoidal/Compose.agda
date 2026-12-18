@@ -2,10 +2,11 @@ module Poly.Monoidal.Compose where
 
 --------------------------------------------------------------------------------
 
-open import Poly.Prelude
 open import Data.Sum.Base using (_⊎_; inl; inr)
-open import Poly.Prelude.Fin
 open import Poly
+open import Poly.Category.Bifunctor
+open import Poly.Prelude
+open import Poly.Prelude.Fin
 open import Poly.Functor
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
@@ -24,10 +25,19 @@ _◁_ : Poly → Poly → Poly
 (P ◁ Q) .Base = Σ[ p-base ∈ P .Base ] (P .Fiber p-base → Q .Base)
 (P ◁ Q) .Fiber  (pbase , f) =  Σ[ pfib ∈ P .Fiber pbase ] Q .Fiber (f pfib)
 
-infixr 45 _◁⇒_
-_◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
-(p⇒q ◁⇒ r⇒z) .map-base (p-base , p-fib→r-base) = (map-base p⇒q p-base) , λ q-fib → map-base r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib))
-(p⇒q ◁⇒ r⇒z) .map-fiber (p-base , p-fib→r-base) (q-fib , z-fib) = map-fiber p⇒q p-base q-fib , map-fiber r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib)) z-fib
+bifunctor-◁ : Bifunctor (_◁_)
+bifunctor-◁ .bimap p⇒q r⇒z .map-base (p-base , p-fib→r-base) = (map-base p⇒q p-base) , λ q-fib → map-base r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib))
+bifunctor-◁ .bimap p⇒q r⇒z .map-fiber (p-base , p-fib→r-base) (q-fib , z-fib) = map-fiber p⇒q p-base q-fib , map-fiber r⇒z (p-fib→r-base (map-fiber p⇒q p-base q-fib)) z-fib
+bifunctor-◁ .identity = ⇒-path refl refl
+bifunctor-◁ .composition = ⇒-path refl refl
+
+open Bifunctor bifunctor-◁ public
+  hiding (identity; composition)
+  renaming (bimap to infixr 45 _◁⇒_; first to ◁-first; second to ◁-second)
+
+open Bifunctor bifunctor-◁ public
+  using ()
+  renaming (bimap to ◁-bimap)
 
 ◁-split-l : {P : Poly} → P ⇒ P ◁ P
 ◁-split-l .map-base pbase = pbase , λ f → pbase

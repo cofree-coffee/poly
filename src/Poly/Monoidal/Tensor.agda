@@ -2,12 +2,13 @@ module Poly.Monoidal.Tensor where
 
 --------------------------------------------------------------------------------
 
-open import Poly.Prelude
 open import Poly
-open import Poly.Functor
-open import Poly.Map.Iso
 open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
+open import Poly.Category.Bifunctor
+open import Poly.Functor
+open import Poly.Map.Iso
+open import Poly.Prelude
 
 --------------------------------------------------------------------------------
 
@@ -33,21 +34,35 @@ uncompute-tensor
 map-base uncompute-tensor = id
 map-fiber uncompute-tensor = (λ _ → id)
 
--- | Functorial Action of _⊗_
-infixr 45 _⊗⇒_
-_⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
-(p⇒q ⊗⇒ r⇒z) .map-base (p-base , r-base) = (map-base p⇒q p-base) , (map-base r⇒z r-base)
-(p⇒q ⊗⇒ r⇒z) .map-fiber (p-base , r-base) (q-fib , z-fib) = (map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)
+bifunctor-⊗ : Bifunctor (_⊗_)
+bifunctor-⊗ .bimap p⇒q r⇒z .map-base (p-base , r-base) = p⇒q .map-base p-base , r⇒z .map-base r-base
+bifunctor-⊗ .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (q-fib , z-fib) = (p⇒q .map-fiber p-base q-fib) , (r⇒z .map-fiber r-base z-fib)
+bifunctor-⊗ .identity = ⇒-path refl refl
+bifunctor-⊗ .composition = ⇒-path refl refl
+
+open Bifunctor bifunctor-⊗ public
+  hiding (identity; composition)
+  renaming (bimap to infixr 45 _⊗⇒_; first to ⊗-first; second to ⊗-second)
+
+open Bifunctor bifunctor-⊗ public
+  using ()
+  renaming (bimap to ⊗-bimap)
+
+-- -- | Functorial Action of _⊗_
+-- infixr 45 _⊗⇒_
+-- _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
+-- (p⇒q ⊗⇒ r⇒z) .map-base (p-base , r-base) = (map-base p⇒q p-base) , (map-base r⇒z r-base)
+-- (p⇒q ⊗⇒ r⇒z) .map-fiber (p-base , r-base) (q-fib , z-fib) = (map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)
 
 ⊗-swap : ∀{P Q : Poly} → P ⊗ Q ⇒ Q ⊗ P
 ⊗-swap .map-base (p-base , q-base) = q-base , p-base
 ⊗-swap .map-fiber base (q-fib , p-fib) = p-fib , q-fib
 
-⊗-first : ∀{P Q R : Poly} → P ⇒ R → P ⊗ Q ⇒ R ⊗ Q
-⊗-first f = f ⊗⇒ idₚ
+-- ⊗-first : ∀{P Q R : Poly} → P ⇒ R → P ⊗ Q ⇒ R ⊗ Q
+-- ⊗-first f = f ⊗⇒ idₚ
 
-⊗-second : ∀{P Q R : Poly} → Q ⇒ R → P ⊗ Q ⇒ P ⊗ R
-⊗-second g = idₚ ⊗⇒ g
+-- ⊗-second : ∀{P Q R : Poly} → Q ⇒ R → P ⊗ Q ⇒ P ⊗ R
+-- ⊗-second g = idₚ ⊗⇒ g
 
 ⊗-split-l : ∀{P : Poly} → P ⇒ P ⊗ P
 ⊗-split-l .map-base p-base =  p-base , p-base
