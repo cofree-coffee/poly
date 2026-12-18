@@ -4,12 +4,12 @@ module Poly.Monoidal.These where
 
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
-open import Poly.Category.Bifunctor
 open import Poly.Monoidal.Coproduct
 open import Poly.Monoidal.Product
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
+-- _∨_
 
 -- | P ∨ Q
 --
@@ -18,42 +18,24 @@ infixr 22 _∨_
 _∨_ :  Poly → Poly → Poly
 P ∨ Q = P + (P ×ₚ Q) + Q
 
-bifunctor-∨ : Bifunctor (_∨_)
-bifunctor-∨ .bimap p⇒q r⇒z .map-base (inl p-base) = inl (p⇒q .map-base p-base)
-bifunctor-∨ .bimap p⇒q r⇒z .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
-bifunctor-∨ .bimap p⇒q r⇒z .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
-bifunctor-∨ .bimap p⇒q r⇒z .map-fiber (inl p-base) fib = p⇒q .map-fiber p-base fib
-bifunctor-∨ .bimap p⇒q r⇒z .map-fiber (inr (inr r-base)) fib = r⇒z .map-fiber r-base fib
-bifunctor-∨ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-fib , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-fib q-fib)
-bifunctor-∨ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-fib , r-base))) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
-bifunctor-∨ .identity =
-  ⇒-path
-    (funext
-      (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → refl)
-              (λ r-base → refl))))
-    (funextP
-      (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → funextP λ { (inl p-fib) → refl ; (inr q-fib) → refl })
-              (λ r-base → refl))))
-bifunctor-∨ .composition =
-  ⇒-path
-    (funext
-      (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → refl)
-              (λ r-base → refl))))
-    (funextP
-      (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → funextP λ { (inl p-fib) → refl ; (inr q-fib) → refl })
-              (λ r-base → refl))))
+infixr 45 _∨⇒_
+_∨⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ∨ R ⇒ Q ∨ Z
+(p⇒q ∨⇒ r⇒z) .map-base (inl p-base) = inl (p⇒q .map-base p-base)
+(p⇒q ∨⇒ r⇒z) .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
+(p⇒q ∨⇒ r⇒z) .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
+(p⇒q ∨⇒ r⇒z) .map-fiber (inl p-base) fib = p⇒q .map-fiber p-base fib
+(p⇒q ∨⇒ r⇒z) .map-fiber (inr (inr r-base)) fib = r⇒z .map-fiber r-base fib
+(p⇒q ∨⇒ r⇒z) .map-fiber (inr (inl (p-fib , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-fib q-fib)
+(p⇒q ∨⇒ r⇒z) .map-fiber (inr (inl (p-fib , r-base))) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
 
-open Bifunctor bifunctor-∨ public
-  hiding (identity; composition)
-  renaming (bimap to infixr 45 _∨⇒_; first to ∨-first; second to ∨-second)
+∨-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ∨ R ⇒ Q ∨ Z
+∨-bimap = _∨⇒_
 
-open Bifunctor bifunctor-∨ public
-  using ()
-  renaming (bimap to ∨-bimap)
+∨-first : ∀{P Q R : Poly} → P ⇒ Q → P ∨ R ⇒ Q ∨ R
+∨-first f = f ∨⇒ idₚ
+
+∨-second : ∀{P Q R : Poly} → P ⇒ Q → R ∨ P ⇒ R ∨ Q
+∨-second f = idₚ ∨⇒ f
 
 -- | _∨_ This Inclusion
 This : ∀{P Q : Poly} → P ⇒ (P ∨ Q)
@@ -81,6 +63,7 @@ theseₚ : ∀{P Q R : Poly} → P ⇒ R → Q ⇒ R → (P ×ₚ Q) ⇒ R → (
 --theseₚ p⇒r q⇒r pq⇒r = {!!}
 
 --------------------------------------------------------------------------------
+-- _Ⓥ_
 
 -- | P Ⓥ Q
 --
@@ -91,42 +74,24 @@ _Ⓥ_ : Poly → Poly → Poly
 (P Ⓥ Q) .Fiber = λ where
   (p-base , q-base) →  Fiber P p-base ⊎ (Fiber P p-base × Fiber Q q-base) ⊎ Fiber Q q-base
 
-bifunctor-Ⓥ : Bifunctor (_Ⓥ_)
-bifunctor-Ⓥ .bimap p⇒q r⇒z .map-base (p-base , r-base) = map-base p⇒q p-base , map-base r⇒z r-base
-bifunctor-Ⓥ .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (inl q-fib) = inl (map-fiber p⇒q p-base q-fib)
-bifunctor-Ⓥ .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (inr (inl (q-fib , z-fib))) = inr (inl ((map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)))
-bifunctor-Ⓥ .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (inr (inr z-fib)) = inr (inr (map-fiber r⇒z r-base z-fib))
-bifunctor-Ⓥ .identity =
-  ⇒-path
-    refl
-    (funextP
-      (λ (p-fib , r-fib) →
-            funext
-              λ { (inl p-fib) → refl
-                ; (inr (inl (p-fib , q-fib))) → refl
-                ; (inr (inr q-fib)) → refl }
-         ))
-bifunctor-Ⓥ .composition =
-  ⇒-path
-    refl
-    (funextP
-      λ (p-fib , r-fib) →
-        funext
-          λ { (inl r-fib) → refl
-            ; (inr (inl (p-fib , q-fib))) → refl
-            ; (inr (inr q-fib)) → refl
-            }
-    )
+infixr 45 _Ⓥ⇒_
+_Ⓥ⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P Ⓥ R ⇒ Q Ⓥ Z
+(p⇒q Ⓥ⇒ r⇒z) .map-base (p-base , r-base) = map-base p⇒q p-base , map-base r⇒z r-base
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inl q-fib) = inl (map-fiber p⇒q p-base q-fib)
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inr (inl (q-fib , z-fib))) = inr (inl ((map-fiber p⇒q p-base q-fib) , (map-fiber r⇒z r-base z-fib)))
+(p⇒q Ⓥ⇒ r⇒z) .map-fiber (p-base , r-base) (inr (inr z-fib)) = inr (inr (map-fiber r⇒z r-base z-fib))
 
-open Bifunctor bifunctor-Ⓥ public
-  hiding (identity; composition)
-  renaming (bimap to infixr 45 _Ⓥ⇒_; first to Ⓥ-first; second to Ⓥ-second)
+Ⓥ-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P Ⓥ R ⇒ Q Ⓥ Z
+Ⓥ-bimap = _Ⓥ⇒_
 
-open Bifunctor bifunctor-Ⓥ public
-  using ()
-  renaming (bimap to Ⓥ-bimap)
+Ⓥ-first : ∀{P Q R : Poly} → P ⇒ Q → P Ⓥ R ⇒ Q Ⓥ R
+Ⓥ-first f = f Ⓥ⇒ idₚ
+
+Ⓥ-second : ∀{P Q R : Poly} → P ⇒ Q → R Ⓥ P ⇒ R Ⓥ Q
+Ⓥ-second f = idₚ Ⓥ⇒ f
 
 --------------------------------------------------------------------------------
+-- _⊘_
 
 -- | P ⊘ Q
 --
@@ -135,32 +100,27 @@ infixr 22 _⊘_
 _⊘_ : Poly → Poly → Poly
 P ⊘ Q = P + (P ×ₚ Q) + Q
 
-bifunctor-⊘ : Bifunctor (_⊘_)
-bifunctor-⊘ .bimap p⇒q r⇒z .map-base (inl p-base) = inl (p⇒q .map-base p-base)
-bifunctor-⊘ .bimap p⇒q r⇒z .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
-bifunctor-⊘ .bimap p⇒q r⇒z .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
-bifunctor-⊘ .bimap p⇒q r⇒z .map-fiber (inl p-base) fib = p⇒q .map-fiber p-base fib
-bifunctor-⊘ .bimap p⇒q r⇒z .map-fiber (inr (inr r-base)) z-fib = r⇒z .map-fiber r-base z-fib
-bifunctor-⊘ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-base , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
-bifunctor-⊘ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-base , r-base))) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
-bifunctor-⊘ .identity =
-  ⇒-path
-    (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → refl) λ q-base → refl)))
-    (funextP (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → funext (⊎-elim (λ x → refl) λ y → refl)) λ q-base → refl)))
-bifunctor-⊘ .composition =
-  ⇒-path
-    (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → refl) λ q-base → refl)))
-    (funextP (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → funext (⊎-elim (λ x → refl) λ y → refl)) λ q-base → refl)))
+infixr 45 _⊘⇒_
+_⊘⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊘ R ⇒ Q ⊘ Z
+(p⇒q ⊘⇒ r⇒z) .map-base (inl p-base) = inl (p⇒q .map-base p-base)
+(p⇒q ⊘⇒ r⇒z) .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
+(p⇒q ⊘⇒ r⇒z) .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
+(p⇒q ⊘⇒ r⇒z) .map-fiber (inl p-base) fib = p⇒q .map-fiber p-base fib
+(p⇒q ⊘⇒ r⇒z) .map-fiber (inr (inr r-base)) z-fib = r⇒z .map-fiber r-base z-fib
+(p⇒q ⊘⇒ r⇒z) .map-fiber (inr (inl (p-base , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
+(p⇒q ⊘⇒ r⇒z) .map-fiber (inr (inl (p-base , r-base))) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
 
-open Bifunctor bifunctor-⊘ public
-  hiding (identity; composition)
-  renaming (bimap to infixr 45 _⊘⇒_; first to ⊘-first; second to ⊘-second)
+⊘-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊘ R ⇒ Q ⊘ Z
+⊘-bimap = _⊘⇒_
 
-open Bifunctor bifunctor-⊘ public
-  using ()
-  renaming (bimap to ⊘-bimap)
+⊘-first : ∀{P Q R : Poly} → P ⇒ Q → P ⊘ R ⇒ Q ⊘ R
+⊘-first f = f ⊘⇒ idₚ
+
+⊘-second : ∀{P Q R : Poly} → P ⇒ Q → R ⊘ P ⇒ R ⊘ Q
+⊘-second f = idₚ ⊘⇒ f
 
 --------------------------------------------------------------------------------
+-- _⊛_
 
 -- | P ⊛ Q
 --
@@ -169,28 +129,22 @@ infixr 22 _⊛_
 _⊛_ : Poly → Poly → Poly
 P ⊛ Q = P + (P Ⓥ Q) + Q
 
-bifunctor-⊛ : Bifunctor (_⊛_)
-bifunctor-⊛ .bimap p⇒q r⇒z .map-base (inl p-base) = inl (p⇒q .map-base p-base)
-bifunctor-⊛ .bimap p⇒q r⇒z .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
-bifunctor-⊛ .bimap p⇒q r⇒z .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
-bifunctor-⊛ .bimap p⇒q r⇒z .map-fiber (inl p-base) p-fib = p⇒q .map-fiber p-base p-fib
-bifunctor-⊛ .bimap p⇒q r⇒z .map-fiber (inr (inr r-base)) z-fib = r⇒z .map-fiber r-base z-fib
-bifunctor-⊛ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-base , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
-bifunctor-⊛ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-base , r-base))) (inr (inl (q-fib , z-fib))) = inr (inl (p⇒q .map-fiber p-base q-fib , r⇒z .map-fiber r-base z-fib))
-bifunctor-⊛ .bimap p⇒q r⇒z .map-fiber (inr (inl (p-base , r-base))) (inr (inr z-fib)) = inr (inr (r⇒z .map-fiber r-base z-fib))
-bifunctor-⊛ .identity =
-  ⇒-path
-    (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ base → refl) λ q-base → refl)))
-    (funextP (⊎-elim (λ x → funextP λ a → refl) (⊎-elim (λ (p-base , q-base)  → funext λ { (inl x) → refl ; (inr (inl x)) → refl ; (inr (inr x)) → refl }) λ y → refl)))
-bifunctor-⊛ .composition =
-  ⇒-path
-    (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ base → refl) λ q-base → refl)))
-    (funextP (⊎-elim (λ x → funextP λ a → refl) (⊎-elim (λ (p-base , q-base)  → funext λ { (inl x) → refl ; (inr (inl x)) → refl ; (inr (inr x)) → refl }) λ y → refl)))
+infixr 45 _⊛⇒_
+_⊛⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊛ R ⇒ Q ⊛ Z
+(p⇒q ⊛⇒ r⇒z) .map-base (inl p-base) = inl (p⇒q .map-base p-base)
+(p⇒q ⊛⇒ r⇒z) .map-base (inr (inl (p-base , r-base))) = inr (inl ((p⇒q .map-base p-base) , (r⇒z .map-base r-base)))
+(p⇒q ⊛⇒ r⇒z) .map-base (inr (inr r-base)) = inr (inr (r⇒z .map-base r-base))
+(p⇒q ⊛⇒ r⇒z) .map-fiber (inl p-base) p-fib = p⇒q .map-fiber p-base p-fib
+(p⇒q ⊛⇒ r⇒z) .map-fiber (inr (inr r-base)) z-fib = r⇒z .map-fiber r-base z-fib
+(p⇒q ⊛⇒ r⇒z) .map-fiber (inr (inl (p-base , r-base))) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
+(p⇒q ⊛⇒ r⇒z) .map-fiber (inr (inl (p-base , r-base))) (inr (inl (q-fib , z-fib))) = inr (inl (p⇒q .map-fiber p-base q-fib , r⇒z .map-fiber r-base z-fib))
+(p⇒q ⊛⇒ r⇒z) .map-fiber (inr (inl (p-base , r-base))) (inr (inr z-fib)) = inr (inr (r⇒z .map-fiber r-base z-fib))
 
-open Bifunctor bifunctor-⊛ public
-  hiding (identity; composition)
-  renaming (bimap to infixr 45 _⊛⇒_; first to ⊛-first; second to ⊛-second)
+⊛-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊛ R ⇒ Q ⊛ Z
+⊛-bimap = _⊛⇒_
 
-open Bifunctor bifunctor-⊘ public
-  using ()
-  renaming (bimap to ⊛-bimap)
+⊛-first : ∀{P Q R : Poly} → P ⇒ Q → P ⊛ R ⇒ Q ⊛ R
+⊛-first f = f ⊛⇒ idₚ
+
+⊛-second : ∀{P Q R : Poly} → P ⇒ Q → R ⊛ P ⇒ R ⊛ Q
+⊛-second f = idₚ ⊛⇒ f

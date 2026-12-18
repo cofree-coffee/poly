@@ -4,10 +4,9 @@ module Poly.Monoidal.Product where
 
 open import Data.Sum.Base using (_⊎_; inl; inr; [_,_])
 open import Poly
-open import Poly.Category.Bifunctor
-open import Poly.Prelude
-open import Poly.Functor
 open import Poly.Algebra.Comonoid
+open import Poly.Functor
+open import Poly.Prelude
 
 --------------------------------------------------------------------------------
 
@@ -21,28 +20,26 @@ _×ₚ_ : Poly → Poly → Poly
 (P ×ₚ Q) .Base  =  P .Base × Q .Base
 (P ×ₚ Q) .Fiber (p-base , q-base) = P .Fiber p-base ⊎ Q .Fiber q-base
 
-bifunctor-× : Bifunctor (_×ₚ_)
-bifunctor-× .bimap p⇒q r⇒z .map-base (p-base , r-base) = p⇒q .map-base p-base , r⇒z .map-base r-base
-bifunctor-× .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
-bifunctor-× .bimap p⇒q r⇒z .map-fiber (p-base , r-base) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
-bifunctor-× .identity = ⇒-path refl (funext (λ base → funext λ { (inl fib) → refl ; (inr fib) → refl }))
-bifunctor-× .composition = ⇒-path refl (funext (λ base → funext λ { (inl fib) → refl ; (inr fib) → refl }))
+--------------------------------------------------------------------------------
+-- Functorial action
 
-open Bifunctor bifunctor-× public
-  hiding (identity; composition)
-  renaming (bimap to infixr 45 _×⇒_; first to ×-first; second to ×-second)
+infixr 45 _×⇒_
+_×⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ Z
+(p⇒q ×⇒ r⇒z) .map-base (p-base , r-base) = p⇒q .map-base p-base , r⇒z .map-base r-base
+(p⇒q ×⇒ r⇒z) .map-fiber (p-base , r-base) (inl q-fib) = inl (p⇒q .map-fiber p-base q-fib)
+(p⇒q ×⇒ r⇒z) .map-fiber (p-base , r-base) (inr z-fib) = inr (r⇒z .map-fiber r-base z-fib)
 
-open Bifunctor bifunctor-× public
-  using ()
-  renaming (bimap to ×-bimap)
+×-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ Z
+×-bimap = _×⇒_
 
-×-monoid : ∀{P : Poly} → ProposedComonoid (_×ₚ_) 𝟙
-ProposedComonoid.P (×-monoid {P}) = P
-map-base (ProposedComonoid.e ×-monoid) p-base = tt
-map-fiber (ProposedComonoid.e ×-monoid) base ()
-map-base (ProposedComonoid._⋆_ ×-monoid) p-base = p-base , p-base
-map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inl p-fib) = p-fib
-map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inr p-fib) = p-fib
+×-first : ∀{P Q R : Poly} → P ⇒ Q → P ×ₚ R ⇒ Q ×ₚ R
+×-first f = f ×⇒ idₚ
+
+×-second : ∀{P Q R : Poly} → P ⇒ Q → R ×ₚ P ⇒ R ×ₚ Q
+×-second f = idₚ ×⇒ f
+
+--------------------------------------------------------------------------------
+-- Projections and pairing
 
 -- | _×ₚ_ fst eliminator
 ×ₚ-fst : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ P
@@ -54,21 +51,38 @@ map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inr p-fib) = p-fib
 ×ₚ-snd .map-base (p-base , q-base) = q-base
 ×ₚ-snd .map-fiber (p-base , q-base) q-fib = inr q-fib
 
-×ₚ-swap : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ (Q ×ₚ P)
-×ₚ-swap .map-base (p-base , q-base) = q-base , p-base
-×ₚ-swap .map-fiber (p-base , q-base) (inl q-fib) = inr q-fib
-×ₚ-swap .map-fiber (p-base , q-base) (inr p-fib) = inl p-fib
+infixr 45 _&&&_
+_&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
+(f &&& g) .map-base r-base =  map-base f r-base , map-base g r-base
+(f &&& g) .map-fiber r-base (inl p-fib) = map-fiber f r-base p-fib
+(f &&& g) .map-fiber r-base (inr q-fib) = map-fiber g r-base q-fib
 
 ×ₚ-dupe : ∀{P : Poly} → P ⇒ P ×ₚ P
 ×ₚ-dupe .map-base p-base =  p-base , p-base
 ×ₚ-dupe .map-fiber p-base (inl p-fib) = p-fib
 ×ₚ-dupe .map-fiber p-base (inr p-fib) = p-fib
 
-infixr 45 _&&&_
-_&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
-(f &&& g) .map-base r-base =  map-base f r-base , map-base g r-base
-(f &&& g) .map-fiber r-base (inl p-fib) = map-fiber f r-base p-fib
-(f &&& g) .map-fiber r-base (inr q-fib) = map-fiber g r-base q-fib
+--------------------------------------------------------------------------------
+-- Symmetry
+
+×ₚ-swap : ∀{P Q : Poly} → (P ×ₚ Q) ⇒ (Q ×ₚ P)
+×ₚ-swap .map-base (p-base , q-base) = q-base , p-base
+×ₚ-swap .map-fiber (p-base , q-base) (inl q-fib) = inr q-fib
+×ₚ-swap .map-fiber (p-base , q-base) (inr p-fib) = inl p-fib
+
+--------------------------------------------------------------------------------
+-- Comonoids
+
+×-monoid : ∀{P : Poly} → ProposedComonoid (_×ₚ_) 𝟙
+ProposedComonoid.P (×-monoid {P}) = P
+map-base (ProposedComonoid.e ×-monoid) p-base = tt
+map-fiber (ProposedComonoid.e ×-monoid) base ()
+map-base (ProposedComonoid._⋆_ ×-monoid) p-base = p-base , p-base
+map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inl p-fib) = p-fib
+map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inr p-fib) = p-fib
+
+--------------------------------------------------------------------------------
+-- Extension
 
 -- | The functor of a product of polynomials is the product of their functors.
 ×ₚ-⟦⟧ : ∀{P Q : Poly} {X : Type} → ⟦ P ×ₚ Q ⟧ X ≃ (⟦ P ⟧ X × ⟦ Q ⟧ X)
@@ -79,7 +93,3 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
       (λ { ((p-base , p-fib) , q-base , q-fib) → (p-base , q-base) , (λ { (inl x) → p-fib x ; (inr x) → q-fib x }) })
       (λ x → refl)
       λ { ((p-base , q-base) , fib) → Σ-pathp refl (funext (λ { (inl x) → refl ; (inr x) → refl })) })
-
--- | The functor of a product of polynomials is the product of their functors, as a path.
-×ₚ-⟦⟧-path : ∀{P Q : Poly} → ⟦ P ×ₚ Q ⟧ ≡ λ X → (⟦ P ⟧ X × ⟦ Q ⟧ X)
-×ₚ-⟦⟧-path {P = P} {Q = Q} = funext (λ X → ua (×ₚ-⟦⟧ {P = P} {Q = Q}))

@@ -43,11 +43,15 @@ import Poly.Algebra.Comonoid
 
 open import Poly.Monoidal
 import Poly.Monoidal.Coproduct
+import Poly.Monoidal.Coproduct.Properties
 import Poly.Monoidal.Product
+import Poly.Monoidal.Product.Properties
 import Poly.Monoidal.Tensor
 import Poly.Monoidal.Tensor.Properties
 import Poly.Monoidal.Compose
+import Poly.Monoidal.Compose.Properties
 import Poly.Monoidal.These
+import Poly.Monoidal.These.Properties
 import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
 import Poly.Monoidal.Interchange
