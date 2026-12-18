@@ -35,28 +35,28 @@ _◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
 ◁-bimap : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
 ◁-bimap = _◁⇒_
 
-◁-first : ∀{P Q R : Poly} → P ⇒ Q → P ◁ R ⇒ Q ◁ R
+◁-first : ∀{P Q R : Poly} → P ⇒ R → P ◁ Q ⇒ R ◁ Q
 ◁-first f = f ◁⇒ idₚ
 
-◁-second : ∀{P Q R : Poly} → P ⇒ Q → R ◁ P ⇒ R ◁ Q
+◁-second : ∀{P Q R : Poly} → Q ⇒ R → P ◁ Q ⇒ P ◁ R
 ◁-second f = idₚ ◁⇒ f
 
 --------------------------------------------------------------------------------
 -- Unitors and associator
 
-◁-unit-l : {P : Poly} → P ≅ₚ (𝕐 ◁ P)
-◁-unit-l .fwd .map-base p-base = tt , λ _ → p-base
-◁-unit-l .fwd .map-fiber p-base = snd
-◁-unit-l .bwd .map-base (tt , f) = f tt
-◁-unit-l .bwd .map-fiber p-base p-fib = tt , p-fib
+◁-unit-l : {P : Poly} → (𝕐 ◁ P) ≅ₚ P
+◁-unit-l .fwd .map-base (tt , f) = f tt
+◁-unit-l .fwd .map-fiber p-base p-fib = tt , p-fib
+◁-unit-l .bwd .map-base p-base = tt , λ _ → p-base
+◁-unit-l .bwd .map-fiber p-base = snd
 ◁-unit-l .fwd-bwd = ⇒-path refl refl
 ◁-unit-l .bwd-fwd = ⇒-path refl refl
 
-◁-unit-r : {P : Poly} → P ≅ₚ (P ◁ 𝕐)
-◁-unit-r .fwd .map-base p-base = p-base , λ _ → tt
-◁-unit-r .fwd .map-fiber p-base = fst
-◁-unit-r .bwd .map-base = fst
-◁-unit-r .bwd .map-fiber p-base p-fib = p-fib , tt
+◁-unit-r : {P : Poly} → (P ◁ 𝕐) ≅ₚ P
+◁-unit-r .fwd .map-base = fst
+◁-unit-r .fwd .map-fiber p-base p-fib = p-fib , tt
+◁-unit-r .bwd .map-base p-base = p-base , λ _ → tt
+◁-unit-r .bwd .map-fiber p-base = fst
 ◁-unit-r .fwd-bwd = ⇒-path refl refl
 ◁-unit-r .bwd-fwd = ⇒-path refl refl
 
@@ -142,8 +142,8 @@ record Comonoid-◁ (P : Poly) : Type where
     counit : P ⇒ 𝕐
     comultiply : P ⇒ P ◁ P
 
-    left-counit : comultiply ⨟ₚ counit ◁⇒ idₚ ≡ ◁-unit-l .fwd
-    right-counit : comultiply ⨟ₚ idₚ ◁⇒ counit ≡ ◁-unit-r .fwd
+    left-counit : comultiply ⨟ₚ counit ◁⇒ idₚ ≡ ◁-unit-l .bwd
+    right-counit : comultiply ⨟ₚ idₚ ◁⇒ counit ≡ ◁-unit-r .bwd
     coassociativity : comultiply ⨟ₚ idₚ ◁⇒ comultiply ≡ comultiply ⨟ₚ comultiply ◁⇒ idₚ ⨟ₚ ◁-assoc .bwd
 
 --------------------------------------------------------------------------------
