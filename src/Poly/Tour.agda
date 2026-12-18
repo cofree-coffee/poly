@@ -18,6 +18,13 @@ import Poly.Map.Properties
 import Poly.Map.Iso
 
 --------------------------------------------------------------------------------
+-- Poly.Category
+
+import Poly.Category
+import Poly.Category.Bifunctor
+import Poly.Category.Monoidal
+
+--------------------------------------------------------------------------------
 -- Poly.Functor
 
 import Poly.Functor
