@@ -26,10 +26,6 @@ syntax Sum I (λ i → P) = Σₚ[ i ∈ I ] P
       (λ x → refl)
       λ x → refl)
 
--- | The functor of an indexed sum of polynomials is the indexed sum of their functors, as a path.
-⟦⟧-Sum-path : {I : Type} → {P : I → Poly} → ⟦ Σₚ[ i ∈ I ] (P i) ⟧ ≡ λ X → (Σ[ i ∈ I ] ⟦ P i ⟧ X)
-⟦⟧-Sum-path {P = P} = funext λ X → ua (⟦⟧-Sum {P = P})
-
 --------------------------------------------------------------------------------
 
 -- | p ×ₚ q can be recovered as Product Bool (if _ then q else p)
@@ -49,7 +45,3 @@ syntax Product I (λ i → P) = Πₚ[ i ∈ I ] P
       (λ f → (λ i → f i .fst) , λ { (i , p-fib) → f i .snd p-fib })
       (λ x i → x)
       λ x → refl)
-
--- | The functor of an indexed product of polynomials is the indexed product of their functors, as a path.
-⟦⟧-Product-path : {I : Type} {P : I → Poly} → ⟦ Πₚ[ i ∈ I ] P i ⟧ ≡ λ X → ((i : I) → ⟦ P i ⟧ X)
-⟦⟧-Product-path {P = P} = funext (λ X → ua (⟦⟧-Product {P = P}))

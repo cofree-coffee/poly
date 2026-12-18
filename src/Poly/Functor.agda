@@ -45,24 +45,12 @@ polymap f .map-fiber p-base q-fib = snd (f (p-base , id)) q-fib
 ⟦⟧-𝕐 .fst (tt , f) = f tt
 ⟦⟧-𝕐 .snd = is-iso→is-equiv (iso (λ x → tt , (λ _ → x)) (λ _ → refl) λ { (tt , f) → refl })
 
--- | The functor of the identity polynomial is equal to the identity functor, as a path.
-⟦⟧-𝕐-path : ⟦ 𝕐 ⟧ ≡ id
-⟦⟧-𝕐-path = funext λ X → ua ⟦⟧-𝕐
-
 -- | The functor of a representable polynomial is the representable functor.
 ⟦⟧-𝕐^ : ∀{T X : Type} → ⟦ 𝕐^ T ⟧ X ≃ (T → X)
 ⟦⟧-𝕐^ .fst (tt , fib) t = fib t
 ⟦⟧-𝕐^ .snd = is-iso→is-equiv (iso (λ f → tt , f) (λ x → refl) λ x → refl)
 
--- | The functor of a representable polynomial is the representable functor, as a path.
-⟦⟧-𝕐^-path : ∀{T : Type} → ⟦ 𝕐^ T ⟧ ≡ (λ X → T → X)
-⟦⟧-𝕐^-path = funext (λ X → ua ⟦⟧-𝕐^)
-
 -- | The functor of a constant polynomial is the constant functor.
 ⟦⟧-constant : ∀{S X : Type} → ⟦ constant S ⟧ X ≃ S
 ⟦⟧-constant .fst (base , fib) = base
 ⟦⟧-constant .snd = is-iso→is-equiv (iso (λ s → s , λ ()) (λ x → refl) λ x → Σ-pathp refl (funext (λ ())))
-
--- | The functor of a constant polynomial is the constant functor, as a path.
-⟦⟧-constant-path : ∀{S : Type} → ⟦ constant S ⟧ ≡ λ _ → S
-⟦⟧-constant-path = funext (λ X → ua ⟦⟧-constant)

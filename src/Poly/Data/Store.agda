@@ -2,11 +2,10 @@ module Poly.Data.Store where
 
 --------------------------------------------------------------------------------
 
-open import Poly.Prelude
-open import Poly.Monoidal.Compose
 open import Poly
 open import Poly.Functor
-
+open import Poly.Monoidal.Compose
+open import Poly.Prelude
 
 --------------------------------------------------------------------------------
 
@@ -36,11 +35,13 @@ seeks f (here , view) = (f here , view)
 experiment : ∀{S A : Type} → ∀{F : Type → Type} → (∀{X Y : Type} → (X → Y) → F X → F Y) → (S → F S) → Store S A → F A
 experiment map f st = map (λ s → peek s st) (f (pos st))
 
-store-comonoid : ∀{S : Type} → Comonoid-◁ (S y^ S)
-store-comonoid .Comonoid-◁.counit .map-base base = tt
-store-comonoid .Comonoid-◁.counit .map-fiber base tt = base
-store-comonoid .Comonoid-◁.comultiply .map-base base = base , λ s → s
-store-comonoid .Comonoid-◁.comultiply .map-fiber base (s , s') = s'
-store-comonoid .Comonoid-◁.left-counit = ⇒-path refl refl
-store-comonoid .Comonoid-◁.right-counit = ⇒-path refl refl
-store-comonoid .Comonoid-◁.coassociativity = ⇒-path refl refl
+--------------------------------------------------------------------------------
+-- Comonoid structure
+
+store-counit : ∀{S : Type} → store S ⇒ 𝕐
+store-counit .map-base base = tt
+store-counit .map-fiber base tt = base
+
+store-comultiply : ∀{S : Type} → store S ⇒ store S ◁ store S
+store-comultiply .map-base base = base , λ s → s
+store-comultiply .map-fiber base (s , s') = s'

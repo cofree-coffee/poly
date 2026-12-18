@@ -41,14 +41,6 @@ exp F G A = ∀ {B C} → (A → B → C) → F B → G C
     (fib (p-base , (q-fib , inr tt)))
     (p-fib→b (bases p-base .snd q-fib .fst))
 
--- | The functor of the tensor hom is a retract of the closure of Day
--- convolution. The other round trip needs naturality in B and C, which 'exp'
--- does not state.
-⟦⟧-[~>]-to-from
-  : ∀{P Q : Poly} {X : Type} (x : ⟦ [ P ~> Q ] ⟧ X)
-  → ⟦⟧-[~>]-to {P = P} {Q = Q} (⟦⟧-[~>]-from {P = P} {Q = Q} x) ≡ x
-⟦⟧-[~>]-to-from (bases , fib) = Σ-pathp refl (funext (λ { (p-base , q-fib , inr tt) → refl }))
-
 -- | Adjunction _×ₚ Q ⊣ Q ~>_
 curry-×ₚ : ∀{P Q R : Poly} → P ×ₚ Q ⇒ R → P ⇒ (Q ~> R)
 curry-×ₚ P×Q⇒R .map-base p-base q-base = P×Q⇒R .map-base (p-base , q-base) , λ r-fib →

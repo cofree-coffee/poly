@@ -13,6 +13,7 @@ open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
 open import Poly.Monoidal.Compose
 open import Poly.Data.Store
+open import Poly.Data.Store.Properties
 
 --------------------------------------------------------------------------------
 -- The direct definition

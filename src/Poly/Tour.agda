@@ -16,6 +16,7 @@ import Poly.Prelude.Fin.Properties
 import Poly.Map
 import Poly.Map.Properties
 import Poly.Map.Iso
+import Poly.Map.Iso.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Category
@@ -54,6 +55,7 @@ import Poly.Monoidal.These
 import Poly.Monoidal.These.Properties
 import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
+import Poly.Monoidal.Indexed.Properties
 import Poly.Monoidal.Interchange
 
 --------------------------------------------------------------------------------
@@ -63,6 +65,7 @@ open import Poly.Closed
 import Poly.Closed.Hom
 import Poly.Closed.Hom.Properties
 import Poly.Closed.Exponential
+import Poly.Closed.Exponential.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Data
@@ -74,6 +77,7 @@ import Poly.Data.Vector
 import Poly.Data.Map
 import Poly.Data.Tuple
 import Poly.Data.Store
+import Poly.Data.Store.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Optic
