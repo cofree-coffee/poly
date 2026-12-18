@@ -8,6 +8,7 @@ open import Poly
 
 --------------------------------------------------------------------------------
 
+infix 10 _≅ₚ_
 record _≅ₚ_ (P Q : Poly) : Type where
   field
     fwd : P ⇒ Q
