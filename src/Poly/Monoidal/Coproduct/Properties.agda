@@ -64,10 +64,10 @@ module _ {P : Poly} where
   +-unital-r-fiber (inl p-base) = refl
 
   +-unital-r : P + 𝟘 ≅ₚ P
-  fwd +-unital-r = +-unital-r-fwd
-  bwd +-unital-r = +-unital-r-bwd
-  fwd-bwd (+-unital-r) = ⇒-path (funext +-unital-r-base) (funextP +-unital-r-fiber)
-  bwd-fwd +-unital-r = ⇒-path refl refl
+  +-unital-r .fwd = +-unital-r-fwd
+  +-unital-r .bwd = +-unital-r-bwd
+  +-unital-r .fwd-bwd = ⇒-path (funext +-unital-r-base) (funextP +-unital-r-fiber)
+  +-unital-r .bwd-fwd = ⇒-path refl refl
 
 module _ {P : Poly} where
   private
@@ -88,7 +88,7 @@ module _ {P : Poly} where
   +-unital-l-fiber (inr p-base) = refl
 
   +-unital-l : (𝟘 + P) ≅ₚ P
-  fwd +-unital-l = +-unital-l-fwd
-  bwd +-unital-l = +-unital-l-bwd
-  fwd-bwd +-unital-l  = ⇒-path (funext +-unital-l-base) (funextP +-unital-l-fiber)
-  bwd-fwd +-unital-l = ⇒-path refl refl
+  +-unital-l .fwd = +-unital-l-fwd
+  +-unital-l .bwd = +-unital-l-bwd
+  +-unital-l .fwd-bwd  = ⇒-path (funext +-unital-l-base) (funextP +-unital-l-fiber)
+  +-unital-l .bwd-fwd = ⇒-path refl refl

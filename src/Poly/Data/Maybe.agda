@@ -61,25 +61,25 @@ andᶠ (suc zero) (suc zero) = suc zero
 
 first-monoid : ProposedMonoid (_×ₚ_) 𝟙
 P first-monoid = maybeₚ
-ε first-monoid = nothing
-map-base (_⋆_ first-monoid) (inl tt , inl tt) = inl tt
-map-base (_⋆_ first-monoid) (inl tt , inr tt) = inr tt
-map-base (_⋆_ first-monoid) (inr tt , inl tt) = inr tt
-map-base (_⋆_ first-monoid) (inr tt , inr tt) = inr tt
-map-fiber (_⋆_ first-monoid) (inl tt , inr tt) tt = inr tt
-map-fiber (_⋆_ first-monoid) (inr tt , inl tt) tt = inl tt
-map-fiber (_⋆_ first-monoid) (inr tt , inr tt) tt = inl tt
+first-monoid .ε = nothing
+first-monoid ._⋆_ .map-base (inl tt , inl tt) = inl tt
+first-monoid ._⋆_ .map-base (inl tt , inr tt) = inr tt
+first-monoid ._⋆_ .map-base (inr tt , inl tt) = inr tt
+first-monoid ._⋆_ .map-base (inr tt , inr tt) = inr tt
+first-monoid ._⋆_ .map-fiber (inl tt , inr tt) tt = inr tt
+first-monoid ._⋆_ .map-fiber (inr tt , inl tt) tt = inl tt
+first-monoid ._⋆_ .map-fiber (inr tt , inr tt) tt = inl tt
 
 last-monoid : ProposedMonoid (_×ₚ_) 𝟙
 P last-monoid = maybeₚ
-ε last-monoid = nothing
-map-base (_⋆_ last-monoid) (inl tt , inl tt) = inl tt
-map-base (_⋆_ last-monoid) (inl tt , inr tt) = inr tt
-map-base (_⋆_ last-monoid) (inr tt , inl tt) = inr tt
-map-base (_⋆_ last-monoid) (inr tt , inr tt) = inr tt
-map-fiber (_⋆_ last-monoid) (inl tt , inr tt) tt = inr tt
-map-fiber (_⋆_ last-monoid) (inr tt , inl tt) tt = inl tt
-map-fiber (_⋆_ last-monoid) (inr tt , inr tt) tt = inr tt
+last-monoid .ε = nothing
+last-monoid ._⋆_ .map-base (inl tt , inl tt) = inl tt
+last-monoid ._⋆_ .map-base (inl tt , inr tt) = inr tt
+last-monoid ._⋆_ .map-base (inr tt , inl tt) = inr tt
+last-monoid ._⋆_ .map-base (inr tt , inr tt) = inr tt
+last-monoid ._⋆_ .map-fiber (inl tt , inr tt) tt = inr tt
+last-monoid ._⋆_ .map-fiber (inr tt , inl tt) tt = inl tt
+last-monoid ._⋆_ .map-fiber (inr tt , inr tt) tt = inr tt
 
 -- lemma : (f : maybeₚ .Fiber (inj₂ tt) → maybeₚ .Base) → Σ-syntax (maybeₚ .Fiber (inj₂ tt)) (λ pfib → maybeₚ .Fiber (f pfib))
 -- lemma f = tt , {!!}

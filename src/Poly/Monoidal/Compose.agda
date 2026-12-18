@@ -45,20 +45,20 @@ _◁⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ◁ R ⇒ Q ◁ Z
 -- Unitors and associator
 
 ◁-unit-l : {P : Poly} → P ≅ₚ (𝕐 ◁ P)
-map-base (fwd ◁-unit-l) p-base = tt , λ _ → p-base
-map-fiber (fwd ◁-unit-l) p-base = snd
-map-base (bwd ◁-unit-l) (tt , f) = f tt
-map-fiber (bwd ◁-unit-l) p-base p-fib = tt , p-fib
-fwd-bwd ◁-unit-l = ⇒-path refl refl
-bwd-fwd ◁-unit-l = ⇒-path refl refl
+◁-unit-l .fwd .map-base p-base = tt , λ _ → p-base
+◁-unit-l .fwd .map-fiber p-base = snd
+◁-unit-l .bwd .map-base (tt , f) = f tt
+◁-unit-l .bwd .map-fiber p-base p-fib = tt , p-fib
+◁-unit-l .fwd-bwd = ⇒-path refl refl
+◁-unit-l .bwd-fwd = ⇒-path refl refl
 
 ◁-unit-r : {P : Poly} → P ≅ₚ (P ◁ 𝕐)
-map-base (fwd ◁-unit-r) p-base = p-base , λ _ → tt
-map-fiber (fwd ◁-unit-r) p-base = fst
-map-base (bwd ◁-unit-r) = fst
-map-fiber (bwd ◁-unit-r) p-base p-fib = p-fib , tt
-fwd-bwd ◁-unit-r = ⇒-path refl refl
-bwd-fwd ◁-unit-r = ⇒-path refl refl
+◁-unit-r .fwd .map-base p-base = p-base , λ _ → tt
+◁-unit-r .fwd .map-fiber p-base = fst
+◁-unit-r .bwd .map-base = fst
+◁-unit-r .bwd .map-fiber p-base p-fib = p-fib , tt
+◁-unit-r .fwd-bwd = ⇒-path refl refl
+◁-unit-r .bwd-fwd = ⇒-path refl refl
 
 ◁-assocₗ : ∀{P Q R : Poly} → P ◁ (Q ◁ R) ⇒ (P ◁ Q) ◁ R
 ◁-assocₗ .map-base (p , qr) = (p , (λ a → let (q , r) = qr a in  q)) ,  λ (x , y) → let (q , r) = qr x in r y
@@ -153,5 +153,5 @@ x²◁x³ : Poly
 x²◁x³ = monomial (Fin 1) (Fin 2) ◁ monomial (Fin 1) (Fin 3)
 
 x²◁x³' : Poly
-Base x²◁x³' = Σ[ x²-base ∈ Fin 1 ] (Fin 2 → Fin 1)
-Fiber x²◁x³' (x²-base , f) = Σ[ x²-fib ∈ Fin 2 ] (Fin 3)
+x²◁x³' .Base = Σ[ x²-base ∈ Fin 1 ] (Fin 2 → Fin 1)
+x²◁x³' .Fiber (x²-base , f) = Σ[ x²-fib ∈ Fin 2 ] (Fin 3)

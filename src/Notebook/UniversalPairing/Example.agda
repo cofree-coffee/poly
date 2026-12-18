@@ -28,8 +28,8 @@ reply-with
   : ∀ {A B C : Type}
   → (A × B → C)
   → [ A y^ ⊤ , B y^ ⊤ ] ⇒ [ A y^ B , C y^ ⊤ ]
-map-base (reply-with f) Ay⇒By = record { map-base = λ a → f (a , (Ay⇒By .map-base a)) ; map-fiber = λ a _ → Ay⇒By .map-base a }
-map-fiber (reply-with _) Ay⇒By (a , tt) = a , tt
+reply-with f .map-base Ay⇒By = record { map-base = λ a → f (a , (Ay⇒By .map-base a)) ; map-fiber = λ a _ → Ay⇒By .map-base a }
+reply-with _ .map-fiber Ay⇒By (a , tt) = a , tt
 
 -- | Close the loop between the two machines and observe each tick
 -- | through @f@. The Mealy machine reads the Moore output of the same
@@ -58,8 +58,8 @@ counter .map-base = id
 counter .map-fiber n tt = suc n
 
 factorial : Mealy Nat Nat ⊤
-map-base factorial (x , y) = tt
-map-fiber factorial (x , y) tt = x * y
+factorial .map-base (x , y) = tt
+factorial .map-fiber (x , y) tt = x * y
 
 witnessed : Nat y^ Nat ⊗ Nat y^ Nat ⇒ (Nat × ⊤) y^ ⊤
 witnessed = witness id counter (mealy-to-bracket factorial)

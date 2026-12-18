@@ -20,8 +20,8 @@ open import Poly.Monoidal.Product
 --
 -- monomial ℕ ℕ ⇒ monomial ℕ ℕ
 latch : Moore Nat Nat Nat
-map-base latch = id
-map-fiber latch = max
+latch .map-base = id
+latch .map-fiber = max
 
 run-latch = process-moore 0 (1 ∷ 2 ∷ 2 ∷ 4 ∷ 3 ∷ 1 ∷ []) latch 
 

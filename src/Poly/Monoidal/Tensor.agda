@@ -85,14 +85,14 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 compute-tensor
   : ∀ {S T A B : Type}
   → S y^ T ⊗ A y^ B ⇒ (S × A) y^ (T × B)
-map-base compute-tensor = id
-map-fiber compute-tensor = (λ _ → id)
+compute-tensor .map-base = id
+compute-tensor .map-fiber = (λ _ → id)
 
 uncompute-tensor
   : ∀ {S T A B : Type}
   → (S × A) y^ (T × B) ⇒ S y^ T ⊗ A y^ B
-map-base uncompute-tensor = id
-map-fiber uncompute-tensor = (λ _ → id)
+uncompute-tensor .map-base = id
+uncompute-tensor .map-fiber = (λ _ → id)
 
 --------------------------------------------------------------------------------
 -- Day convolution

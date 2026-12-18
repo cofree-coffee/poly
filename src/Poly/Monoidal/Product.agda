@@ -74,12 +74,12 @@ _&&&_ : ∀{P Q R : Poly} → R ⇒ P → R ⇒ Q → R ⇒ (P ×ₚ Q)
 -- Comonoids
 
 ×-monoid : ∀{P : Poly} → ProposedComonoid (_×ₚ_) 𝟙
-ProposedComonoid.P (×-monoid {P}) = P
-map-base (ProposedComonoid.e ×-monoid) p-base = tt
-map-fiber (ProposedComonoid.e ×-monoid) base ()
-map-base (ProposedComonoid._⋆_ ×-monoid) p-base = p-base , p-base
-map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inl p-fib) = p-fib
-map-fiber (ProposedComonoid._⋆_ ×-monoid) base (inr p-fib) = p-fib
+×-monoid {P} .ProposedComonoid.P = P
+×-monoid .ProposedComonoid.e .map-base p-base = tt
+×-monoid .ProposedComonoid.e .map-fiber base ()
+×-monoid .ProposedComonoid._⋆_ .map-base p-base = p-base , p-base
+×-monoid .ProposedComonoid._⋆_ .map-fiber base (inl p-fib) = p-fib
+×-monoid .ProposedComonoid._⋆_ .map-fiber base (inr p-fib) = p-fib
 
 --------------------------------------------------------------------------------
 -- Extension

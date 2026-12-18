@@ -23,13 +23,13 @@ listₚ .Base = Nat
 listₚ .Fiber n = Fin n
 
 nil : 𝟙 ⇒ listₚ
-map-base nil tt = zero
-map-fiber nil _ ()
+nil .map-base tt = zero
+nil .map-fiber _ ()
 
 cons : 𝕐 ×ₚ listₚ ⇒ listₚ
-map-base cons (tt , n) = suc n
-map-fiber cons (tt , n) zero = inl tt
-map-fiber cons (tt , n) (suc x) = inr x
+cons .map-base (tt , n) = suc n
+cons .map-fiber (tt , n) zero = inl tt
+cons .map-fiber (tt , n) (suc x) = inr x
 
 List-recₚ : {R : Poly} → (𝟙 ⇒ R) → (𝕐 ×ₚ R) ⇒ R → listₚ ⇒ R
 
@@ -97,10 +97,10 @@ empty = (zero , λ ()) , λ ()
 
 ×-monoid : ProposedMonoid (_×ₚ_) 𝟙
 P ×-monoid = listₚ
-map-base (ε ×-monoid) tt = zero
-map-fiber (ε ×-monoid) tt ()
-map-base (_⋆_ ×-monoid) (n , m) = n + m
-map-fiber (_⋆_ ×-monoid) (n , m) x = splitAt n x
+×-monoid .ε .map-base tt = zero
+×-monoid .ε .map-fiber tt ()
+×-monoid ._⋆_ .map-base (n , m) = n + m
+×-monoid ._⋆_ .map-fiber (n , m) x = splitAt n x
 
 sum : (n : Nat) → (Fin n → Nat) → Nat
 sum zero k = 0
@@ -120,10 +120,10 @@ split-sum (suc n) k i with splitAt (k zero) i
 -- | The listₚ Monad
 ◁-monoid : ProposedMonoid (_◁_) 𝕐
 P ◁-monoid = listₚ
-map-base (ε ◁-monoid) tt = zero
-map-fiber (ε ◁-monoid) tt ()
-map-base (_⋆_ ◁-monoid) (n , f) = sum n f
-map-fiber (_⋆_ ◁-monoid) (n , f) m = split-sum n f m
+◁-monoid .ε .map-base tt = zero
+◁-monoid .ε .map-fiber tt ()
+◁-monoid ._⋆_ .map-base (n , f) = sum n f
+◁-monoid ._⋆_ .map-fiber (n , f) m = split-sum n f m
 
 vcons : ∀ {A : Type} {n : Nat} → A → (Fin n → A) → (Fin (suc n) → A)
 vcons x xs zero = x

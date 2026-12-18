@@ -15,5 +15,5 @@ open import Poly
 --
 -- TODO: Demand an actual monoid on set:
 _⊙_ : (Type → Type → Type) → Poly → Poly → Poly
-Base ((_∙_ ⊙ P) Q) = P .Base × Q .Base
-Fiber ((_∙_ ⊙ P) Q) (p-base , q-base) = P .Fiber  p-base ∙ Q .Fiber  q-base
+((_∙_ ⊙ P) Q) .Base = P .Base × Q .Base
+((_∙_ ⊙ P) Q) .Fiber (p-base , q-base) = P .Fiber  p-base ∙ Q .Fiber  q-base

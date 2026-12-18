@@ -59,7 +59,7 @@ intoFunctor cor = λ X → Σ[ base ∈ cor .Base ] cor .Functors base X
 --------------------------------------------------------------------------------
 
 identityₚ : Poly-Rep
-Base identityₚ = Fin 1
+identityₚ .Base = Fin 1
 Functors identityₚ zero X = Fin 1 → X
 IsRepr identityₚ zero =
   proveIsRepr (Fin 1)
@@ -75,7 +75,7 @@ Identity = intoFunctor identityₚ
 
 -- TODO:
 maybeₚ : Poly-Rep
-Base maybeₚ = Fin 2
+maybeₚ .Base = Fin 2
 Functors maybeₚ zero X = Fin 0 → X
 Functors maybeₚ (suc zero) X = Fin 1 → X
 IsRepr maybeₚ zero = proveIsRepr (Fin 0) (record { to = λ f () ; from = λ g () ; from∘to = λ f → {!!} ; to∘from = λ y → {!!} })

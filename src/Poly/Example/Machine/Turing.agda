@@ -61,9 +61,9 @@ processor nextCommand updateState .map-fiber = updateState
 turing-wire
   : ∀{S : Type}
   → V y^ (V ⊎ M) ⊗ (V ⊎ M) y^ V ⇒ (Fin 1) y^ (Fin 1) 
-map-base turing-wire s = zero
-map-fiber turing-wire (tape-output , inl processor-output) zero = (inl processor-output) , tape-output
-map-fiber turing-wire (tape-output , inr processr-output) zero = (inr processr-output) , tape-output
+turing-wire .map-base s = zero
+turing-wire .map-fiber (tape-output , inl processor-output) zero = (inl processor-output) , tape-output
+turing-wire .map-fiber (tape-output , inr processr-output) zero = (inr processr-output) , tape-output
 
 tape⊗⇒processor
   : ∀ {S : Type}

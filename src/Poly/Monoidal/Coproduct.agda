@@ -56,13 +56,13 @@ right p⇒q .map-fiber (inr p-base) fiber = map-fiber p⇒q p-base fiber
 -- Monoids
 
 +-monoid : ∀{P : Poly} → ProposedMonoid (_+_) 𝟘
-ProposedMonoid.P (+-monoid {P}) = P
-map-base (ε (+-monoid {P})) ()
-map-fiber (ε (+-monoid {P})) () _
-map-base (_⋆_ (+-monoid {P})) (inl p-base) = p-base
-map-base (_⋆_ (+-monoid {P})) (inr p-base) = p-base
-map-fiber (_⋆_ (+-monoid {P})) (inl p-base) p-fib = p-fib
-map-fiber (_⋆_ (+-monoid {P})) (inr p-base) p-fib = p-fib
++-monoid {P} .ProposedMonoid.P = P
++-monoid {P} .ε .map-base ()
++-monoid {P} .ε .map-fiber () _
++-monoid {P} ._⋆_ .map-base (inl p-base) = p-base
++-monoid {P} ._⋆_ .map-base (inr p-base) = p-base
++-monoid {P} ._⋆_ .map-fiber (inl p-base) p-fib = p-fib
++-monoid {P} ._⋆_ .map-fiber (inr p-base) p-fib = p-fib
 
 --------------------------------------------------------------------------------
 -- Unitors
@@ -104,12 +104,12 @@ eitherₚ p⇒r q⇒r .map-fiber (inl base) = p⇒r .map-fiber base
 eitherₚ p⇒r q⇒r .map-fiber (inr base) = q⇒r .map-fiber base
 
 +-split-l : ∀{P : Poly} → P ⇒ P + P
-map-base +-split-l p-base = inl p-base
-map-fiber +-split-l p-base p-fib = p-fib
++-split-l .map-base p-base = inl p-base
++-split-l .map-fiber p-base p-fib = p-fib
 
 +-split-r : ∀{P : Poly} → P ⇒ P + P
-map-base +-split-r p-base = inr p-base
-map-fiber +-split-r p-base p-fib = p-fib
++-split-r .map-base p-base = inr p-base
++-split-r .map-fiber p-base p-fib = p-fib
 
 --------------------------------------------------------------------------------
 -- Extension

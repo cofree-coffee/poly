@@ -29,11 +29,11 @@ data Alphabet : Type where
 --
 -- monomial (Fin 3) (Fin 3) ⇒ monomial Bool Alphabet
 3-state-dfsa : DFSA (Fin 3) Alphabet 
-map-base 3-state-dfsa = λ where
+3-state-dfsa .map-base = λ where
   zero → false
   (suc zero) → true
   (suc (suc zero)) → false
-map-fiber 3-state-dfsa = λ where
+3-state-dfsa .map-fiber = λ where
   zero a₀ → suc zero
   zero a₁ → suc (suc zero)
   (suc zero) a₀ → suc (suc zero)
