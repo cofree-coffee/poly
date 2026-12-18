@@ -134,19 +134,6 @@ pow-◁⇒ zero p⇒q = idₚ
 pow-◁⇒ (suc n) p⇒q = p⇒q ◁⇒ pow-◁⇒ n p⇒q
 
 --------------------------------------------------------------------------------
--- Comonoids
-
-record Comonoid-◁ (P : Poly) : Type where
-  no-eta-equality
-  field
-    counit : P ⇒ 𝕐
-    comultiply : P ⇒ P ◁ P
-
-    left-counit : comultiply ⨟ₚ counit ◁⇒ idₚ ≡ ◁-unit-l .bwd
-    right-counit : comultiply ⨟ₚ idₚ ◁⇒ counit ≡ ◁-unit-r .bwd
-    coassociativity : comultiply ⨟ₚ idₚ ◁⇒ comultiply ≡ comultiply ⨟ₚ comultiply ◁⇒ idₚ ⨟ₚ ◁-assoc .bwd
-
---------------------------------------------------------------------------------
 -- Examples
 
 x²◁x³ : Poly
