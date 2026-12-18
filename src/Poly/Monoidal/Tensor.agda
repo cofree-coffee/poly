@@ -6,6 +6,7 @@ open import Poly
 open import Poly.Algebra.Comonoid
 open import Poly.Algebra.Monoid
 open import Poly.Category.Bifunctor
+open import Poly.Category.Monoidal
 open import Poly.Functor
 open import Poly.Map.Iso
 open import Poly.Prelude
@@ -119,3 +120,14 @@ day {a = a} F G A = Σ[ B ∈ Type a ] Σ[ C ∈ Type a ] (B → C → A) × F B
   : ∀{P Q : Poly} {X : Type} (x : ⟦ P ⊗ Q ⟧ X)
   → ⊗-⟦⟧-from {P = P} {Q = Q} (⊗-⟦⟧-to {P = P} {Q = Q} x) ≡ x
 ⊗-⟦⟧-from-to ((p-base , q-base) , f) = refl
+
+monoidal-structure-⊗ : MonoidalStructure (_⊗_) 𝕐
+monoidal-structure-⊗ .MonoidalStructure.bifunctor = bifunctor-⊗
+monoidal-structure-⊗ .MonoidalStructure.unitor-l = ⊗-unit-l
+monoidal-structure-⊗ .MonoidalStructure.unitor-r = ⊗-unit-r
+monoidal-structure-⊗ .MonoidalStructure.associator = ⊗-assoc
+monoidal-structure-⊗ .MonoidalStructure.unitor-l-natural f = ⇒-path refl refl
+monoidal-structure-⊗ .MonoidalStructure.unitor-r-natural f = ⇒-path refl refl
+monoidal-structure-⊗ .MonoidalStructure.associator-natural f g h = ⇒-path refl refl
+monoidal-structure-⊗ .MonoidalStructure.triangle = ⇒-path refl refl
+monoidal-structure-⊗ .MonoidalStructure.pentagon = ⇒-path refl refl
