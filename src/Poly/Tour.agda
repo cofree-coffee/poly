@@ -118,6 +118,7 @@ import Notebook.FromMealys
 import Notebook.UniversalPairing
 import Notebook.UniversalPairing.Example
 import Notebook.UniversalLensPairing
+import Notebook.ComonoidToComonad
 
 --------------------------------------------------------------------------------
 -- Book

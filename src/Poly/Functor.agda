@@ -24,6 +24,7 @@ mapₚ f (base , fiber) = base , λ x → f (fiber x)
 _$'_ : ∀{A B : Type} → (A → B) → A → B
 f $' x = f x
 
+-- | The natural transformation of a lens.
 ηₚ : ∀ {X : Type} → ∀{P Q : Poly} → P ⇒ Q → ⟦ P ⟧ X → ⟦ Q ⟧ X
 ηₚ {X} {P} {Q} f (pbase , pfiber) = f .map-base pbase , λ x → pfiber (f .map-fiber pbase x)
 
