@@ -51,6 +51,8 @@ import Poly.Monoidal.Tensor
 import Poly.Monoidal.Tensor.Properties
 import Poly.Monoidal.Compose
 import Poly.Monoidal.Compose.Properties
+import Poly.Monoidal.Compose.Comonad
+import Poly.Monoidal.Compose.Comonad.Properties
 import Poly.Monoidal.These
 import Poly.Monoidal.These.Properties
 import Poly.Monoidal.Lifted
