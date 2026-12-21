@@ -46,3 +46,17 @@ curryₚ-unique : ∀{P Q R : Poly} →
   g ≡ ⊗-first h ⨟ₚ applyₚ →
   h ≡ curryₚ g
 curryₚ-unique g h prf =  curryₚ-η h ∙ sym (ap curryₚ prf)
+
+-- | A lens composed in front of a tensor can move outside of curryₚ.
+curryₚ-natural : ∀{P Q R S : Poly} →
+  (f : S ⇒ P) →
+  (g : P ⊗ Q ⇒ R) →
+  curryₚ (⊗-first f ⨟ₚ g) ≡ f ⨟ₚ curryₚ g
+curryₚ-natural f g = ⇒-path (funext (λ x → ⇒-path refl refl)) refl
+
+-- | A lens composed in front of a curried lens can move outside of uncurryₚ.
+uncurryₚ-natural : ∀{P Q R S : Poly} →
+  (f : S ⇒ P) →
+  (h : P ⇒ [ Q , R ]) →
+  uncurryₚ (f ⨟ₚ h) ≡ ⊗-first f ⨟ₚ uncurryₚ h
+uncurryₚ-natural f h = ⇒-path refl refl

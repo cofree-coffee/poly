@@ -56,13 +56,6 @@ lens-to-dual-behavior some-lens pairing = ⇒-path refl refl
 There is a unique translated lens that behaves the same way as the original lens.
 
 ```agda
-curryₚ-natural
-  : ∀{Q X Z : Poly}
-  → (lens : Q ⇒ Z)
-  → (pairing : Z ⊗ X ⇒ 𝕐)
-  → curryₚ (⊗-first lens ⨟ₚ pairing) ≡ lens-to-dual lens pairing
-curryₚ-natural lens pairing = ⇒-path (funext λ x → ⇒-path refl refl) refl
-
 lens-to-dual-unique
   : ∀{Q X Z : Poly}
   → (some-lens : Q ⇒ Z)
