@@ -118,7 +118,7 @@ import Poly.Example.Wiring.Fibonacci
 --------------------------------------------------------------------------------
 -- Notebook
 
-import Notebook.FromMealys
+import Notebook.MooreFromMealys
 import Notebook.UniversalPairing
 import Notebook.UniversalPairing.Example
 import Notebook.UniversalLensPairing
