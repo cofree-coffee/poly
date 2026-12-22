@@ -11,7 +11,7 @@ open import Poly.Prelude
 
 -- | Σ[ s ∈ S ] x^a_s
 store : Type → Poly
-store S = monomial S S
+store S = S y^ S
 
 Store : Type → Type → Type
 Store S =  ⟦ store S ⟧

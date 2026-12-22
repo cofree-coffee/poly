@@ -80,6 +80,8 @@ import Poly.Data.Map
 import Poly.Data.Tuple
 import Poly.Data.Store
 import Poly.Data.Store.Properties
+import Poly.Data.State
+import Poly.Data.State.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Optic
