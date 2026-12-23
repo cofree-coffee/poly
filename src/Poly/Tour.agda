@@ -46,7 +46,9 @@ open import Poly.Monoidal
 import Poly.Monoidal.Coproduct
 import Poly.Monoidal.Coproduct.Properties
 import Poly.Monoidal.Product
+import Poly.Monoidal.Product.Base
 import Poly.Monoidal.Product.Properties
+import Poly.Monoidal.Product.Instances
 import Poly.Monoidal.Tensor
 import Poly.Monoidal.Tensor.Properties
 import Poly.Monoidal.Compose

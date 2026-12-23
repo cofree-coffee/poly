@@ -4,12 +4,9 @@ module Poly.Monoidal.Product.Properties where
 
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
-open import Poly.Algebra.Comonoid
-open import Poly.Category.Bifunctor using (Bifunctor)
-open import Poly.Category.Monoidal
 open import Poly.Functor
 open import Poly.Map.Iso
-open import Poly.Monoidal.Product
+open import Poly.Monoidal.Product.Base
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
@@ -24,11 +21,6 @@ open import Poly.Prelude
   → (h : X ⇒ Y) → (j : Y ⇒ Z)
   → (f ⨟ₚ g) ×⇒ (h ⨟ₚ j) ≡ f ×⇒ h ⨟ₚ g ×⇒ j
 ×⇒-⨟ₚ f g h j = ⇒-path refl (funext (λ base → funext λ { (inl fib) → refl ; (inr fib) → refl }))
-
-bifunctor-× : Bifunctor _×ₚ_
-bifunctor-× .Bifunctor.bimap = _×⇒_
-bifunctor-× .Bifunctor.identity = ×⇒-id
-bifunctor-× .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ×⇒-⨟ₚ f g h j
 
 --------------------------------------------------------------------------------
 -- Monoidal structure
@@ -62,17 +54,6 @@ bifunctor-× .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ×⇒-⨟�
   ≡ ×-second (×-assoc .fwd) ⨟ₚ ×-assoc .fwd ⨟ₚ ×-first (×-assoc .fwd)
 ×-pentagon = ⇒-path refl (funext (λ base → funext (⊎-elim (⊎-elim (⊎-elim (λ p-fib → refl) λ q-fib → refl) λ r-fib → refl) λ s-fib → refl)))
 
-monoidal-structure-× : MonoidalStructure _×ₚ_ 𝟙
-monoidal-structure-× .MonoidalStructure.bifunctor = bifunctor-×
-monoidal-structure-× .MonoidalStructure.unitor-l = ×-unit-l
-monoidal-structure-× .MonoidalStructure.unitor-r = ×-unit-r
-monoidal-structure-× .MonoidalStructure.associator = ×-assoc
-monoidal-structure-× .MonoidalStructure.unitor-l-natural = ×-unit-l-natural
-monoidal-structure-× .MonoidalStructure.unitor-r-natural = ×-unit-r-natural
-monoidal-structure-× .MonoidalStructure.associator-natural = ×-assoc-natural
-monoidal-structure-× .MonoidalStructure.triangle = ×-triangle
-monoidal-structure-× .MonoidalStructure.pentagon = ×-pentagon
-
 --------------------------------------------------------------------------------
 -- Comonoid structure
 
@@ -90,13 +71,6 @@ monoidal-structure-× .MonoidalStructure.pentagon = ×-pentagon
   : ∀{P : Poly}
   → ×-comultiply {P} ⨟ₚ idₚ ×⇒ ×-comultiply ≡ ×-comultiply ⨟ₚ ×-comultiply ×⇒ idₚ ⨟ₚ ×-assoc .bwd
 ×-coassociativity = ⇒-path (funext (λ p-base → refl)) (funext (λ p-base → funext (⊎-elim (λ p-fib → refl) (⊎-elim (λ p-fib → refl) λ p-fib → refl))))
-
-×-comonoid : ∀{P : Poly} → Comonoid monoidal-structure-× P
-×-comonoid .counit = ×-counit
-×-comonoid .comultiply = ×-comultiply
-×-comonoid .left-counit = ×-left-counit
-×-comonoid .right-counit = ×-right-counit
-×-comonoid .coassociativity = ×-coassociativity
 
 --------------------------------------------------------------------------------
 -- Extension
