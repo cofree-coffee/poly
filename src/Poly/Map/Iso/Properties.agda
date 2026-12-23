@@ -4,7 +4,7 @@ module Poly.Map.Iso.Properties where
 --------------------------------------------------------------------------------
 
 open import Poly
-open import Poly.Map.Iso
+open import Poly.Map.Iso.Base
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------

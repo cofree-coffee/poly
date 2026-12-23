@@ -4,7 +4,7 @@ module Poly.Map.Properties where
 
 open import Poly.Prelude
 open import Poly.Core
-open import Poly.Map
+open import Poly.Map.Base
 
 --------------------------------------------------------------------------------
 

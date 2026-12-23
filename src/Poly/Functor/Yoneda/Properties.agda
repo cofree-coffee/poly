@@ -6,7 +6,7 @@ open import Poly.Prelude
 open import Poly.Core
 open import Poly.Map
 open import Poly.Functor
-open import Poly.Functor.Yoneda
+open import Poly.Functor.Yoneda.Base
 
 --------------------------------------------------------------------------------
 

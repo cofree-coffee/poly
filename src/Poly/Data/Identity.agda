@@ -4,7 +4,7 @@ module Poly.Data.Identity where
 
 open import Poly.Prelude
 open import Poly
-open import Poly.Functor
+open import Poly.Functor hiding (idₚ-component)
 open import Poly.Monoidal
 
 --------------------------------------------------------------------------------

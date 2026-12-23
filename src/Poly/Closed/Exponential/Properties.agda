@@ -4,7 +4,7 @@ module Poly.Closed.Exponential.Properties where
 
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
-open import Poly.Closed.Exponential
+open import Poly.Closed.Exponential.Base
 open import Poly.Functor
 open import Poly.Prelude
 

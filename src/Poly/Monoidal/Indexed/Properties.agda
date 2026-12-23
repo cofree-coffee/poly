@@ -4,7 +4,7 @@ module Poly.Monoidal.Indexed.Properties where
 
 open import Poly
 open import Poly.Functor
-open import Poly.Monoidal.Indexed
+open import Poly.Monoidal.Indexed.Base
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------

@@ -4,7 +4,7 @@ module Poly.Prelude.Fin.Properties where
 
 open import 1Lab.Prelude
 import Data.Fin.Base as 1Lab
-open import Poly.Prelude.Fin
+open import Poly.Prelude.Fin.Base
 
 --------------------------------------------------------------------------------
 

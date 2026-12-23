@@ -3,7 +3,7 @@ module Poly.Data.State.Properties where
 --------------------------------------------------------------------------------
 
 open import Poly
-open import Poly.Data.State
+open import Poly.Data.State.Base
 open import Poly.Functor
 open import Poly.Prelude
 open import Poly.Map.Iso

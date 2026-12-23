@@ -5,7 +5,7 @@ module Poly.Functor.Properties where
 open import Poly.Prelude
 open import Poly.Core
 open import Poly.Map
-open import Poly.Functor
+open import Poly.Functor.Base
 
 --------------------------------------------------------------------------------
 

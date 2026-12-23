@@ -3,7 +3,7 @@ module Poly.Optic.Lens.Properties where
 --------------------------------------------------------------------------------
 
 open import Poly.Prelude
-open import Poly.Optic.Lens
+open import Poly.Optic.Lens.Base
 
 --------------------------------------------------------------------------------
 

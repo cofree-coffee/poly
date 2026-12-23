@@ -4,7 +4,7 @@ module Poly.Machine.Moore.Properties where
 
 open import Poly.Optic.Lens
 open import Poly.Prelude
-open import Poly.Machine.Moore
+open import Poly.Machine.Moore.Base
 
 --------------------------------------------------------------------------------
 

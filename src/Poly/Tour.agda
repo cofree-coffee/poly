@@ -8,14 +8,17 @@ open import Poly
 import Poly.Core
 import Poly.Prelude
 import Poly.Prelude.Fin
+import Poly.Prelude.Fin.Base
 import Poly.Prelude.Fin.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Map
 
 import Poly.Map
+import Poly.Map.Base
 import Poly.Map.Properties
 import Poly.Map.Iso
+import Poly.Map.Iso.Base
 import Poly.Map.Iso.Properties
 
 --------------------------------------------------------------------------------
@@ -29,8 +32,10 @@ import Poly.Category.Monoidal
 -- Poly.Functor
 
 import Poly.Functor
+import Poly.Functor.Base
 import Poly.Functor.Properties
 import Poly.Functor.Yoneda
+import Poly.Functor.Yoneda.Base
 import Poly.Functor.Yoneda.Properties
 
 --------------------------------------------------------------------------------
@@ -68,6 +73,7 @@ import Poly.Monoidal.These.Properties
 import Poly.Monoidal.These.Instances
 import Poly.Monoidal.Lifted
 import Poly.Monoidal.Indexed
+import Poly.Monoidal.Indexed.Base
 import Poly.Monoidal.Indexed.Properties
 import Poly.Monoidal.Interchange
 
@@ -76,8 +82,10 @@ import Poly.Monoidal.Interchange
 
 open import Poly.Closed
 import Poly.Closed.Hom
+import Poly.Closed.Hom.Base
 import Poly.Closed.Hom.Properties
 import Poly.Closed.Exponential
+import Poly.Closed.Exponential.Base
 import Poly.Closed.Exponential.Properties
 
 --------------------------------------------------------------------------------
@@ -90,14 +98,18 @@ import Poly.Data.Vector
 import Poly.Data.Map
 import Poly.Data.Tuple
 import Poly.Data.Store
+import Poly.Data.Store.Base
 import Poly.Data.Store.Properties
+import Poly.Data.Store.Instances
 import Poly.Data.State
+import Poly.Data.State.Base
 import Poly.Data.State.Properties
 
 --------------------------------------------------------------------------------
 -- Poly.Optic
 
 import Poly.Optic.Lens
+import Poly.Optic.Lens.Base
 import Poly.Optic.Lens.Properties
 
 --------------------------------------------------------------------------------
@@ -105,6 +117,7 @@ import Poly.Optic.Lens.Properties
 
 open import Poly.Machine
 import Poly.Machine.Moore
+import Poly.Machine.Moore.Base
 import Poly.Machine.Moore.Properties
 import Poly.Machine.Mealy
 
