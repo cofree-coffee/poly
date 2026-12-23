@@ -30,6 +30,21 @@ record Comonoid
 
 open Comonoid public
 
+--------------------------------------------------------------------------------
+-- Derived operations
+
+comonoid-fanout
+  : ∀{_⊙_ : Poly → Poly → Poly} {Unit : Poly}
+    {M : MonoidalStructure _⊙_ Unit} {P Q R : Poly}
+  → Comonoid M P
+  → P ⇒ Q
+  → P ⇒ R
+  → P ⇒ Q ⊙ R
+comonoid-fanout {M = M} C f g = C .comultiply ⨟ₚ bimap f g
+  where
+    open MonoidalStructure M
+    open Bifunctor bifunctor
+
 -- comonoid-pow : ∀{P : Poly} → (n : ℕ) → (ProposedComonoid P) → P ⇒ pow-◁ n P
 -- comonoid-pow {P} zero comonoid = ProposedComonoid.e comonoid
 -- comonoid-pow {P} (suc zero) comonoid = ◁-id-intro P
