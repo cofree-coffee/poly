@@ -8,7 +8,6 @@ module Notebook.UniversalLensPairing where
 
 open import Poly
 open import Poly.Closed.Hom
-open import Poly.Closed.Hom.Properties
 open import Poly.Machine.Moore
 open import Poly.Map.Iso
 open import Poly.Monoidal.Tensor

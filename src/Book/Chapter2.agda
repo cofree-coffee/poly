@@ -13,11 +13,9 @@ open import Data.Fin.Properties
 open import Data.Sum.Base using (_⊎_; inr; inl)
 open import Poly.Prelude
 open import Poly.Prelude.Fin
-open import Poly.Prelude.Fin.Properties
 open import Poly
 open import Poly.Functor
 open import Poly.Map.Iso
-open import Poly.Map.Iso.Properties
 open import Poly.Monoidal.Indexed
 open import Poly.Monoidal.Coproduct
 

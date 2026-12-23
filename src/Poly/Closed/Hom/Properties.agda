@@ -5,7 +5,6 @@ module Poly.Closed.Hom.Properties where
 open import Poly.Prelude
 open import Poly.Core
 open import Poly.Map
-open import Poly.Map.Properties
 open import Poly.Monoidal.Tensor
 open import Poly.Closed.Hom.Base
 

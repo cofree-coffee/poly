@@ -6,7 +6,6 @@ open import Poly
 open import Poly.Data.Store.Base
 open import Poly.Map.Iso
 open import Poly.Monoidal.Compose
-open import Poly.Monoidal.Compose.Properties
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------

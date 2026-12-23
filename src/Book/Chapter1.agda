@@ -12,9 +12,7 @@ open import Poly.Prelude.Fin
 open import Data.Sum.Base using (_⊎_)
 open import Poly
 open import Poly.Functor
-open import Poly.Functor.Properties
 open import Poly.Functor.Yoneda
-open import Poly.Functor.Yoneda.Properties
 open import Poly.Map.Iso
 open import Poly.Monoidal.Indexed
 open import Poly.Monoidal.Product

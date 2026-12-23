@@ -12,10 +12,8 @@ open import Poly.Prelude
 open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
 open import Poly.Map.Iso
-open import Poly.Monoidal.Compose.Properties
 open import Poly.Monoidal.Compose
 open import Poly.Data.Store
-open import Poly.Data.Store.Properties
 ```
 
 # A comonoid sequences two lenses

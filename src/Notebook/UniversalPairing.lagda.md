@@ -18,7 +18,6 @@ module Notebook.UniversalPairing where
 
 open import Poly
 open import Poly.Closed.Hom
-open import Poly.Closed.Hom.Properties
 open import Poly.Machine.Mealy
 open import Poly.Machine.Moore
 open import Poly.Map.Iso
