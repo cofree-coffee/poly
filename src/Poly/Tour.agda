@@ -52,8 +52,11 @@ import Poly.Monoidal.Product.Instances
 import Poly.Monoidal.Tensor
 import Poly.Monoidal.Tensor.Properties
 import Poly.Monoidal.Compose
+import Poly.Monoidal.Compose.Base
 import Poly.Monoidal.Compose.Properties
+import Poly.Monoidal.Compose.Instances
 import Poly.Monoidal.Compose.Comonad
+import Poly.Monoidal.Compose.Comonad.Base
 import Poly.Monoidal.Compose.Comonad.Properties
 import Poly.Monoidal.These
 import Poly.Monoidal.These.Properties

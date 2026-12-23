@@ -6,8 +6,9 @@ open import Poly
 open import Poly.Algebra.Comonoid
 open import Poly.Category.Monoidal
 open import Poly.Functor
-open import Poly.Monoidal.Compose
-open import Poly.Monoidal.Compose.Comonad
+open import Poly.Monoidal.Compose.Base
+open import Poly.Monoidal.Compose.Comonad.Base
+open import Poly.Monoidal.Compose.Instances
 open import Poly.Monoidal.Compose.Properties
 open import Poly.Prelude
 

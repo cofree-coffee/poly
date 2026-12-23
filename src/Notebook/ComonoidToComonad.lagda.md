@@ -14,7 +14,7 @@ open import Poly.Category.Monoidal
 open import Poly.Functor
 open import Poly.Map.Iso
 open import Poly.Monoidal.Compose
-open import Poly.Monoidal.Compose.Properties
+  hiding (extract; duplicate; extend; extract-duplicate; map-extract-duplicate; duplicate-duplicate)
 open import Poly.Prelude
 ```
 
