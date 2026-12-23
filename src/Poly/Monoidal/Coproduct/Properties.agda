@@ -2,13 +2,12 @@ module Poly.Monoidal.Coproduct.Properties where
 
 --------------------------------------------------------------------------------
 
-import Poly.Monoidal.Coproduct as Coproduct
+import Poly.Monoidal.Coproduct.Base as Coproduct
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
-open import Poly.Category.Bifunctor using (Bifunctor)
 open import Poly.Functor
 open import Poly.Map.Iso
-open import Poly.Monoidal.Coproduct hiding (+-unital-r-fwd; +-unital-r-bwd; +-unital-l-fwd; +-unital-l-bwd)
+open import Poly.Monoidal.Coproduct.Base hiding (+-unital-r-fwd; +-unital-r-bwd; +-unital-l-fwd; +-unital-l-bwd)
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
@@ -29,11 +28,6 @@ open import Poly.Prelude
   ⇒-path
     (funext (⊎-elim (λ p-base → refl) λ q-base → refl))
     (funextP (⊎-elim (λ p-base → refl) (λ q-base → refl)))
-
-bifunctor-+ : Bifunctor _+_
-bifunctor-+ .Bifunctor.bimap = _+⇒_
-bifunctor-+ .Bifunctor.identity = +⇒-id
-bifunctor-+ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = +⇒-⨟ₚ f g h j
 
 --------------------------------------------------------------------------------
 -- Extension

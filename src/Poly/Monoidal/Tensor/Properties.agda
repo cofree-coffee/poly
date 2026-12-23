@@ -3,11 +3,9 @@ module Poly.Monoidal.Tensor.Properties where
 --------------------------------------------------------------------------------
 
 open import Poly
-open import Poly.Category.Bifunctor using (Bifunctor)
-open import Poly.Category.Monoidal
 open import Poly.Functor
 open import Poly.Map.Iso
-open import Poly.Monoidal.Tensor
+open import Poly.Monoidal.Tensor.Base
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
@@ -29,11 +27,6 @@ open import Poly.Prelude
   → (h : X ⇒ Y) → (j : Y ⇒ Z)
   → (f ⨟ₚ g) ⊗⇒ (h ⨟ₚ j) ≡ f ⊗⇒ h ⨟ₚ g ⊗⇒ j
 ⊗⇒-⨟ₚ f g h j = ⇒-path refl refl
-
-bifunctor-⊗ : Bifunctor _⊗_
-bifunctor-⊗ .Bifunctor.bimap = _⊗⇒_
-bifunctor-⊗ .Bifunctor.identity = ⊗⇒-id
-bifunctor-⊗ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⊗⇒-⨟ₚ f g h j
 
 --------------------------------------------------------------------------------
 -- Monoidal structure
@@ -66,17 +59,6 @@ bifunctor-⊗ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⊗⇒-�
   → ⊗-assoc {P = P} {Q = Q} {R = R ⊗ S} .fwd ⨟ₚ ⊗-assoc .fwd
   ≡ ⊗-second (⊗-assoc .fwd) ⨟ₚ ⊗-assoc .fwd ⨟ₚ ⊗-first (⊗-assoc .fwd)
 ⊗-pentagon = ⇒-path refl refl
-
-monoidal-structure-⊗ : MonoidalStructure _⊗_ 𝕐
-monoidal-structure-⊗ .MonoidalStructure.bifunctor = bifunctor-⊗
-monoidal-structure-⊗ .MonoidalStructure.unitor-l = ⊗-unit-l
-monoidal-structure-⊗ .MonoidalStructure.unitor-r = ⊗-unit-r
-monoidal-structure-⊗ .MonoidalStructure.associator = ⊗-assoc
-monoidal-structure-⊗ .MonoidalStructure.unitor-l-natural = ⊗-unit-l-natural
-monoidal-structure-⊗ .MonoidalStructure.unitor-r-natural = ⊗-unit-r-natural
-monoidal-structure-⊗ .MonoidalStructure.associator-natural = ⊗-assoc-natural
-monoidal-structure-⊗ .MonoidalStructure.triangle = ⊗-triangle
-monoidal-structure-⊗ .MonoidalStructure.pentagon = ⊗-pentagon
 
 --------------------------------------------------------------------------------
 -- Day convolution

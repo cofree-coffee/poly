@@ -4,8 +4,7 @@ module Poly.Monoidal.These.Properties where
 
 open import Data.Sum.Base using (_⊎_; inl; inr)
 open import Poly
-open import Poly.Category.Bifunctor using (Bifunctor)
-open import Poly.Monoidal.These
+open import Poly.Monoidal.These.Base
 open import Poly.Prelude
 
 --------------------------------------------------------------------------------
@@ -40,11 +39,6 @@ open import Poly.Prelude
       (⊎-elim (λ (p-base , r-base) → funextP λ { (inl p-fib) → refl ; (inr q-fib) → refl })
               (λ r-base → refl))))
 
-bifunctor-∨ : Bifunctor _∨_
-bifunctor-∨ .Bifunctor.bimap = _∨⇒_
-bifunctor-∨ .Bifunctor.identity = ∨⇒-id
-bifunctor-∨ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ∨⇒-⨟ₚ f g h j
-
 --------------------------------------------------------------------------------
 -- Bifunctor
 -- _Ⓥ_
@@ -78,11 +72,6 @@ bifunctor-∨ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ∨⇒-�
             }
     )
 
-bifunctor-Ⓥ : Bifunctor _Ⓥ_
-bifunctor-Ⓥ .Bifunctor.bimap = _Ⓥ⇒_
-bifunctor-Ⓥ .Bifunctor.identity = Ⓥ⇒-id
-bifunctor-Ⓥ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = Ⓥ⇒-⨟ₚ f g h j
-
 --------------------------------------------------------------------------------
 -- Bifunctor
 -- _⊘_
@@ -103,11 +92,6 @@ bifunctor-Ⓥ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = Ⓥ⇒-�
     (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → refl) λ q-base → refl)))
     (funextP (⊎-elim (λ p-base → refl) (⊎-elim (λ (p-base , q-base) → funext (⊎-elim (λ x → refl) λ y → refl)) λ q-base → refl)))
 
-bifunctor-⊘ : Bifunctor _⊘_
-bifunctor-⊘ .Bifunctor.bimap = _⊘⇒_
-bifunctor-⊘ .Bifunctor.identity = ⊘⇒-id
-bifunctor-⊘ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⊘⇒-⨟ₚ f g h j
-
 --------------------------------------------------------------------------------
 -- Bifunctor
 -- _⊛_
@@ -127,8 +111,3 @@ bifunctor-⊘ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⊘⇒-�
   ⇒-path
     (funext (⊎-elim (λ p-base → refl) (⊎-elim (λ base → refl) λ q-base → refl)))
     (funextP (⊎-elim (λ x → funextP λ a → refl) (⊎-elim (λ (p-base , q-base)  → funext λ { (inl x) → refl ; (inr (inl x)) → refl ; (inr (inr x)) → refl }) λ y → refl)))
-
-bifunctor-⊛ : Bifunctor _⊛_
-bifunctor-⊛ .Bifunctor.bimap = _⊛⇒_
-bifunctor-⊛ .Bifunctor.identity = ⊛⇒-id
-bifunctor-⊛ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⊛⇒-⨟ₚ f g h j
