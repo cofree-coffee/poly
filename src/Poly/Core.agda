@@ -10,7 +10,7 @@ open import Poly.Prelude
 -- isomorphic to a coproduct of representables, morphisms between them
 -- is a natural transformation; the category is denoted @Poly@.
 --
--- * A note on notation 
+-- * A note on notation
 -- In David Spivak's work we typically see what the following
 -- notation, which he calls Standard Form:
 --
@@ -52,7 +52,7 @@ _y^_ = monomial
 
 -- | S × X⁰
 constant : (S : Type) → Poly
-constant S = monomial S ⊥
+constant S = S y^ ⊥
 
 𝟘 : Poly
 𝟘 = constant ⊥
