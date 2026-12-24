@@ -2,7 +2,9 @@ module Poly.Monoidal.Tensor.Instances where
 
 --------------------------------------------------------------------------------
 
+open import Algebra.Monoid using (Monoid-on)
 open import Poly
+open import Poly.Algebra.Comonoid
 open import Poly.Category.Bifunctor using (Bifunctor)
 open import Poly.Category.Monoidal
 open import Poly.Monoidal.Tensor.Base
@@ -30,3 +32,13 @@ monoidal-structure-⊗ .MonoidalStructure.unitor-r-natural = ⊗-unitor-r-natura
 monoidal-structure-⊗ .MonoidalStructure.associator-natural = ⊗-assoc-natural
 monoidal-structure-⊗ .MonoidalStructure.triangle = ⊗-triangle
 monoidal-structure-⊗ .MonoidalStructure.pentagon = ⊗-pentagon
+
+--------------------------------------------------------------------------------
+-- Comonoid structure
+
+⊗-comonoid : ∀{P : Poly} → ((p : P .Base) → Monoid-on (P .Fiber p)) → Comonoid monoidal-structure-⊗ P
+⊗-comonoid M .counit = ⊗-counit M
+⊗-comonoid M .comultiply = ⊗-comultiply M
+⊗-comonoid M .left-counit = ⊗-left-counit M
+⊗-comonoid M .right-counit = ⊗-right-counit M
+⊗-comonoid M .coassociativity = ⊗-coassociativity M

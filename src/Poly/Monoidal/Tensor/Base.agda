@@ -2,6 +2,7 @@ module Poly.Monoidal.Tensor.Base where
 
 --------------------------------------------------------------------------------
 
+open import Algebra.Monoid using (Monoid-on)
 open import Poly
 open import Poly.Functor
 open import Poly.Map.Iso
@@ -77,6 +78,19 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 ⊗-split-r : ∀{P : Poly} → P ⇒ P ⊗ P
 ⊗-split-r .map-base p-base =  p-base , p-base
 ⊗-split-r .map-fiber p-base (f , g) = g
+
+--------------------------------------------------------------------------------
+-- Comonoid structure
+
+⊗-counit : ∀{P : Poly} → ((p : P .Base) → Monoid-on (P .Fiber p)) → P  ⇒ 𝕐
+⊗-counit M .map-base a = tt
+⊗-counit M .map-fiber a tt = identity
+  where open Monoid-on (M a)
+
+⊗-comultiply : ∀{P : Poly} → ((p : P .Base) → Monoid-on (P .Fiber p)) → P ⇒ P ⊗ P
+⊗-comultiply M .map-base a = a , a
+⊗-comultiply M .map-fiber a (m , n) = m ⋆ n
+  where open Monoid-on (M a)
 
 --------------------------------------------------------------------------------
 -- Monomials

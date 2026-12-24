@@ -2,6 +2,7 @@ module Poly.Monoidal.Tensor.Properties where
 
 --------------------------------------------------------------------------------
 
+open import Algebra.Monoid using (Monoid-on)
 open import Poly
 open import Poly.Functor
 open import Poly.Map.Iso
@@ -59,6 +60,27 @@ open import Poly.Prelude
   → ⊗-assoc {P = P} {Q = Q} {R = R ⊗ S} .fwd ⨟ₚ ⊗-assoc .fwd
   ≡ ⊗-second (⊗-assoc .fwd) ⨟ₚ ⊗-assoc .fwd ⨟ₚ ⊗-first (⊗-assoc .fwd)
 ⊗-pentagon = ⇒-path refl refl
+
+--------------------------------------------------------------------------------
+-- Comonoid structure
+
+⊗-left-counit
+  : ∀{P : Poly}
+  → (f : (p : P .Base) → Monoid-on (P .Fiber p))
+  → ⊗-comultiply {P} f ⨟ₚ ⊗-counit f ⊗⇒ idₚ ≡ ⊗-unitor-l .bwd
+⊗-left-counit M = ⇒-path refl (funext (λ p-base → funext (λ (tt , f) → Monoid-on.idl (M p-base))))
+
+⊗-right-counit
+  : ∀{P : Poly}
+  → (f : (p : P .Base) → Monoid-on (P .Fiber p))
+  → ⊗-comultiply {P} f ⨟ₚ idₚ ⊗⇒ ⊗-counit f ≡ ⊗-unitor-r .bwd
+⊗-right-counit M = ⇒-path refl (funext (λ p-base → funext (λ (f , tt) → Monoid-on.idr (M p-base))))
+
+⊗-coassociativity
+  : ∀{P : Poly}
+  → (f : (p : P .Base) → Monoid-on (P .Fiber p))
+  → ⊗-comultiply {P} f ⨟ₚ idₚ ⊗⇒ ⊗-comultiply f ≡ ⊗-comultiply f ⨟ₚ ⊗-comultiply f ⊗⇒ idₚ ⨟ₚ ⊗-assoc .bwd
+⊗-coassociativity M = ⇒-path (funext (λ p-base → refl)) (funext (λ p-base → funext λ x → Monoid-on.associative (M p-base)))
 
 --------------------------------------------------------------------------------
 -- Day convolution
