@@ -25,17 +25,17 @@ open import Poly.Prelude
 --------------------------------------------------------------------------------
 -- Monoidal structure
 
-×-unit-l-natural
+×-unitor-l-natural
   : ∀{P Q : Poly}
   → (f : P ⇒ Q)
-  → ×-unit-l .fwd ⨟ₚ f ≡ ×-second f ⨟ₚ ×-unit-l .fwd
-×-unit-l-natural f = ⇒-path refl refl
+  → ×-unitor-l .fwd ⨟ₚ f ≡ ×-second f ⨟ₚ ×-unitor-l .fwd
+×-unitor-l-natural f = ⇒-path refl refl
 
-×-unit-r-natural
+×-unitor-r-natural
   : ∀{P Q : Poly}
   → (f : P ⇒ Q)
-  → ×-unit-r .fwd ⨟ₚ f ≡ ×-first f ⨟ₚ ×-unit-r .fwd
-×-unit-r-natural f = ⇒-path refl refl
+  → ×-unitor-r .fwd ⨟ₚ f ≡ ×-first f ⨟ₚ ×-unitor-r .fwd
+×-unitor-r-natural f = ⇒-path refl refl
 
 ×-assoc-natural
   : ∀{P P' Q Q' R R' : Poly}
@@ -45,7 +45,7 @@ open import Poly.Prelude
 
 ×-triangle
   : ∀{P Q : Poly}
-  → ×-second {P = P} (×-unit-l {P = Q} .fwd) ≡ ×-assoc .fwd ⨟ₚ ×-first (×-unit-r .fwd)
+  → ×-second {P = P} (×-unitor-l {P = Q} .fwd) ≡ ×-assoc .fwd ⨟ₚ ×-first (×-unitor-r .fwd)
 ×-triangle = ⇒-path refl (funext (λ base → funext (⊎-elim (λ p-fib → refl) λ q-fib → refl)))
 
 ×-pentagon
@@ -59,12 +59,12 @@ open import Poly.Prelude
 
 ×-left-counit
   : ∀{P : Poly}
-  → ×-comultiply {P} ⨟ₚ ×-counit ×⇒ idₚ ≡ ×-unit-l .bwd
+  → ×-comultiply {P} ⨟ₚ ×-counit ×⇒ idₚ ≡ ×-unitor-l .bwd
 ×-left-counit = ⇒-path refl (funext (λ p-base → funext (⊎-elim (λ ()) λ p-fib → refl)))
 
 ×-right-counit
   : ∀{P : Poly}
-  → ×-comultiply {P} ⨟ₚ idₚ ×⇒ ×-counit ≡ ×-unit-r .bwd
+  → ×-comultiply {P} ⨟ₚ idₚ ×⇒ ×-counit ≡ ×-unitor-r .bwd
 ×-right-counit = ⇒-path refl (funext (λ p-base → funext (⊎-elim (λ p-fib → refl) (λ ()))))
 
 ×-coassociativity

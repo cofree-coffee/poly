@@ -23,11 +23,11 @@ bifunctor-◁ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ◁⇒-�
 
 monoidal-structure-◁ : MonoidalStructure _◁_ 𝕐
 monoidal-structure-◁ .MonoidalStructure.bifunctor = bifunctor-◁
-monoidal-structure-◁ .MonoidalStructure.unitor-l = ◁-unit-l
-monoidal-structure-◁ .MonoidalStructure.unitor-r = ◁-unit-r
+monoidal-structure-◁ .MonoidalStructure.unitor-l = ◁-unitor-l
+monoidal-structure-◁ .MonoidalStructure.unitor-r = ◁-unitor-r
 monoidal-structure-◁ .MonoidalStructure.associator = ◁-assoc
-monoidal-structure-◁ .MonoidalStructure.unitor-l-natural = ◁-unit-l-natural
-monoidal-structure-◁ .MonoidalStructure.unitor-r-natural = ◁-unit-r-natural
+monoidal-structure-◁ .MonoidalStructure.unitor-l-natural = ◁-unitor-l-natural
+monoidal-structure-◁ .MonoidalStructure.unitor-r-natural = ◁-unitor-r-natural
 monoidal-structure-◁ .MonoidalStructure.associator-natural = ◁-assoc-natural
 monoidal-structure-◁ .MonoidalStructure.triangle = ◁-triangle
 monoidal-structure-◁ .MonoidalStructure.pentagon = ◁-pentagon

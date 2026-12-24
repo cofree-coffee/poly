@@ -12,12 +12,12 @@ open import Poly.Prelude
 
 store-left-counit
   : ∀{S : Type}
-  → store-comultiply {S} ⨟ₚ store-counit ◁⇒ idₚ ≡ ◁-unit-l .bwd
+  → store-comultiply {S} ⨟ₚ store-counit ◁⇒ idₚ ≡ ◁-unitor-l .bwd
 store-left-counit = ⇒-path refl refl
 
 store-right-counit
   : ∀{S : Type}
-  → store-comultiply {S} ⨟ₚ idₚ ◁⇒ store-counit ≡ ◁-unit-r .bwd
+  → store-comultiply {S} ⨟ₚ idₚ ◁⇒ store-counit ≡ ◁-unitor-r .bwd
 store-right-counit = ⇒-path refl refl
 
 store-coassociativity

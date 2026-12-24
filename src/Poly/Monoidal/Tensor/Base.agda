@@ -45,19 +45,19 @@ _⊗⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ⊗ R ⇒ Q ⊗ Z
 --------------------------------------------------------------------------------
 -- Unitors and associator
 
-⊗-unit-l : ∀{P : Poly} → 𝕐 ⊗ P ≅ₚ P
-⊗-unit-l .fwd .map-base (tt , p-base) = p-base
-⊗-unit-l .fwd .map-fiber (tt , p-base) p-fib = tt , p-fib
-⊗-unit-l .bwd .map-base p-base = tt , p-base
-⊗-unit-l .bwd .map-fiber p-base (tt , p-fib) = p-fib
-⊗-unit-l .fwd-bwd = ⇒-path refl refl
-⊗-unit-l .bwd-fwd = ⇒-path refl refl
+⊗-unitor-l : ∀{P : Poly} → 𝕐 ⊗ P ≅ₚ P
+⊗-unitor-l .fwd .map-base (tt , p-base) = p-base
+⊗-unitor-l .fwd .map-fiber (tt , p-base) p-fib = tt , p-fib
+⊗-unitor-l .bwd .map-base p-base = tt , p-base
+⊗-unitor-l .bwd .map-fiber p-base (tt , p-fib) = p-fib
+⊗-unitor-l .fwd-bwd = ⇒-path refl refl
+⊗-unitor-l .bwd-fwd = ⇒-path refl refl
 
-⊗-unit-r : ∀{P : Poly} → P ⊗ 𝕐 ≅ₚ P
-⊗-unit-r .fwd = ⊗-swap ⨟ₚ ⊗-unit-l .fwd
-⊗-unit-r .bwd = ⊗-unit-l .bwd ⨟ₚ ⊗-swap
-⊗-unit-r .fwd-bwd = ⇒-path refl refl
-⊗-unit-r .bwd-fwd = ⇒-path refl refl
+⊗-unitor-r : ∀{P : Poly} → P ⊗ 𝕐 ≅ₚ P
+⊗-unitor-r .fwd = ⊗-swap ⨟ₚ ⊗-unitor-l .fwd
+⊗-unitor-r .bwd = ⊗-unitor-l .bwd ⨟ₚ ⊗-swap
+⊗-unitor-r .fwd-bwd = ⇒-path refl refl
+⊗-unitor-r .bwd-fwd = ⇒-path refl refl
 
 ⊗-assoc : ∀{P Q R : Poly} → P ⊗ (Q ⊗ R) ≅ₚ (P ⊗ Q) ⊗ R
 ⊗-assoc .fwd .map-base (p-base , q-base , r-base) = (p-base , q-base) , r-base

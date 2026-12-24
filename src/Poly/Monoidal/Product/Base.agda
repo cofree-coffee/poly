@@ -41,21 +41,21 @@ _×⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P ×ₚ R ⇒ Q ×ₚ 
 --------------------------------------------------------------------------------
 -- Unitors and associator
 
-×-unit-l : {P : Poly} → (𝟙 ×ₚ P) ≅ₚ P
-×-unit-l .fwd .map-base (tt , p-base) = p-base
-×-unit-l .fwd .map-fiber (tt , p-base) p-fib = inr p-fib
-×-unit-l .bwd .map-base p-base = tt , p-base
-×-unit-l .bwd .map-fiber p-base (inr p-fib) = p-fib
-×-unit-l .fwd-bwd = ⇒-path refl (funext (λ x → funext (⊎-elim (λ ()) (λ p-fib → refl))))
-×-unit-l .bwd-fwd = ⇒-path (funext (λ p-base → refl)) refl
+×-unitor-l : {P : Poly} → (𝟙 ×ₚ P) ≅ₚ P
+×-unitor-l .fwd .map-base (tt , p-base) = p-base
+×-unitor-l .fwd .map-fiber (tt , p-base) p-fib = inr p-fib
+×-unitor-l .bwd .map-base p-base = tt , p-base
+×-unitor-l .bwd .map-fiber p-base (inr p-fib) = p-fib
+×-unitor-l .fwd-bwd = ⇒-path refl (funext (λ x → funext (⊎-elim (λ ()) (λ p-fib → refl))))
+×-unitor-l .bwd-fwd = ⇒-path (funext (λ p-base → refl)) refl
 
-×-unit-r : {P : Poly} → (P ×ₚ 𝟙) ≅ₚ P
-×-unit-r .fwd .map-base (p-base , tt) = p-base
-×-unit-r .fwd .map-fiber (p-base , tt) p-fib = inl p-fib
-×-unit-r .bwd .map-base p-base = p-base , tt
-×-unit-r .bwd .map-fiber p-base (inl p-fib) = p-fib
-×-unit-r .fwd-bwd = ⇒-path (funext λ p-base → refl) (funext (λ (p-base , tt) → funext (⊎-elim (λ x → refl) λ ())))
-×-unit-r .bwd-fwd = ⇒-path (funext (λ p-base → refl)) (funext (λ p-base → funext λ p-fib → refl))
+×-unitor-r : {P : Poly} → (P ×ₚ 𝟙) ≅ₚ P
+×-unitor-r .fwd .map-base (p-base , tt) = p-base
+×-unitor-r .fwd .map-fiber (p-base , tt) p-fib = inl p-fib
+×-unitor-r .bwd .map-base p-base = p-base , tt
+×-unitor-r .bwd .map-fiber p-base (inl p-fib) = p-fib
+×-unitor-r .fwd-bwd = ⇒-path (funext λ p-base → refl) (funext (λ (p-base , tt) → funext (⊎-elim (λ x → refl) λ ())))
+×-unitor-r .bwd-fwd = ⇒-path (funext (λ p-base → refl)) (funext (λ p-base → funext λ p-fib → refl))
 
 ×-assoc : ∀{P Q R : Poly} → P ×ₚ (Q ×ₚ R) ≅ₚ (P ×ₚ Q) ×ₚ R
 ×-assoc .fwd .map-base (p-base , q-base , r-base) = (p-base , q-base) , r-base

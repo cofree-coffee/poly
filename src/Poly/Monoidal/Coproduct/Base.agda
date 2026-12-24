@@ -68,33 +68,33 @@ right p⇒q .map-fiber (inr p-base) fiber = map-fiber p⇒q p-base fiber
 -- Unitors
 
 module _ {P : Poly} where
-  +-unital-r-fwd : P + 𝟘 ⇒ P
-  +-unital-r-fwd .map-base (inl p-base) = p-base
-  +-unital-r-fwd .map-fiber (inl p-base) p-fib = p-fib
+  +-unitor-r-fwd : P + 𝟘 ⇒ P
+  +-unitor-r-fwd .map-base (inl p-base) = p-base
+  +-unitor-r-fwd .map-fiber (inl p-base) p-fib = p-fib
 
-  +-unital-r-bwd : P ⇒ P + 𝟘
-  +-unital-r-bwd .map-base p-base = inl p-base
-  +-unital-r-bwd .map-fiber p-base p-fib = p-fib
+  +-unitor-r-bwd : P ⇒ P + 𝟘
+  +-unitor-r-bwd .map-base p-base = inl p-base
+  +-unitor-r-bwd .map-fiber p-base p-fib = p-fib
 
 module _ {P : Poly} where
-  +-unital-l-fwd : 𝟘 + P ⇒ P
-  +-unital-l-fwd .map-base (inr p-base) = p-base
-  +-unital-l-fwd .map-fiber (inr p-base) p-fib = p-fib
+  +-unitor-l-fwd : 𝟘 + P ⇒ P
+  +-unitor-l-fwd .map-base (inr p-base) = p-base
+  +-unitor-l-fwd .map-fiber (inr p-base) p-fib = p-fib
 
-  +-unital-l-bwd : P ⇒ 𝟘 + P
-  +-unital-l-bwd .map-base p-base = inr p-base
-  +-unital-l-bwd .map-fiber p-base p-fib = p-fib
+  +-unitor-l-bwd : P ⇒ 𝟘 + P
+  +-unitor-l-bwd .map-base p-base = inr p-base
+  +-unitor-l-bwd .map-fiber p-base p-fib = p-fib
 
 --------------------------------------------------------------------------------
 -- Injections and copairing
 
 -- | Co-Product Left Inclusion
 leftₚ : ∀{P Q : Poly} → P ⇒ (P + Q)
-leftₚ = +-unital-r-bwd ⨟ₚ idₚ +⇒ +-monoid .ε
+leftₚ = +-unitor-r-bwd ⨟ₚ idₚ +⇒ +-monoid .ε
 
 -- | Co-Product Right Inclusion
 rightₚ : ∀{P Q : Poly} → Q ⇒ (P + Q)
-rightₚ = +-unital-l-bwd ⨟ₚ +-monoid .ε +⇒ idₚ
+rightₚ = +-unitor-l-bwd ⨟ₚ +-monoid .ε +⇒ idₚ
 
 -- | Co-Product eliminator
 eitherₚ : ∀{P Q R : Poly} → P ⇒ R → Q ⇒ R → (P + Q) ⇒ R
