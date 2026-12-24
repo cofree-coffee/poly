@@ -7,6 +7,7 @@ open import Poly
 open import Poly.Algebra.Comonoid
 open import Poly.Category.Bifunctor using (Bifunctor)
 open import Poly.Category.Monoidal
+open import Poly.Map.Iso
 open import Poly.Monoidal.Product.Base
 open import Poly.Monoidal.Product.Properties
 open import Poly.Prelude
@@ -42,6 +43,18 @@ monoidal-structure-× .MonoidalStructure.pentagon = ×-pentagon
 ×-comonoid .left-counit = ×-left-counit
 ×-comonoid .right-counit = ×-right-counit
 ×-comonoid .coassociativity = ×-coassociativity
+
+×-counit-unique : ∀{P : Poly} {C : Comonoid monoidal-structure-× P} → C .counit ≡ ×-counit
+×-counit-unique = ⇒-path refl (funext (λ x → funext λ ()))
+
+×-comultiply-fst : ∀{P : Poly} (C : Comonoid monoidal-structure-× P) → C .comultiply ⨟ₚ ×ₚ-fst ≡ idₚ
+×-comultiply-fst C = ⇒-path refl refl ∙ ap (λ x → x ⨟ₚ ×-unitor-r .fwd) (C .right-counit) ∙ ×-unitor-r .bwd-fwd
+
+×-comultiply-snd : ∀{P : Poly} (C : Comonoid monoidal-structure-× P) → C .comultiply ⨟ₚ ×ₚ-snd ≡ idₚ
+×-comultiply-snd C = ⇒-path refl refl ∙ ap (λ x → x ⨟ₚ ×-unitor-l .fwd) (C .left-counit) ∙ ×-unitor-l .bwd-fwd
+
+×-comultiply-unique : ∀{P : Poly} → (C : Comonoid monoidal-structure-× P) → C .comultiply ≡ ×-comultiply
+×-comultiply-unique C = sym (&&&-η (C .comultiply)) ∙ ap₂ _&&&_ (×-comultiply-fst C) (×-comultiply-snd C)
 
 --------------------------------------------------------------------------------
 -- Pairing
