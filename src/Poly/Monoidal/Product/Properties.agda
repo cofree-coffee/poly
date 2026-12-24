@@ -55,6 +55,12 @@ open import Poly.Prelude
 ×-pentagon = ⇒-path refl (funext (λ base → funext (⊎-elim (⊎-elim (⊎-elim (λ p-fib → refl) λ q-fib → refl) λ r-fib → refl) λ s-fib → refl)))
 
 --------------------------------------------------------------------------------
+-- Projections and pairing
+
+&&&-η : ∀{P Q R : Poly} → (h : R ⇒ (P ×ₚ Q)) → (h ⨟ₚ ×ₚ-fst) &&& (h ⨟ₚ ×ₚ-snd) ≡ h
+&&&-η h = ⇒-path (funext (λ x → refl)) (funext (λ x → funext (⊎-elim (λ y → refl) λ y → refl)))
+
+--------------------------------------------------------------------------------
 -- Comonoid structure
 
 ×-left-counit
