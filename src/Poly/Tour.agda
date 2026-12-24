@@ -95,6 +95,10 @@ import Poly.Data.Identity
 import Poly.Data.Identity.Base
 import Poly.Data.Identity.Properties
 import Poly.Data.Identity.Instances
+import Poly.Data.Void
+import Poly.Data.Void.Base
+import Poly.Data.Void.Properties
+import Poly.Data.Void.Instances
 import Poly.Data.Maybe
 import Poly.Data.List
 import Poly.Data.Vector
