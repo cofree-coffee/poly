@@ -40,18 +40,6 @@ _+⇒_ : ∀{P Q R Z : Poly} → P ⇒ Q → R ⇒ Z → P + R ⇒ Q + Z
 +-second : ∀{P Q R : Poly} → Q ⇒ R → P + Q ⇒ P + R
 +-second f = idₚ +⇒ f
 
-+-left : ∀{P Q R : Poly} → P ⇒ Q → (P + R) ⇒ (Q + R)
-+-left p⇒q .map-base (inl p-base) = inl (map-base p⇒q p-base)
-+-left p⇒q .map-base (inr r-base) = inr r-base
-+-left p⇒q .map-fiber (inl p-base) fiber = map-fiber p⇒q p-base fiber
-+-left p⇒q .map-fiber (inr r-base) fiber = fiber
-
-right : ∀{P Q R : Poly} → P ⇒ Q → (R + P) ⇒ (R + Q)
-right p⇒q .map-base (inl r-base) = inl r-base
-right p⇒q .map-base (inr p-base) = inr (map-base p⇒q p-base)
-right p⇒q .map-fiber (inl r-base) fiber = fiber
-right p⇒q .map-fiber (inr p-base) fiber = map-fiber p⇒q p-base fiber
-
 --------------------------------------------------------------------------------
 -- Monoids
 
