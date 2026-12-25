@@ -9,35 +9,35 @@ open import Poly.Prelude
 
 --------------------------------------------------------------------------------
 -- Bifunctor
--- _∨_
+-- _⋎_
 
-∨⇒-id : ∀{P Q : Poly} → idₚ {P = P} ∨⇒ idₚ {P = Q} ≡ idₚ
-∨⇒-id =
+⋎⇒-id : ∀{P Q : Poly} → idₚ {P = P} ⋎⇒ idₚ {P = Q} ≡ idₚ
+⋎⇒-id =
   ⇒-path
     (funext
       (⊎-elim (λ p-base → refl)
       (⊎-elim (λ (p-base , r-base) → refl)
-              (λ r-base → refl))))
+      (λ r-base → refl))))
     (funextP
       (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → funextP λ { (inl p-fib) → refl ; (inr q-fib) → refl })
-              (λ r-base → refl))))
+      (⊎-elim (λ (p-base , r-base) → funextP λ a → refl)
+      (λ r-base → refl))))
 
-∨⇒-⨟ₚ
+⋎⇒-⨟ₚ
   : ∀{P Q R X Y Z : Poly}
   → (f : P ⇒ Q) → (g : Q ⇒ R)
   → (h : X ⇒ Y) → (j : Y ⇒ Z)
-  → (f ⨟ₚ g) ∨⇒ (h ⨟ₚ j) ≡ f ∨⇒ h ⨟ₚ g ∨⇒ j
-∨⇒-⨟ₚ f g h j =
+  → (f ⨟ₚ g) ⋎⇒ (h ⨟ₚ j) ≡ f ⋎⇒ h ⨟ₚ g ⋎⇒ j
+⋎⇒-⨟ₚ f g h j =
   ⇒-path
     (funext
       (⊎-elim (λ p-base → refl)
       (⊎-elim (λ (p-base , r-base) → refl)
-              (λ r-base → refl))))
+      (λ r-base → refl))))
     (funextP
       (⊎-elim (λ p-base → refl)
-      (⊎-elim (λ (p-base , r-base) → funextP λ { (inl p-fib) → refl ; (inr q-fib) → refl })
-              (λ r-base → refl))))
+      (⊎-elim (λ (p-base , r-base) → funextP λ a → refl)
+      (λ r-base → refl))))
 
 --------------------------------------------------------------------------------
 -- Bifunctor

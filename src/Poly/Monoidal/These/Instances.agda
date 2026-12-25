@@ -11,10 +11,10 @@ open import Poly.Prelude
 --------------------------------------------------------------------------------
 -- Bifunctor
 
-bifunctor-∨ : Bifunctor _∨_
-bifunctor-∨ .Bifunctor.bimap = _∨⇒_
-bifunctor-∨ .Bifunctor.identity = ∨⇒-id
-bifunctor-∨ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ∨⇒-⨟ₚ f g h j
+bifunctor-⋎ : Bifunctor _⋎_
+bifunctor-⋎ .Bifunctor.bimap = _⋎⇒_
+bifunctor-⋎ .Bifunctor.identity = ⋎⇒-id
+bifunctor-⋎ .Bifunctor.composition {F = f} {G = g} {H = h} {J = j} = ⋎⇒-⨟ₚ f g h j
 
 bifunctor-Ⓥ : Bifunctor _Ⓥ_
 bifunctor-Ⓥ .Bifunctor.bimap = _Ⓥ⇒_
